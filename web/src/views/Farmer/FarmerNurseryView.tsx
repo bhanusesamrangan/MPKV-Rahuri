@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { FarmerBreadcrumb } from './components/FarmerBreadcrumb';
+import { TableActionToolbar } from '@/components/TableActionToolbar';
 
 interface PlantLot {
   srNo: string;
@@ -132,16 +133,27 @@ export const FarmerNurseryView: React.FC<{ pageData: any }> = ({ pageData }) => 
                     <span>{nursery.centerName}</span>
                   </h2>
                 </div>
-                {nursery.phone && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-emerald-200 text-xs font-mono font-bold text-emerald-900 shrink-0">
-                    <Phone className="w-3.5 h-3.5 text-emerald-700" />
-                    {nursery.phone}
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {nursery.phone && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-emerald-200 text-xs font-mono font-bold text-emerald-900 shrink-0">
+                      <Phone className="w-3.5 h-3.5 text-emerald-700" />
+                      {nursery.phone}
+                    </span>
+                  )}
+                  <TableActionToolbar
+                    tableId={`nursery-table-${nursery.id}`}
+                    title={nursery.centerName}
+                    compact
+                  />
+                </div>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
+                <table
+                  id={`nursery-table-${nursery.id}`}
+                  data-manual-toolbar="true"
+                  className="w-full text-left border-collapse text-sm"
+                >
                   <thead>
                     <tr className="bg-stone-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-stone-200">
                       <th className="py-3 px-5">Sr.</th>

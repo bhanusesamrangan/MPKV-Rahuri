@@ -1277,6 +1277,40 @@ export const TransparencyRtiView: React.FC<TransparencyRtiViewProps> = ({ pageDa
                   ? 'नागरिक व विद्यार्थ्यांना विहित कालावधीत पारदर्शक व गतिमान सेवा मिळण्याची वैधानिक हमी. वेळेत सेवा न मिळाल्यास प्रथम अपिलीय अधिकाऱ्यांकडे अपील करता येते.'
                   : 'Statutory guarantee for citizens and students to receive transparent, time-bound public services. Failure to deliver within the stipulated timeframe permits direct appeal to the designated authority.'}
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="/media/docs/transparency/Right_to_Service.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-900 text-white font-semibold text-xs sm:text-sm hover:bg-emerald-950 transition-colors shadow-2xs"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>{language === 'mr' ? 'लोकसेवा हक्क राजपत्र (PDF)' : 'Right to Service Gazette (PDF)'}</span>
+                  <Download className="w-3.5 h-3.5 ml-0.5 opacity-80" />
+                </a>
+
+                <a
+                  href="/media/docs/transparency/Citizens_Charter_2019.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-emerald-900 border border-emerald-300 font-semibold text-xs sm:text-sm hover:bg-emerald-50 transition-colors shadow-2xs"
+                >
+                  <FileCheck className="w-4 h-4 text-emerald-700" />
+                  <span>{language === 'mr' ? 'नागरिकांची सनद २०१९ (PDF)' : 'Citizens Charter 2019 (PDF)'}</span>
+                  <Download className="w-3.5 h-3.5 ml-0.5 opacity-80 text-emerald-700" />
+                </a>
+
+                <a
+                  href="https://aaplesarkar.mahaonline.gov.in/en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 text-slate-800 border border-stone-300 font-semibold text-xs sm:text-sm hover:bg-stone-200 transition-colors shadow-2xs"
+                >
+                  <ExternalLink className="w-4 h-4 text-slate-600" />
+                  <span>{language === 'mr' ? 'आपले सरकार पोर्टल (MahaOnline)' : 'Aaple Sarkar Portal'}</span>
+                </a>
+              </div>
             </div>
 
             {/* Table */}

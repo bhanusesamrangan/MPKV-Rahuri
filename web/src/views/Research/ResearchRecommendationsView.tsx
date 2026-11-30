@@ -11,6 +11,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { ResearchBreadcrumb } from './components/ResearchBreadcrumb';
 import { ResearchHero } from './components/ResearchHero';
+import { TableActionToolbar } from '@/components/TableActionToolbar';
 import fallbackRecommendationsData from '@/data/scraped/pages/research-recommendations.json';
 
 interface ResearchRecommendationsViewProps {
@@ -192,21 +193,32 @@ export const ResearchRecommendationsView: React.FC<ResearchRecommendationsViewPr
                 </h2>
               </div>
 
-              <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={language === 'mr' ? 'पिकाचे नाव शोधा...' : 'Search crop name...'}
-                  className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-cyan-700"
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={language === 'mr' ? 'पिकाचे नाव शोधा...' : 'Search crop name...'}
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-cyan-700"
+                  />
+                </div>
+                <TableActionToolbar
+                  tableId="agro-recommendations-table"
+                  title={language === 'mr' ? 'प्रमुख पिकांची शास्त्रीय लागवड तंत्रज्ञान पुस्तिका' : 'Crop-Specific Package of Practices Manuals'}
+                  compact
                 />
               </div>
             </div>
 
             <div className="rounded-3xl bg-white border border-stone-200/90 shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <table
+                  id="agro-recommendations-table"
+                  data-manual-toolbar="true"
+                  className="w-full text-left text-xs sm:text-sm border-collapse"
+                >
                   <thead>
                     <tr className="border-b-2 border-stone-300 bg-stone-100/90 text-stone-900">
                       <th className="py-3.5 px-4 font-bold uppercase w-16 text-center">{language === 'mr' ? 'अ.क्र.' : 'Sr.'}</th>

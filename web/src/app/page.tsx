@@ -1,7 +1,22 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, Suspense } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import homeDataRaw from '@/data/scraped/home_data.json';
+
+function LegacySearchRedirect() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  useEffect(() => {
+    const q = searchParams.get('search') || searchParams.get('q');
+    if (q) {
+      router.replace(`/search?q=${encodeURIComponent(q)}`);
+    }
+  }, [searchParams, router]);
+
+  return null;
+}
 import { HeroCarousel } from '@/views/HomePage/components/HeroCarousel';
 import { LeadershipShowcase } from '@/views/HomePage/components/LeadershipShowcase';
 import { AnnouncementsTabs } from '@/views/HomePage/components/AnnouncementsTabs';
@@ -21,6 +36,10 @@ export default function HomePage() {
 
   return (
     <div className="w-full flex flex-col">
+      <Suspense fallback={null}>
+        <LegacySearchRedirect />
+      </Suspense>
+
       {/* 1. Top Highlights: Immersive Scenic Hero Carousel */}
       <div id="hero" className="w-full scroll-mt-24">
         <HeroCarousel slides={homeData.hero_slides || []} />

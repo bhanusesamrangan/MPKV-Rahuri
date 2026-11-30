@@ -78,8 +78,8 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
         en: 'The legendary "Agroneers" network leading farm mechanization, micro-irrigation automation, and corporate agricultural engineering globally.',
         mr: 'जागतिक स्तरावर कृषी यांत्रिकीकरण, ठिबक सिंचन ऑटोमेशन आणि औद्योगिक अभियांत्रिकीचे नेतृत्व करणारा अग्रगण्य "Agroneers" संघ.'
       },
-      website: 'http://www.agroneersrahuri.org',
-      portalLabel: 'agroneersrahuri.org',
+      website: 'https://agroneers-rahuri.web.app/',
+      portalLabel: 'agroneers-rahuri.web.app',
       tagColor: 'bg-cyan-100 text-cyan-950 border-cyan-300'
     },
     {

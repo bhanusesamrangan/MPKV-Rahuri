@@ -16,7 +16,6 @@
 
   html {
     font-size: 100%; /* 16px base on mobile screens (<640px) for standard, legible, comfortable mobile reading */
-    scroll-behavior: smooth;
   }
 
   @media (min-width: 640px) {

@@ -71,9 +71,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return entry?.en || entry?.mr || key;
   };
 
-  const getBilingual = (item?: { en?: string; mr?: string } | string): string => {
+  const getBilingual = (item?: any): string => {
     if (!item) return '';
     if (typeof item === 'string') return item;
+    if (item.text) return getBilingual(item.text);
     return item[language] || item.mr || item.en || '';
   };
 

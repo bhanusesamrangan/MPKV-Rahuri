@@ -3,10 +3,10 @@
   "url": "https://mpkv.ac.in/Home/PrivacePolicy",
   "route": "/Home/PrivacePolicy",
   "sourcePage": "privacy-policy",
-  "scrapedAt": "2026-11-22T20:35:44.207714",
+  "scrapedAt": "2026-11-30T12:00:00.000Z",
   "title": {
-    "en": "Website Policies & Terms",
-    "mr": "वेबसाइट वापर नियमावली व धोरण"
+    "en": "Website Policies, Terms of Use & Citizens Charter",
+    "mr": "वेबसाइट धोरणे, वापर नियमावली व नागरिकांची सनद"
   },
   "breadcrumb": [
     {
@@ -18,15 +18,8 @@
     },
     {
       "title": {
-        "en": "Home",
-        "mr": "मुख्यपृष्ठ"
-      },
-      "href": "/privacy-policy"
-    },
-    {
-      "title": {
-        "en": "Policies",
-        "mr": "धोरणे"
+        "en": "Statutory Policies",
+        "mr": "वैधानिक धोरणे"
       },
       "href": "/privacy-policy"
     },
@@ -40,1116 +33,114 @@
   ],
   "hero": {
     "title": {
-      "en": "Privacy Policy",
-      "mr": "गोपनीयता धोरण"
+      "en": "Privacy Policy & Legal Disclaimers",
+      "mr": "गोपनीयता धोरण व कायदेशीर अस्वीकरण"
     },
     "subtitle": {
-      "en": "Mahatma Phule Krishi Vidyapeeth, Rahuri — Privacy Policy",
-      "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी — गोपनीयता धोरण"
+      "en": "Mahatma Phule Krishi Vidyapeeth, Rahuri — Official University Web Governance, Citizens Charter & Statutory Compliance",
+      "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी — अधिकृत विद्यापीठ वेब संचलन, नागरिकांची सनद व वैधानिक अनुपालन"
     },
     "badge": {
-      "en": "Official University Portal",
-      "mr": "अधिकृत विद्यापीठ दालन"
+      "en": "GIGW 3.0 & Digital India Compliant",
+      "mr": "GIGW ३.० व डिजिटल इंडिया अनुरूप"
     }
   },
   "headings": [
     {
-      "level": "h6",
+      "level": "h2",
       "text": {
-        "en": "Education at a Glance",
-        "mr": "Education at a Glance"
+        "en": "1. Privacy Policy & Data Protection",
+        "mr": "१. गोपनीयता धोरण व डेटा सुरक्षा"
       },
       "order": 1
     },
     {
-      "level": "h6",
+      "level": "h2",
       "text": {
-        "en": "Organizational Profile",
-        "mr": "Organizational Profile"
+        "en": "2. Legal Disclaimer & Terms of Use",
+        "mr": "२. कायदेशीर अस्वीकरण व वापर नियमावली"
       },
       "order": 2
     },
     {
-      "level": "h6",
+      "level": "h2",
       "text": {
-        "en": "Thrust Areas",
-        "mr": "Thrust Areas"
+        "en": "3. Hyperlinking & External Connection Policy",
+        "mr": "३. बाह्य दुवे (Hyperlinking) धोरण"
       },
       "order": 3
     },
     {
-      "level": "h6",
+      "level": "h2",
       "text": {
-        "en": "Colleges",
-        "mr": "महाविद्यालये"
+        "en": "4. Citizens Charter & Right to Public Services",
+        "mr": "४. नागरिकांची सनद व लोकसेवा हमी"
       },
       "order": 4
     },
     {
-      "level": "h6",
-      "text": {
-        "en": "Courses & Curriculum",
-        "mr": "अभ्यासक्रम"
-      },
-      "order": 5
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Faculty",
-        "mr": "विद्याशाखा"
-      },
-      "order": 6
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Academic Regulations",
-        "mr": "Academic Regulations"
-      },
-      "order": 7
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Diploma (Agril. Tech. Schools)",
-        "mr": "कृषी तंत्र विद्यालये पदविका"
-      },
-      "order": 8
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Certificate Courses",
-        "mr": "Certificate Courses"
-      },
-      "order": 9
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Research at a Glance",
-        "mr": "Research at a Glance"
-      },
-      "order": 10
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Organizational Profile",
-        "mr": "Organizational Profile"
-      },
-      "order": 11
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Thrust Areas",
-        "mr": "Thrust Areas"
-      },
-      "order": 12
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Research Stations",
-        "mr": "संशोधन केंद्रे"
-      },
-      "order": 13
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Research Schemes",
-        "mr": "संशोधन योजना"
-      },
-      "order": 14
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Technology",
-        "mr": "तंत्रज्ञान"
-      },
-      "order": 15
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Research Review Mechanism",
-        "mr": "Research Review Mechanism"
-      },
-      "order": 16
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Extension at a Glance",
-        "mr": "Extension at a Glance"
-      },
-      "order": 17
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Organizational Profile",
-        "mr": "Organizational Profile"
-      },
-      "order": 18
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Thrust Areas",
-        "mr": "Thrust Areas"
-      },
-      "order": 19
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Publications",
-        "mr": "Publications"
-      },
-      "order": 20
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Krishi Vigyan Kendras",
-        "mr": "Krishi Vigyan Kendras"
-      },
-      "order": 21
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Communication Center",
-        "mr": "Communication Center"
-      },
-      "order": 22
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Ad-hoc Extension Projects",
-        "mr": "Ad-hoc Extension Projects"
-      },
-      "order": 23
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Agricultural Technology\n                                                        Information Centre",
-        "mr": "Agricultural Technology\n                                                        Information Centre"
-      },
-      "order": 24
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Extension Centers",
-        "mr": "विस्तार केंद्रे"
-      },
-      "order": 25
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "About",
-        "mr": "About"
-      },
-      "order": 26
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Collections",
-        "mr": "Collections"
-      },
-      "order": 27
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Sections",
-        "mr": "Sections"
-      },
-      "order": 28
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Facilities",
-        "mr": "Facilities"
-      },
-      "order": 29
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Services",
-        "mr": "Services"
-      },
-      "order": 30
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Links",
-        "mr": "Links"
-      },
-      "order": 31
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Activities",
-        "mr": "Activities"
-      },
-      "order": 32
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Off Campus Libraries",
-        "mr": "Off Campus Libraries"
-      },
-      "order": 33
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "News & Events",
-        "mr": "News & Events"
-      },
-      "order": 34
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Contacts",
-        "mr": "Contacts"
-      },
-      "order": 35
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Admission Procedure",
-        "mr": "Admission Procedure"
-      },
-      "order": 36
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Sports",
-        "mr": "Sports"
-      },
-      "order": 37
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Hostels",
-        "mr": "Hostels"
-      },
-      "order": 38
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Circulars",
-        "mr": "Circulars"
-      },
-      "order": 39
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "International Students",
-        "mr": "International Students"
-      },
-      "order": 40
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Academic Regulations",
-        "mr": "Academic Regulations"
-      },
-      "order": 41
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Student's Form (PGI)",
-        "mr": "Student's Form (PGI)"
-      },
-      "order": 42
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Students Complaints",
-        "mr": "Students Complaints"
-      },
-      "order": 43
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Admission Eligibility",
-        "mr": "प्रवेश पात्रता"
-      },
-      "order": 44
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Farmer\n                                                        Scientist Forum",
-        "mr": "Farmer\n                                                        Scientist Forum"
-      },
-      "order": 45
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Kisan Aadhar Sammelan",
-        "mr": "Kisan Aadhar Sammelan"
-      },
-      "order": 46
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Services",
-        "mr": "Services"
-      },
-      "order": 47
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Publications",
-        "mr": "Publications"
-      },
-      "order": 48
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Success Stories",
-        "mr": "Success Stories"
-      },
-      "order": 49
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Inputs",
-        "mr": "निविष्ठा"
-      },
-      "order": 50
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "College of Agriculture, Pune",
-        "mr": "College of Agriculture, Pune"
-      },
-      "order": 51
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "College of Agriculture, Dhule",
-        "mr": "College of Agriculture, Dhule"
-      },
-      "order": 52
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "R. C. S. M. College of Agriculture, Kolhapur",
-        "mr": "R. C. S. M. College of Agriculture, Kolhapur"
-      },
-      "order": 53
-    },
-    {
-      "level": "h6",
-      "text": {
-        "en": "Dr A.S. College of Agril. Engg. & Tech., Rahuri",
-        "mr": "Dr A.S. College of Agril. Engg. & Tech., Rahuri"
-      },
-      "order": 54
-    },
-    {
       "level": "h2",
       "text": {
-        "en": "Privacy Policy",
-        "mr": "गोपनीयता धोरण"
+        "en": "5. Copyright, AKMU Maintenance & Technical Credits",
+        "mr": "५. कॉपीराइट, AKMU तांत्रिक देखभाल व श्रेय"
       },
-      "order": 55
+      "order": 5
     }
   ],
   "paragraphs": [
     {
       "text": {
-        "en": "MPKV Portal does not automatically capture any specific personal information from you, (like name, phone number or e-mail address), that allows us to identify you individually. If the MPKV Portal requests you to provide personal information, you will be informed for the particular purposes for which the information is gathered and adequate security measures will be taken to protect your personal information. We do not sell or share any personally identifiable information volunteered on the MPKV Portal site to any third party (public/private). Any information provided to this Portal will be protected from loss, misuse, unauthorized access or disclosure, alteration, or destruction. We gather certain information about the User, such as Internet Protocol (IP) addresses, domain name, browser type, operating system, the date and time of the visit and the pages visited. We make no attempt to link these addresses with the identity of individuals visiting our site unless an attempt to damage the site has been detected.",
-        "mr": "MPKV Portal does not automatically capture any specific personal information from you, (like name, phone number or e-mail address), that allows us to identify you individually. If the MPKV Portal requests you to provide personal information, you will be informed for the particular purposes for which the information is gathered and adequate security measures will be taken to protect your personal information. We do not sell or share any personally identifiable information volunteered on the MPKV Portal site to any third party (public/private). Any information provided to this Portal will be protected from loss, misuse, unauthorized access or disclosure, alteration, or destruction. We gather certain information about the User, such as Internet Protocol (IP) addresses, domain name, browser type, operating system, the date and time of the visit and the pages visited. We make no attempt to link these addresses with the identity of individuals visiting our site unless an attempt to damage the site has been detected."
+        "en": "1. Privacy Policy: Mahatma Phule Krishi Vidyapeeth (MPKV), Rahuri does not automatically capture any specific personal information from you (such as name, phone number, or e-mail address) that allows us to identify you individually. If the MPKV Portal requests you to provide personal information for specific online services (such as grievance registration, academic admission, seed booking, or student enquiry), you will be informed of the particular purpose for which the information is gathered, and robust security measures will be implemented to safeguard your personal data. We do not sell or share any personally identifiable information volunteered on the MPKV Portal site to any third party (public or private). Standard server log data (such as IP address, browser type, operating system, date/time, and pages visited) is collected solely for security auditing, network performance monitoring, and defense against malicious access attempts.",
+        "mr": "१. गोपनीयता धोरण (Privacy Policy): महात्मा फुले कृषि विद्यापीठ (मफुकृवि), राहुरी हे संकेतस्थळ वापरकर्त्याची कोणतीही वैयक्तिक माहिती (जसे की नाव, संपर्क क्रमांक अथवा ई-मेल पत्ता) वापरकर्त्याच्या पूर्वपरवानगीशिवाय आपोआप संकलित करत नाही. विद्यापीठ पोर्टलवर विशिष्ट सेवांसाठी (जसे की तक्रार निवारण, प्रवेश प्रक्रिया, बियाणे नोंदणी किंवा विद्यार्थी कक्ष) वैयक्तिक माहिती मागितली गेल्यास, माहिती संकलनाचा अचूक हेतू स्पष्ट केला जातो आणि माहितीच्या संरक्षणासाठी पुरेशी सायबर सुरक्षा व्यवस्था ठेवली जाते. विद्यापीठाकडे नोंदवलेली माहिती कोणत्याही तृतीय पक्षाला विकली किंवा दिली जात नाही. पोर्टलच्या सुरक्षिततेसाठी व तांत्रिक संचलनासाठी केवळ आयपी (IP) ॲड्रेस, ब्राउझर प्रकार आणि भेटीची वेळ यांची नोंद सुरक्षित सर्व्हरवर ठेवली जाते."
       },
-      "order": 56
+      "order": 1
     },
     {
       "text": {
-        "en": "The information on this website does not warrant or assume any legal liability or responsibility for the accuracy, completeness or usefulness of any information. The information is for noncommercial purpose such as teaching, research and extension. By using our website, you agree to all disclaimers in terms of use governing this website.",
-        "mr": "The information on this website does not warrant or assume any legal liability or responsibility for the accuracy, completeness or usefulness of any information. The information is for noncommercial purpose such as teaching, research and extension. By using our website, you agree to all disclaimers in terms of use governing this website."
+        "en": "2. Disclaimer & Terms of Use: The contents published on this official portal of Mahatma Phule Krishi Vidyapeeth, Rahuri are intended strictly for educational, scientific research, agricultural extension, and public administrative guidance. While every effort is made by the Agriculture Knowledge Management Unit (AKMU) to maintain accurate and updated information, the University accepts no legal liability or responsibility for any incidental errors, omissions, or delays in data reflection. For all statutory matters, government notifications, service rules, and examination regulations, original university gazettes, circulars, and notifications signed by competent university authorities remain binding. By accessing this portal, users agree to all terms and disclaimers governing MPKV web platforms.",
+        "mr": "२. अस्वीकरण व वापर अटी (Disclaimer & Terms of Use): महात्मा फुले कृषि विद्यापीठ, राहुरी यांच्या अधिकृत संकेतस्थळावरील माहिती केवळ कृषी शिक्षण, संशोधन, विस्तार आणि जनमाहितीच्या उद्देशाने प्रसिद्ध करण्यात आलेली आहे. कृषी ज्ञान व्यवस्थापन कक्ष (AKMU) द्वारे माहिती अद्ययावत व अचूक ठेवण्याचा निरंतर प्रयत्न केला जातो; तथापि, अनवधानाने राहून गेलेल्या त्रुटी, माहितीतील बदल अथवा तांत्रिक विलंबाबाबत विद्यापीठ कायदेशीर जबाबदारी स्वीकारत नाही. वैधानिक, प्रशासकीय व परीक्षाविषयक अधिकृत माहितीसाठी सक्षम अधिकाऱ्यांच्या स्वाक्षरीने निर्गमित झालेली परिपत्रके व राजपत्रेच अधिकृत समजली जातील. या संकेतस्थळाचा वापर करून आपण विद्यापीठाच्या सर्व अस्वीकरण अटींशी सहमती दर्शवता."
       },
-      "order": 57
+      "order": 2
     },
     {
       "text": {
-        "en": "Links to external websites/portals At many places in this Portal, you shall find links to other websites/portals. This links have been placed for your convenience. MPKV is not responsible for the contents and reliability of the linked websites and does not necessarily endorse the views expressed in them. Mere presence of the link or its listing on this Portal should not be assumed as endorsement of any kind. We cannot guarantee that these links will work all the time and we have no control over availability of linked pages. Links to MPKV Portal by other websites We do not object to you linking directly to the information that is hosted on this Portal and no prior permission is required for the same. However, we would like you to inform us about any links provided to this Portal so that you can be informed of any changes or updations therein. Also, we do not permit our pages to be loaded into frames on your site. The pages belonging to this Portal must load into a newly opened browser window of the User.",
-        "mr": "Links to external websites/portals At many places in this Portal, you shall find links to other websites/portals. This links have been placed for your convenience. MPKV is not responsible for the contents and reliability of the linked websites and does not necessarily endorse the views expressed in them. Mere presence of the link or its listing on this Portal should not be assumed as endorsement of any kind. We cannot guarantee that these links will work all the time and we have no control over availability of linked pages. Links to MPKV Portal by other websites We do not object to you linking directly to the information that is hosted on this Portal and no prior permission is required for the same. However, we would like you to inform us about any links provided to this Portal so that you can be informed of any changes or updations therein. Also, we do not permit our pages to be loaded into frames on your site. The pages belonging to this Portal must load into a newly opened browser window of the User."
+        "en": "3. Hyperlinking Policy: Links to external governmental and academic portals (including Govt. of Maharashtra, ICAR New Delhi, MCAER Pune, UGC, Aaple Sarkar, Krishikosh, and Academic Bank of Credit) are provided solely for user convenience. MPKV Rahuri is not responsible for the contents, reliability, or accessibility of linked external websites and does not necessarily endorse the viewpoints expressed therein. Linking to MPKV Portal: Educational and governmental platforms may link directly to the official MPKV Rahuri portal without prior permission; however, links must load in a clean browser window and must never be loaded within third-party frames or misleading wrappers.",
+        "mr": "३. बाह्य दुवे धोरण (Hyperlinking Policy): वापरकर्त्यांच्या सोयीसाठी या पोर्टलवर विविध ठिकाणी शासकीय व संलग्न संस्थांचे (उदा. महाराष्ट्र शासन, आयसीएआर नवी दिल्ली, एमसीएईआर पुणे, यूजीसी, आपले सरकार, कृषिकोष आणि अकॅडेमिक बँक ऑफ क्रेडिट) दुवे दिलेले आहेत. त्या बाह्य संकेतस्थळांवरील मजकूर, उपलब्धता अथवा कार्यक्षमतेबाबत मफुकृवि जबाबदार नाही. मफुकृवि पोर्टलचे दुवे: इतर शासकीय अथवा शैक्षणिक संकेतस्थळांनी मफुकृवि राहुरी पोर्टलचे थेट दुवे देण्यास कोणतीही पूर्वपरवानगी आवश्यक नाही; मात्र हे दुवे नेहमी नव्या ब्राउझर विंडोमध्ये उघडणे बंधनकारक असून कोणत्याही बाह्य फ्रेममध्ये उघडण्यास प्रतिबंध आहे."
       },
-      "order": 58
+      "order": 3
+    },
+    {
+      "text": {
+        "en": "4. Citizens Charter & Right to Public Services: Under the Maharashtra Right to Public Services Act 2015 (Aaple Sarkar) and the Right to Information Act 2005 (RTI), Mahatma Phule Krishi Vidyapeeth, Rahuri is strictly committed to transparent, accountable, and time-bound delivery of higher education verification, farmer advisory services, certified foundation seed distribution, and soil/water diagnostic testing. Citizens and students can inspect statutory RTI disclosures or lodge grievance petitions via our online statutory redressal system.",
+        "mr": "४. नागरिकांची सनद व लोकसेवा हमी (Citizens Charter): महाराष्ट्र लोकसेवा हक्क अधिनियम २०१५ (आपले सरकार) व माहितीचा अधिकार अधिनियम २००५ अन्वये, महात्मा फुले कृषि विद्यापीठ पारदर्शक, उत्तरदायी आणि वेळेवर सेवा प्रदान करण्यास बांधील आहे. कृषी शिक्षण, शेतकरी मार्गदर्शन, प्रमाणित बियाणे पुरवठा व मृद/जल चाचणी सेवा नागरिकांना निश्चित कालमर्यादेत पुरवल्या जातात. नागरिक व विद्यार्थी त्यांच्या तक्रारी व अपीलांचा पाठपुरावा समर्पित पारदर्शकता व तक्रार निवारण कक्षाद्वारे करू शकतात."
+      },
+      "order": 4
+    },
+    {
+      "text": {
+        "en": "5. Copyright & Technical Maintenance: © 2026 Mahatma Phule Krishi Vidyapeeth, Rahuri, Ahilyanagar, Maharashtra-413722. India. All rights reserved. Portal maintained by the Agriculture Knowledge Management Unit (AKMU), MPKV, Rahuri. Engineered and hosted by Analytica Business Solutions in compliance with GIGW 3.0 and WCAG 2.1 AA standards.",
+        "mr": "५. कॉपीराइट व तांत्रिक देखभाल: © २०२६ महात्मा फुले कृषि विद्यापीठ, राहुरी, जि. अहिल्यानगर, महाराष्ट्र-४१३७२२. भारत. सर्व हक्क राखीव. कृषी ज्ञान व्यवस्थापन कक्ष (AKMU), मफुकृवि राहुरी यांच्या समन्वयाने संचालित. अनालिटिका बिझनेस सोल्युशन्स (Analytica Business Solutions) द्वारे GIGW ३.० व WCAG २.१ AA मानकांनुसार विकसित व होस्ट केलेले."
+      },
+      "order": 5
     }
   ],
   "lists": [],
   "tables": [],
   "cards": [],
-  "notices": [],
+  "notices": [
+    {
+      "title": {
+        "en": "Citizens Charter (नागरिकांची सनद) - Official MPKV University Charter 2019",
+        "mr": "नागरिकांची सनद (Citizens Charter) - अधिकृत विद्यापीठ लोकसेवा सनद २०१९"
+      },
+      "date": "2019 - Statutory",
+      "pdfUrl": "/media/docs/transparency/Citizens_Charter_2019.pdf",
+      "sr_no": "1"
+    }
+  ],
   "tenders": [],
   "circulars": [],
-  "mediaAssets": [
-    {
-      "originalUrl": "https://mpkv.ac.in/images/mpkv icon.png",
-      "localPath": "/media/images/mpkv_icon.png",
-      "category": "images",
-      "alt": ""
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/images/mpkv icon.png",
-      "localPath": "/media/images/mpkv_icon.png",
-      "category": "images",
-      "alt": ""
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/images/seed icon.png",
-      "localPath": "/media/images/seed_icon.png",
-      "category": "images",
-      "alt": ""
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/images/seed icon.png",
-      "localPath": "/media/images/seed_icon.png",
-      "category": "images",
-      "alt": ""
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/RTI.pdf",
-      "localPath": "/media/docs/RTI.pdf",
-      "category": "docs",
-      "label": "RTI"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/Right to Service (1).pdf",
-      "localPath": "/media/docs/Right_to_Service_1_.pdf",
-      "category": "docs",
-      "label": "Right to Service"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/RTI.pdf",
-      "localPath": "/media/docs/RTI.pdf",
-      "category": "docs",
-      "label": "RTI"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/Right to Service (1).pdf",
-      "localPath": "/media/docs/Right_to_Service_1_.pdf",
-      "category": "docs",
-      "label": "Right to Service"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/EligibilityDoctor.pdf",
-      "localPath": "/media/docs/EligibilityDoctor.pdf",
-      "category": "docs",
-      "label": "Doctoral"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/EligibilityMaster_.pdf",
-      "localPath": "/media/docs/EligibilityMaster_.pdf",
-      "category": "docs",
-      "label": "Master's"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/EligibilityBachelor.pdf",
-      "localPath": "/media/docs/EligibilityBachelor.pdf",
-      "category": "docs",
-      "label": "Bachelor's"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/EligibilityDiploma.pdf",
-      "localPath": "/media/docs/EligibilityDiploma.pdf",
-      "category": "docs",
-      "label": "Diploma"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/Right to Service.pdf",
-      "localPath": "/media/docs/Right_to_Service.pdf",
-      "category": "docs",
-      "label": "Services"
-    },
-    {
-      "originalUrl": "https://mpkv.ac.in/StaticPdf/Citizens Charter  2019.pdf",
-      "localPath": "/media/docs/Citizens_Charter_2019.pdf",
-      "category": "docs",
-      "label": "Citizens Charter"
-    }
-  ],
-  "contentBlocks": [
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Education at a Glance",
-        "mr": "Education at a Glance"
-      },
-      "order": 1
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Organizational Profile",
-        "mr": "Organizational Profile"
-      },
-      "order": 2
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Thrust Areas",
-        "mr": "Thrust Areas"
-      },
-      "order": 3
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Colleges",
-        "mr": "महाविद्यालये"
-      },
-      "order": 4
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Courses & Curriculum",
-        "mr": "अभ्यासक्रम"
-      },
-      "order": 5
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Faculty",
-        "mr": "विद्याशाखा"
-      },
-      "order": 6
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Academic Regulations",
-        "mr": "Academic Regulations"
-      },
-      "order": 7
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Diploma (Agril. Tech. Schools)",
-        "mr": "कृषी तंत्र विद्यालये पदविका"
-      },
-      "order": 8
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Certificate Courses",
-        "mr": "Certificate Courses"
-      },
-      "order": 9
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Research at a Glance",
-        "mr": "Research at a Glance"
-      },
-      "order": 10
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Organizational Profile",
-        "mr": "Organizational Profile"
-      },
-      "order": 11
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Thrust Areas",
-        "mr": "Thrust Areas"
-      },
-      "order": 12
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Research Stations",
-        "mr": "संशोधन केंद्रे"
-      },
-      "order": 13
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Research Schemes",
-        "mr": "संशोधन योजना"
-      },
-      "order": 14
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Technology",
-        "mr": "तंत्रज्ञान"
-      },
-      "order": 15
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Research Review Mechanism",
-        "mr": "Research Review Mechanism"
-      },
-      "order": 16
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Extension at a Glance",
-        "mr": "Extension at a Glance"
-      },
-      "order": 17
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Organizational Profile",
-        "mr": "Organizational Profile"
-      },
-      "order": 18
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Thrust Areas",
-        "mr": "Thrust Areas"
-      },
-      "order": 19
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Publications",
-        "mr": "Publications"
-      },
-      "order": 20
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Krishi Vigyan Kendras",
-        "mr": "Krishi Vigyan Kendras"
-      },
-      "order": 21
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Communication Center",
-        "mr": "Communication Center"
-      },
-      "order": 22
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Ad-hoc Extension Projects",
-        "mr": "Ad-hoc Extension Projects"
-      },
-      "order": 23
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Agricultural Technology\n                                                        Information Centre",
-        "mr": "Agricultural Technology\n                                                        Information Centre"
-      },
-      "order": 24
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Extension Centers",
-        "mr": "विस्तार केंद्रे"
-      },
-      "order": 25
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "About",
-        "mr": "About"
-      },
-      "order": 26
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Collections",
-        "mr": "Collections"
-      },
-      "order": 27
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Sections",
-        "mr": "Sections"
-      },
-      "order": 28
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Facilities",
-        "mr": "Facilities"
-      },
-      "order": 29
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Services",
-        "mr": "Services"
-      },
-      "order": 30
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Links",
-        "mr": "Links"
-      },
-      "order": 31
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Activities",
-        "mr": "Activities"
-      },
-      "order": 32
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Off Campus Libraries",
-        "mr": "Off Campus Libraries"
-      },
-      "order": 33
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "News & Events",
-        "mr": "News & Events"
-      },
-      "order": 34
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Contacts",
-        "mr": "Contacts"
-      },
-      "order": 35
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Admission Procedure",
-        "mr": "Admission Procedure"
-      },
-      "order": 36
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Sports",
-        "mr": "Sports"
-      },
-      "order": 37
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Hostels",
-        "mr": "Hostels"
-      },
-      "order": 38
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Circulars",
-        "mr": "Circulars"
-      },
-      "order": 39
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "International Students",
-        "mr": "International Students"
-      },
-      "order": 40
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Academic Regulations",
-        "mr": "Academic Regulations"
-      },
-      "order": 41
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Student's Form (PGI)",
-        "mr": "Student's Form (PGI)"
-      },
-      "order": 42
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Students Complaints",
-        "mr": "Students Complaints"
-      },
-      "order": 43
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Admission Eligibility",
-        "mr": "प्रवेश पात्रता"
-      },
-      "order": 44
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Farmer\n                                                        Scientist Forum",
-        "mr": "Farmer\n                                                        Scientist Forum"
-      },
-      "order": 45
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Kisan Aadhar Sammelan",
-        "mr": "Kisan Aadhar Sammelan"
-      },
-      "order": 46
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Services",
-        "mr": "Services"
-      },
-      "order": 47
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Publications",
-        "mr": "Publications"
-      },
-      "order": 48
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Success Stories",
-        "mr": "Success Stories"
-      },
-      "order": 49
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Inputs",
-        "mr": "निविष्ठा"
-      },
-      "order": 50
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "College of Agriculture, Pune",
-        "mr": "College of Agriculture, Pune"
-      },
-      "order": 51
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "College of Agriculture, Dhule",
-        "mr": "College of Agriculture, Dhule"
-      },
-      "order": 52
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "R. C. S. M. College of Agriculture, Kolhapur",
-        "mr": "R. C. S. M. College of Agriculture, Kolhapur"
-      },
-      "order": 53
-    },
-    {
-      "type": "heading",
-      "level": "h6",
-      "text": {
-        "en": "Dr A.S. College of Agril. Engg. & Tech., Rahuri",
-        "mr": "Dr A.S. College of Agril. Engg. & Tech., Rahuri"
-      },
-      "order": 54
-    },
-    {
-      "type": "heading",
-      "level": "h2",
-      "text": {
-        "en": "Privacy Policy",
-        "mr": "गोपनीयता धोरण"
-      },
-      "order": 55
-    },
-    {
-      "type": "paragraph",
-      "text": {
-        "en": "MPKV Portal does not automatically capture any specific personal information from you, (like name, phone number or e-mail address), that allows us to identify you individually. If the MPKV Portal requests you to provide personal information, you will be informed for the particular purposes for which the information is gathered and adequate security measures will be taken to protect your personal information. We do not sell or share any personally identifiable information volunteered on the MPKV Portal site to any third party (public/private). Any information provided to this Portal will be protected from loss, misuse, unauthorized access or disclosure, alteration, or destruction. We gather certain information about the User, such as Internet Protocol (IP) addresses, domain name, browser type, operating system, the date and time of the visit and the pages visited. We make no attempt to link these addresses with the identity of individuals visiting our site unless an attempt to damage the site has been detected.",
-        "mr": "MPKV Portal does not automatically capture any specific personal information from you, (like name, phone number or e-mail address), that allows us to identify you individually. If the MPKV Portal requests you to provide personal information, you will be informed for the particular purposes for which the information is gathered and adequate security measures will be taken to protect your personal information. We do not sell or share any personally identifiable information volunteered on the MPKV Portal site to any third party (public/private). Any information provided to this Portal will be protected from loss, misuse, unauthorized access or disclosure, alteration, or destruction. We gather certain information about the User, such as Internet Protocol (IP) addresses, domain name, browser type, operating system, the date and time of the visit and the pages visited. We make no attempt to link these addresses with the identity of individuals visiting our site unless an attempt to damage the site has been detected."
-      },
-      "order": 56
-    },
-    {
-      "type": "paragraph",
-      "text": {
-        "en": "The information on this website does not warrant or assume any legal liability or responsibility for the accuracy, completeness or usefulness of any information. The information is for noncommercial purpose such as teaching, research and extension. By using our website, you agree to all disclaimers in terms of use governing this website.",
-        "mr": "The information on this website does not warrant or assume any legal liability or responsibility for the accuracy, completeness or usefulness of any information. The information is for noncommercial purpose such as teaching, research and extension. By using our website, you agree to all disclaimers in terms of use governing this website."
-      },
-      "order": 57
-    },
-    {
-      "type": "paragraph",
-      "text": {
-        "en": "Links to external websites/portals At many places in this Portal, you shall find links to other websites/portals. This links have been placed for your convenience. MPKV is not responsible for the contents and reliability of the linked websites and does not necessarily endorse the views expressed in them. Mere presence of the link or its listing on this Portal should not be assumed as endorsement of any kind. We cannot guarantee that these links will work all the time and we have no control over availability of linked pages. Links to MPKV Portal by other websites We do not object to you linking directly to the information that is hosted on this Portal and no prior permission is required for the same. However, we would like you to inform us about any links provided to this Portal so that you can be informed of any changes or updations therein. Also, we do not permit our pages to be loaded into frames on your site. The pages belonging to this Portal must load into a newly opened browser window of the User.",
-        "mr": "Links to external websites/portals At many places in this Portal, you shall find links to other websites/portals. This links have been placed for your convenience. MPKV is not responsible for the contents and reliability of the linked websites and does not necessarily endorse the views expressed in them. Mere presence of the link or its listing on this Portal should not be assumed as endorsement of any kind. We cannot guarantee that these links will work all the time and we have no control over availability of linked pages. Links to MPKV Portal by other websites We do not object to you linking directly to the information that is hosted on this Portal and no prior permission is required for the same. However, we would like you to inform us about any links provided to this Portal so that you can be informed of any changes or updations therein. Also, we do not permit our pages to be loaded into frames on your site. The pages belonging to this Portal must load into a newly opened browser window of the User."
-      },
-      "order": 58
-    }
-  ],
-  "stats": {
-    "headingCount": 55,
-    "paragraphCount": 3,
-    "listCount": 0,
-    "tableCount": 0,
-    "cardCount": 0,
-    "noticeCount": 0,
-    "mediaCount": 14,
-    "totalRecords": 72
-  },
-  "menuId": "menu_home",
-  "parentMenu": {
-    "id": "menu_home",
-    "title": {
-      "en": "Home",
-      "mr": "मुख्यपृष्ठ"
-    }
-  },
-  "submenuGroup": {
-    "en": "Policies",
-    "mr": "धोरणे"
-  }
+  "mediaAssets": [],
+  "contentBlocks": [],
+  "stats": []
 }

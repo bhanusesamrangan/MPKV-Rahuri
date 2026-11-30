@@ -19,6 +19,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { useAccessibility, ContrastMode } from '@/context/AccessibilityContext';
 import { AudioCenterModal } from './AudioCenterModal';
+import { SearchAutocomplete } from './SearchAutocomplete';
 
 export const Topbar: React.FC = () => {
   const { language, setLanguage } = useLanguage();
@@ -36,11 +37,22 @@ export const Topbar: React.FC = () => {
 
   const [panelOpen, setPanelOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [isAudioModalOpen, setIsAudioModalOpen] = useState(false);
   const [activeAudioTab, setActiveAudioTab] = useState<'rajya' | 'uni' | 'icar' | 'radio'>('rajya');
 
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Global Ctrl+K / Cmd+K listener to toggle search from anywhere
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
 
   // Close accessibility popover when clicking outside (MahaPrisons pattern)
   useEffect(() => {
@@ -61,13 +73,6 @@ export const Topbar: React.FC = () => {
   const openAudioModal = (tab: 'rajya' | 'uni' | 'icar' | 'radio') => {
     setActiveAudioTab(tab);
     setIsAudioModalOpen(true);
-  };
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      window.location.href = `/?search=${encodeURIComponent(searchQuery.trim())}`;
-    }
   };
 
   const getContrastLabel = (mode: ContrastMode) => {
@@ -166,27 +171,15 @@ export const Topbar: React.FC = () => {
                 </a>
               </div>
 
-              {/* Toggleable Search Box */}
+              {/* Interactive Autocomplete Search Box */}
               {searchOpen && (
-                <form
-                  onSubmit={handleSearchSubmit}
-                  className="flex items-center relative animate-in slide-in-from-right-3 duration-200"
-                >
-                  <input
-                    type="text"
-                    placeholder={language === 'mr' ? 'पोर्टलवर शोधा...' : 'Search portal...'}
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-2.5 pr-7 py-0.5 w-24 sm:w-44 bg-white border border-slate-200 rounded-lg text-[11px] focus:outline-none focus:border-emerald-600 text-slate-800 placeholder-slate-400 shadow-2xs"
+                <div className="relative animate-in slide-in-from-right-3 duration-200">
+                  <SearchAutocomplete
+                    variant="topbar"
                     autoFocus
+                    onClose={() => setSearchOpen(false)}
                   />
-                  <button
-                    type="submit"
-                    className="absolute right-2 text-slate-400 hover:text-slate-700 cursor-pointer"
-                  >
-                    <Search className="w-3.5 h-3.5" />
-                  </button>
-                </form>
+                </div>
               )}
 
               {/* Search Icon */}
@@ -196,7 +189,8 @@ export const Topbar: React.FC = () => {
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   : 'bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 border-slate-200 shadow-2xs'
                   }`}
-                title={language === 'mr' ? 'शोधा' : 'Search'}
+                title={language === 'mr' ? 'शोधा (Ctrl+K)' : 'Search (Ctrl+K)'}
+                aria-label={language === 'mr' ? 'शोधा' : 'Search'}
               >
                 <Search className="w-3.5 h-3.5" />
               </button>

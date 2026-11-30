@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import navMenuData from '@/data/scraped/navigation_menu.json';
+import { SearchAutocomplete } from './SearchAutocomplete';
 import {
   Home,
   GraduationCap,
@@ -354,31 +355,41 @@ export const MegaMenu: React.FC = () => {
 
               if (childrenCount === 1) {
                 gridCols = 'grid-cols-1';
-                widthClass = 'w-[420px]';
+                widthClass = 'w-[380px] sm:w-[420px]';
                 alignClass = item.id === 'menu_alumni' ? 'right-0' : 'left-0';
               } else if (childrenCount === 2) {
                 gridCols = 'grid-cols-2';
-                widthClass = 'w-[720px] xl:w-[800px]';
-                alignClass = item.id === 'menu_farmer' ? 'right-0 lg:-right-16 xl:-right-24' : (item.id === 'menu_students' ? '-left-32 xl:-left-12' : (item.id === 'menu_library' ? '-left-16 xl:left-0' : 'left-0'));
+                widthClass = 'w-[680px] xl:w-[740px]';
+                alignClass =
+                  item.id === 'menu_farmer'
+                    ? 'right-0 lg:-right-16 xl:-right-24'
+                    : item.id === 'menu_students'
+                    ? '-left-32 xl:-left-12'
+                    : item.id === 'menu_library'
+                    ? '-left-16 xl:left-0'
+                    : 'left-0';
               } else if (childrenCount === 3) {
                 gridCols = 'grid-cols-3';
                 if (item.id === 'menu_farmer') {
-                  widthClass = 'w-[760px] xl:w-[840px] 2xl:w-[880px]';
+                  widthClass = 'w-[760px] xl:w-[820px] 2xl:w-[860px]';
                   alignClass = 'right-0 lg:-right-16 xl:-right-24';
                 } else {
-                  widthClass = 'w-[960px] xl:w-[1100px]';
+                  widthClass = 'w-[780px] xl:w-[860px] 2xl:w-[900px]';
                   alignClass = 'left-0';
                 }
               } else if (childrenCount >= 4) {
                 gridCols = 'grid-cols-2 lg:grid-cols-4';
-                if (item.id === 'menu_research') {
-                  widthClass = 'w-[840px] xl:w-[900px] 2xl:w-[940px]';
+                if (item.id === 'menu_education') {
+                  widthClass = 'w-[780px] xl:w-[840px] 2xl:w-[880px]';
+                  alignClass = 'left-0';
+                } else if (item.id === 'menu_research') {
+                  widthClass = 'w-[800px] xl:w-[860px] 2xl:w-[900px]';
                   alignClass = '-left-12 xl:-left-20 2xl:-left-24';
                 } else if (item.id === 'menu_farmer') {
-                  widthClass = 'w-[760px] xl:w-[840px] 2xl:w-[880px]';
+                  widthClass = 'w-[760px] xl:w-[820px] 2xl:w-[860px]';
                   alignClass = 'right-0 lg:-right-16 xl:-right-24';
                 } else {
-                  widthClass = 'w-[1140px] xl:w-[1320px] 2xl:w-[1440px]';
+                  widthClass = 'w-[780px] xl:w-[840px] 2xl:w-[880px]';
                   alignClass = 'left-0';
                 }
               }
@@ -470,7 +481,19 @@ export const MegaMenu: React.FC = () => {
                       onMouseEnter={handleDropdownMouseEnter}
                       onMouseLeave={handleDropdownMouseLeave}
                     >
-                      <div className={`${widthClass} max-w-[calc(100vw-2.5rem)] whitespace-normal bg-white text-slate-800 shadow-2xl rounded-2xl border border-stone-200/90 ${item.id === 'menu_research' ? 'p-5 xl:p-6' : 'p-5 xl:p-6'} grid ${gridCols} ${item.id === 'menu_research' ? 'gap-x-5 xl:gap-x-6' : 'gap-x-6 xl:gap-x-8'} gap-y-5 relative`}>
+                      <div
+                        className={`${widthClass} max-w-[calc(100vw-2.5rem)] whitespace-normal bg-white text-slate-800 shadow-2xl rounded-2xl border border-stone-200/90 ${
+                          item.id === 'menu_education' || item.id === 'menu_research'
+                            ? 'p-4.5 xl:p-5'
+                            : 'p-5 xl:p-6'
+                        } grid ${gridCols} ${
+                          item.id === 'menu_education'
+                            ? 'gap-x-4 xl:gap-x-5'
+                            : item.id === 'menu_research'
+                            ? 'gap-x-5 xl:gap-x-6'
+                            : 'gap-x-6 xl:gap-x-8'
+                        } gap-y-5 relative`}
+                      >
                         {/* Top Accent Gradient Line */}
                         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 via-amber-400 to-emerald-600 rounded-t-2xl" />
 
@@ -581,6 +604,18 @@ export const MegaMenu: React.FC = () => {
               >
                 <X className="w-4 h-4" />
               </button>
+            </div>
+
+            {/* Mobile Drawer Search Bar */}
+            <div className="px-3 pt-3 pb-2 border-b border-white/10 bg-black/15">
+              <SearchAutocomplete
+                variant="mobile"
+                onSelect={() => {
+                  setIsMobileOpen(false);
+                  setExpandedCategory(null);
+                  setExpandedGroup(null);
+                }}
+              />
             </div>
 
             {/* Drawer Body - Scrollable Nested Accordion Hierarchy */}

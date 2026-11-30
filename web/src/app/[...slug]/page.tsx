@@ -19,6 +19,7 @@ import { AlumniPortalView } from '@/views/Stakeholder/AlumniPortalView';
 import { GuestHouseView } from '@/views/Stakeholder/GuestHouseView';
 import { TrainingsView } from '@/views/Stakeholder/TrainingsView';
 import { TransparencyRtiView } from '@/views/Stakeholder/TransparencyRtiView';
+import { PrivacyPolicyView } from '@/views/Stakeholder/PrivacyPolicyView';
 import { CentralAdministrationView } from '@/views/Stakeholder/CentralAdministrationView';
 import { AboutMahatmaPhuleView } from '@/views/About/AboutMahatmaPhuleView';
 import { MpkvAtAGlanceView } from '@/views/About/MpkvAtAGlanceView';
@@ -84,7 +85,7 @@ import { StudentComplaintsView } from '@/views/Students/StudentComplaintsView';
 import { StudentScholarshipsView } from '@/views/Students/StudentScholarshipsView';
 import { StudentGalleryView } from '@/views/Students/StudentGalleryView';
 
-// Specialized Farmer Views (7 Unique Designs)
+// Specialized Farmer Views (8 Unique Designs)
 import { FarmerScientistForumView } from '@/views/Farmer/FarmerScientistForumView';
 import { FarmerKisanAadharView } from '@/views/Farmer/FarmerKisanAadharView';
 import { FarmerServicesView } from '@/views/Farmer/FarmerServicesView';
@@ -92,6 +93,7 @@ import { FarmerSuccessStoriesView } from '@/views/Farmer/FarmerSuccessStoriesVie
 import { FarmerSeedsView } from '@/views/Farmer/FarmerSeedsView';
 import { FarmerNurseryView } from '@/views/Farmer/FarmerNurseryView';
 import { FarmerInputsView } from '@/views/Farmer/FarmerInputsView';
+import { AgroAdvisoryView } from '@/views/Farmer/AgroAdvisoryView';
 
 interface PageProps {
   params: Promise<{
@@ -103,15 +105,52 @@ export async function generateMetadata({ params }: PageProps) {
   const resolvedParams = await params;
   const slugArray = resolvedParams.slug || [];
   const page = getPageData(slugArray);
+  const cleanPath = slugArray.join('/');
 
   if (page?.title) {
     const enTitle = typeof page.title === 'object' ? page.title.en : page.title;
+    const mrTitle = typeof page.title === 'object' ? page.title.mr : null;
+    const displayTitle = mrTitle ? `${enTitle} (${mrTitle})` : enTitle;
+
+    const description =
+      page.hero?.subtitle?.en ||
+      page.hero?.subheadline?.en ||
+      (typeof page.paragraphs?.[0] === 'object' ? page.paragraphs[0]?.en : page.paragraphs?.[0]) ||
+      `Official portal page for ${enTitle} at Mahatma Phule Krishi Vidyapeeth (MPKV), Rahuri, Maharashtra.`;
+
+    const pageUrl = `https://mpkv.ac.in/${cleanPath}`;
+
     return {
-      title: `${enTitle} | MPKV Rahuri`,
-      description:
-        page.hero?.subtitle?.en ||
-        page.hero?.subheadline?.en ||
-        'Official Portal of Mahatma Phule Krishi Vidyapeeth, Rahuri.',
+      title: `${displayTitle} | MPKV Rahuri`,
+      description,
+      alternates: {
+        canonical: `/${cleanPath}`,
+      },
+      openGraph: {
+        title: `${enTitle} | MPKV Rahuri`,
+        description,
+        url: pageUrl,
+        siteName: 'Mahatma Phule Krishi Vidyapeeth, Rahuri',
+        images: [
+          {
+            url: page.hero?.image || '/media/logos/Logo.png',
+            width: 800,
+            height: 600,
+            alt: enTitle,
+          },
+        ],
+        type: 'website',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${enTitle} | MPKV Rahuri`,
+        description,
+        images: [page.hero?.image || '/media/logos/Logo.png'],
+      },
+      robots: {
+        index: true,
+        follow: true,
+      },
     };
   }
 
@@ -420,6 +459,19 @@ export default async function CatchAllPage({ params }: PageProps) {
     return <TransparencyRtiView pageData={page} />;
   }
 
+  // 18b. Website Policies, Privacy Policy, Terms of Use & Citizens Charter
+  if (
+    pageSlug === 'privacy-policy' ||
+    pageSlug === 'privacypolicy' ||
+    pageSlug === 'privacepolicy' ||
+    fullPath === 'privacy-policy' ||
+    fullPath === 'home/privacepolicy' ||
+    fullPath === 'home/privacypolicy' ||
+    fullPath === 'policies'
+  ) {
+    return <PrivacyPolicyView pageData={page} />;
+  }
+
   // 19. Central Administration & Statutory Leadership
   if (
     pageSlug === 'administration' ||
@@ -623,6 +675,24 @@ export default async function CatchAllPage({ params }: PageProps) {
       ? 'bio-fertilizers'
       : 'all';
     return <FarmerInputsView pageData={page} focusProduct={focus} />;
+  }
+
+  // Specialized Agro-Met Advisory (GKMS & AICRP Agrometeorology)
+  if (
+    pageSlug === 'agro-advisories' ||
+    pageSlug === 'agro-advisory' ||
+    pageSlug === 'weekly-agro-advisory' ||
+    fullPath === 'agro-advisories' ||
+    fullPath === 'agro-advisory' ||
+    fullPath === 'weekly-agro-advisory' ||
+    fullPath === 'home/agroadd' ||
+    fullPath === 'Home/AgroAdd' ||
+    fullPath === 'farmer/advisories' ||
+    fullPath === 'farmer/weather' ||
+    fullPath === 'farmer/agro-advisory' ||
+    fullPath === 'agromet-advisory'
+  ) {
+    return <AgroAdvisoryView pageData={page} />;
   }
 
   // 19h. Agricultural Knowledge Management Unit (AKMU) & NKN Cyber Centre

@@ -19,6 +19,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { ResearchBreadcrumb } from './components/ResearchBreadcrumb';
 import { ResearchHero } from './components/ResearchHero';
+import { TableActionToolbar } from '@/components/TableActionToolbar';
 
 interface ResearchFarmImplementsViewProps {
   pageData?: any;
@@ -175,13 +176,25 @@ export const ResearchFarmImplementsView: React.FC<ResearchFarmImplementsViewProp
                 </button>
               ))}
             </div>
+
+            <div className="shrink-0">
+              <TableActionToolbar
+                tableId="farm-implements-table"
+                title={language === 'mr' ? 'विकसित शेती अवजारे व यंत्रे - मफुकृवि राहुरी' : 'Developed Farm Implements & Machinery - MPKV Rahuri'}
+                compact
+              />
+            </div>
           </div>
         </div>
 
         {/* Implements Table / Catalog */}
         <div className="rounded-3xl bg-white border border-stone-200/90 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <table
+              id="farm-implements-table"
+              data-manual-toolbar="true"
+              className="w-full text-left text-xs sm:text-sm border-collapse"
+            >
               <thead>
                 <tr className="border-b-2 border-stone-300 bg-stone-100/90 text-stone-900">
                   <th className="py-3.5 px-4 font-bold uppercase w-16 text-center">{language === 'mr' ? 'अ.क्र.' : 'Sr.'}</th>

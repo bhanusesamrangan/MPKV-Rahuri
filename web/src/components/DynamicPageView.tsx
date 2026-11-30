@@ -25,6 +25,7 @@ import {
   List,
   Eye
 } from 'lucide-react';
+import { TableActionToolbar } from '@/components/TableActionToolbar';
 
 interface DynamicPageViewProps {
   slug: string;
@@ -311,7 +312,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
           {paragraphs.length > 0 && (
             <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-[0_2px_15px_rgba(0,0,0,0.02)] border border-slate-200/80 space-y-4">
               {paragraphs.map((p: any, idx: number) => {
-                const text = typeof p === 'object' ? getBilingual(p) : p;
+                const text = typeof p === 'object' ? getBilingual(p?.text || p) : p;
                 if (!text || !text.trim()) return null;
                 return (
                   <p
@@ -475,22 +476,32 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
                 key={table.id || tIdx}
                 className="bg-white rounded-3xl p-6 sm:p-8 shadow-[0_2px_15px_rgba(0,0,0,0.02)] border border-slate-200/80 space-y-4"
               >
-                {tableCaption && (
-                  <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
-                    <div className="flex items-center gap-2">
-                      <List className="w-4 h-4 text-emerald-700" />
-                      <h3 className="text-base sm:text-lg font-semibold text-slate-800">
-                        {tableCaption}
-                      </h3>
-                    </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div className="flex items-center gap-2">
+                    <List className="w-4 h-4 text-emerald-700" />
+                    <h3 className="text-base sm:text-lg font-semibold text-slate-800">
+                      {tableCaption || pageTitle}
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-3">
                     <span className="text-xs sm:text-sm text-slate-500 font-medium">
                       {rows.length} {language === 'mr' ? 'नोंदी' : 'records'}
                     </span>
+                    <TableActionToolbar
+                      tableId={`scraped-table-${tIdx}`}
+                      title={tableCaption || pageTitle}
+                      compact
+                    />
                   </div>
-                )}
+                </div>
 
                 <div className="overflow-x-auto rounded-2xl border border-slate-200/80">
-                  <table className="w-full text-left border-collapse text-sm sm:text-base">
+                  <table
+                    id={`scraped-table-${tIdx}`}
+                    data-manual-toolbar="true"
+                    data-table-title={tableCaption || pageTitle}
+                    className="w-full text-left border-collapse text-sm sm:text-base"
+                  >
                     <thead>
                       <tr className="bg-slate-50 text-slate-800 font-semibold border-b border-slate-200 text-xs sm:text-sm uppercase tracking-wider">
                         {headers.map((h: any, hIdx: number) => (

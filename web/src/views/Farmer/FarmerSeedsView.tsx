@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { FarmerBreadcrumb } from './components/FarmerBreadcrumb';
+import { TableActionToolbar } from '@/components/TableActionToolbar';
 
 interface SeedRow {
   srNo: string;
@@ -110,20 +111,32 @@ export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
               ))}
             </div>
 
-            <div className="relative shrink-0">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={language === 'mr' ? 'पीक किंवा वाण शोधा...' : 'Filter crop or variety...'}
-                className="pl-9 pr-3 py-1.5 rounded-xl border border-stone-200 text-xs w-52 focus:outline-lime-700"
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={language === 'mr' ? 'पीक किंवा वाण शोधा...' : 'Filter crop or variety...'}
+                  className="pl-9 pr-3 py-1.5 rounded-xl border border-stone-200 text-xs w-48 sm:w-52 focus:outline-lime-700"
+                />
+              </div>
+
+              <TableActionToolbar
+                tableId="farmer-seeds-table"
+                title={language === 'mr' ? 'प्रमाणित बियाणे साठा - मफुकृवि राहुरी' : 'Certified Seed Availability - MPKV Rahuri'}
+                compact
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
+            <table
+              id="farmer-seeds-table"
+              data-manual-toolbar="true"
+              className="w-full text-left border-collapse text-sm"
+            >
               <thead>
                 <tr className="bg-lime-50/70 text-[11px] uppercase tracking-wider text-slate-600 border-b border-lime-200">
                   <th className="py-3.5 px-5">Sr. No.</th>

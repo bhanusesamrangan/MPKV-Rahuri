@@ -81,7 +81,7 @@ export function clearCollection(key: string): void {
   }
 }
 
-export function trackLocalVisit(baseCount = 142850): number {
+export function trackLocalVisit(baseCount = 761921): number {
   if (!isBrowser()) return baseCount;
   try {
     const savedRaw = window.localStorage.getItem(DB_KEYS.VISITOR_COUNT);
