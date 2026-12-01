@@ -10,7 +10,7 @@ export const Header: React.FC = () => {
   const isMr = language === 'mr';
   const primaryTitle = isMr
     ? 'महात्मा फुले कृषि विद्यापीठ, राहुरी'
-    : 'Mahatma Phule Krishi Vidyapeeth (Agriculture University), Rahuri';
+    : 'Mahatma Phule Krishi Vidyapeeth, Rahuri';
   const locationSubtitle = isMr
     ? 'राहुरी, जि. अहिल्यानगर, महाराष्ट्र • राज्य कृषि विद्यापीठ'
     : 'Rahuri, Dist. Ahilyanagar, Maharashtra • State Agricultural University';

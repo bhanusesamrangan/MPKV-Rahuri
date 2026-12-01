@@ -132,17 +132,17 @@ export const AnnouncementsTabs: React.FC<AnnouncementsTabsProps> = ({
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] space-y-5 sm:space-y-6">
         
         {/* Top Ticker: Live Upcoming Events & Alerts Ribbon (Continuous Auto-Scroll) */}
-        <div className="w-full rounded-2xl bg-gradient-to-r from-amber-500/12 via-emerald-600/10 to-amber-500/12 border border-amber-300/60 p-2 sm:p-2.5 flex items-center gap-3 overflow-hidden shadow-2xs group/ticker">
-          <div className="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-600 text-white font-bold text-xs shadow-xs z-10">
-            <Clock className="w-3.5 h-3.5" />
+        <div className="w-full rounded-2xl bg-gradient-to-r from-amber-500/12 via-emerald-600/10 to-amber-500/12 border border-amber-300/60 p-2.5 sm:p-3 flex items-center gap-3.5 overflow-hidden shadow-2xs group/ticker">
+          <div className="flex-shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs z-10">
+            <Clock className="w-4 h-4" />
             <span>{language === 'mr' ? 'पुढील कार्यक्रम' : 'Upcoming Events'}</span>
           </div>
           <div className="flex-1 min-w-0 overflow-hidden relative">
-            <div className="animate-marquee-continuous flex items-center gap-8 text-xs text-slate-800 font-semibold whitespace-nowrap cursor-pointer">
+            <div className="animate-marquee-continuous flex items-center gap-9 text-sm sm:text-[15px] text-slate-800 font-semibold whitespace-nowrap cursor-pointer">
               {/* Double array ensures seamless, gapless continuous loop */}
               {[...upcomingEvents, ...upcomingEvents].map((evt, idx) => (
                 <span key={idx} className="inline-flex items-center gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-600 flex-shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-amber-600 flex-shrink-0" />
                   <span className="hover:text-amber-900 transition-colors">{getBilingual(evt)}</span>
                 </span>
               ))}

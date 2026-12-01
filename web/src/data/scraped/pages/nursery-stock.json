@@ -7,7 +7,7 @@
       "mr": "शेतकरी सेवा"
     }
   },
-  "scrapedAt": "2026-11-27T05:39:39.775116+00:00",
+  "scrapedAt": "2026-12-01T06:26:50.845Z",
   "slug": "nursery-stock",
   "url": "https://mpkv.ac.in/Farmer/FarmerInputes",
   "route": "/nursery-stock",
@@ -49,59 +49,97 @@
       "mr": "मफुकृवि ११ रोपवाटिका केंद्रे — रोपे व कलमे साठा"
     },
     "subtitle": {
-      "en": "Live regional inventory across 11 MPKV campus, research station & college nurseries (Rahuri, Pune, Ganeshkhind, Kolhapur, Sangli, Solapur, Shrirampur, Lakhmapur, Dhule).",
-      "mr": "राहुरी, पुणे, कोल्हापूर, सांगली, सोलापूर, श्रीरामपूर, लखमापूर आणि धुळे येथील ११ अधिकृत रोपवाटिकांमधील थेट साठा व दरपत्रक."
+      "en": "Official verified stock across 11 MPKV campus, research station & college nurseries (Rahuri, Pune, Ganeshkhind, Kolhapur, Sangli, Solapur, Shrirampur, Lakhmapur & Dhule).",
+      "mr": "राहुरी, पुणे, गणेशखिंड, कोल्हापूर, सांगली, सोलापूर, श्रीरामपूर, लखमापूर आणि धुळे येथील ११ अधिकृत रोपवाटिकांमधील अद्ययावत साठा व दरपत्रक."
     },
     "badge": {
       "en": "11 Nurseries • 57 Plant Lots",
       "mr": "11 केंद्रे • 57 रोप नोंदी"
     }
   },
+  "latestStockDate": "15/10/2026",
+  "totalAvailableQty": 362095,
   "nurseries": [
     {
       "id": "nursery-01",
       "srNo": 1,
-      "centerName": "उद्यानविद्या रोपवाटिका,प्रक्षेत्र मफुकृवि राहुरी,०२४२६-२४३४४२",
-      "phone": "०२४२६-२४३४४२",
+      "centerName": {
+        "mr": "उद्यानविद्या रोपवाटिका, प्रक्षेत्र मफुकृवि राहुरी",
+        "en": "Horticulture Nursery, MPKV Campus Farm, Rahuri"
+      },
+      "shortName": {
+        "mr": "राहुरी (उद्यानविद्या)",
+        "en": "Rahuri (Horticulture)"
+      },
+      "location": {
+        "mr": "राहुरी, जि. अहिल्यानगर",
+        "en": "Rahuri, Ahilyanagar"
+      },
+      "phone": "02426-243442",
+      "phoneMr": "०२४२६-२४३४४२",
       "items": [
         {
           "srNo": "1",
-          "plantName": "डाळिंब वाण फुले भगवा सुपर",
+          "plantName": {
+            "en": "Pomegranate (Phule Bhagwa Super)",
+            "mr": "डाळिंब वाण फुले भगवा सुपर"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "70000",
           "updatedOn": "15/10/2026"
         },
         {
           "srNo": "2",
-          "plantName": "लिंबू वाण फुले सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati)",
+            "mr": "लिंबू वाण फुले सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "5083",
           "updatedOn": "15/10/2026"
         },
         {
           "srNo": "3",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "8531",
           "updatedOn": "15/10/2026"
         },
         {
           "srNo": "4",
-          "plantName": "अंजीर लोकल",
+          "plantName": {
+            "en": "Fig (Local)",
+            "mr": "अंजीर लोकल"
+          },
+          "category": "other",
           "rate": "50",
           "availableQty": "189",
           "updatedOn": "15/10/2026"
         },
         {
           "srNo": "5",
-          "plantName": "चिकू वाण कालीपत्ती",
+          "plantName": {
+            "en": "Sapota / Chikoo (Kalipatti)",
+            "mr": "चिकू वाण कालीपत्ती"
+          },
+          "category": "sapota",
           "rate": "150",
           "availableQty": "154",
           "updatedOn": "15/10/2026"
         },
         {
           "srNo": "6",
-          "plantName": "सीताफळ वाण फुले पुरंदर",
+          "plantName": {
+            "en": "Custard Apple (Phule Purandar)",
+            "mr": "सीताफळ वाण फुले पुरंदर"
+          },
+          "category": "custard-apple",
           "rate": "50",
           "availableQty": "16722",
           "updatedOn": "15/10/2026"
@@ -111,54 +149,94 @@
     {
       "id": "nursery-02",
       "srNo": 2,
-      "centerName": "मध्यवर्ती रोपवाटिका,बियाणे विभाग  मफुकृवि राहुरी,०२४२६-२४३३३८",
-      "phone": "०२४२६-२४३३३८",
+      "centerName": {
+        "mr": "मध्यवर्ती रोपवाटिका, बियाणे विभाग, मफुकृवि राहुरी",
+        "en": "Central Nursery, Seed Department, MPKV Rahuri"
+      },
+      "shortName": {
+        "mr": "राहुरी (मध्यवर्ती)",
+        "en": "Rahuri (Central)"
+      },
+      "location": {
+        "mr": "राहुरी, जि. अहिल्यानगर",
+        "en": "Rahuri, Ahilyanagar"
+      },
+      "phone": "02426-243338",
+      "phoneMr": "०२४२६-२४३३३८",
       "items": [
         {
           "srNo": "1",
-          "plantName": "डाळिंब वाण फुले भगवा सुपर",
+          "plantName": {
+            "en": "Pomegranate (Phule Bhagwa Super)",
+            "mr": "डाळिंब वाण फुले भगवा सुपर"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "2163",
           "updatedOn": "21/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "70885",
           "updatedOn": "21/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "नारळ बाणवली गादीवाफयावरील रोप",
+          "plantName": {
+            "en": "Coconut Banavali (Raised Bed Seedling)",
+            "mr": "नारळ बाणवली गादीवाफयावरील रोप"
+          },
+          "category": "coconut",
           "rate": "120",
           "availableQty": "100",
           "updatedOn": "21/09/2026"
         },
         {
           "srNo": "4",
-          "plantName": "लिंबू वाण साई सरबती",
+          "plantName": {
+            "en": "Acid Lime (Sai Sharbati)",
+            "mr": "लिंबू वाण साई सरबती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1493",
           "updatedOn": "21/09/2026"
         },
         {
           "srNo": "5",
-          "plantName": "सिताफळ  वाण फुले पुरंदर",
+          "plantName": {
+            "en": "Custard Apple (Phule Purandar)",
+            "mr": "सिताफळ वाण फुले पुरंदर"
+          },
+          "category": "custard-apple",
           "rate": "50",
           "availableQty": "11229",
           "updatedOn": "21/09/2026"
         },
         {
           "srNo": "6",
-          "plantName": "चिकू वाण कालीपत्ती",
+          "plantName": {
+            "en": "Sapota / Chikoo (Kalipatti)",
+            "mr": "चिकू वाण कालीपत्ती"
+          },
+          "category": "sapota",
           "rate": "150",
           "availableQty": "844",
           "updatedOn": "21/09/2026"
         },
         {
           "srNo": "7",
-          "plantName": "पेरू वाण सरदार",
+          "plantName": {
+            "en": "Guava (Sardar / L-49)",
+            "mr": "पेरू वाण सरदार"
+          },
+          "category": "guava",
           "rate": "60",
           "availableQty": "11830",
           "updatedOn": "21/09/2026"
@@ -168,54 +246,94 @@
     {
       "id": "nursery-03",
       "srNo": 3,
-      "centerName": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग कृषी विद्यालय, पुणे",
+      "centerName": {
+        "mr": "मोदी बाग रोपवाटिका, उद्यानविद्या विभाग, कृषी महाविद्यालय, पुणे",
+        "en": "Modibag Nursery, Dept. of Horticulture, College of Agriculture, Pune"
+      },
+      "shortName": {
+        "mr": "पुणे (मोदी बाग)",
+        "en": "Pune (Modibag)"
+      },
+      "location": {
+        "mr": "पुणे",
+        "en": "Pune"
+      },
       "phone": "",
+      "phoneMr": "",
       "items": [
         {
           "srNo": "1",
-          "plantName": "शोभिवंत रोपे",
+          "plantName": {
+            "en": "Ornamental Plants",
+            "mr": "शोभिवंत रोपे"
+          },
+          "category": "ornamental",
           "rate": "--",
           "availableQty": "1566",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "लिंबू वाण फुले सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati)",
+            "mr": "लिंबू वाण फुले सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1440",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "सीताफळ वाण फुले पुरंदर",
+          "plantName": {
+            "en": "Custard Apple (Phule Purandar)",
+            "mr": "सीताफळ वाण फुले पुरंदर"
+          },
+          "category": "custard-apple",
           "rate": "50",
           "availableQty": "4183",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "4",
-          "plantName": "डाळिंब वाण फुले भगवा सुपर",
+          "plantName": {
+            "en": "Pomegranate (Phule Bhagwa Super)",
+            "mr": "डाळिंब वाण फुले भगवा सुपर"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "6634",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "5",
-          "plantName": "डाळिंब वाण भगवा",
+          "plantName": {
+            "en": "Pomegranate (Bhagwa)",
+            "mr": "डाळिंब वाण भगवा"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "550",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "6",
-          "plantName": "पेरू वाण सरदार",
+          "plantName": {
+            "en": "Guava (Sardar / L-49)",
+            "mr": "पेरू वाण सरदार"
+          },
+          "category": "guava",
           "rate": "60",
           "availableQty": "6697",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "7",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "20810",
           "updatedOn": "22/09/2026"
@@ -225,96 +343,160 @@
     {
       "id": "nursery-04",
       "srNo": 4,
-      "centerName": "राष्ट्रीय कृषी संशोधन प्रकल्प ,गणेशखिंड, पुणे  ०२०-२५६९३७५०",
-      "phone": "०२०-२५६९३७५०",
+      "centerName": {
+        "mr": "राष्ट्रीय कृषी संशोधन प्रकल्प, गणेशखिंड, पुणे",
+        "en": "National Agricultural Research Project (NARP), Ganeshkhind, Pune"
+      },
+      "shortName": {
+        "mr": "गणेशखिंड, पुणे",
+        "en": "Ganeshkhind, Pune"
+      },
+      "location": {
+        "mr": "गणेशखिंड, पुणे",
+        "en": "Ganeshkhind, Pune"
+      },
+      "phone": "020-25693750",
+      "phoneMr": "०२०-२५६९३७५०",
       "items": [
         {
           "srNo": "1",
-          "plantName": "पेरू वाण फुले अमृत",
+          "plantName": {
+            "en": "Guava (Phule Amrit)",
+            "mr": "पेरू वाण फुले अमृत"
+          },
+          "category": "guava",
           "rate": "60",
           "availableQty": "3781",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "आवळा लोकल",
+          "plantName": {
+            "en": "Aonla / Indian Gooseberry (Local)",
+            "mr": "आवळा लोकल"
+          },
+          "category": "other",
           "rate": "30",
           "availableQty": "414",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "डाळिंब वाण भगवा",
+          "plantName": {
+            "en": "Pomegranate (Bhagwa)",
+            "mr": "डाळिंब वाण भगवा"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "6612",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "4",
-          "plantName": "डाळिंब वाण फुले भगवा सुपर",
+          "plantName": {
+            "en": "Pomegranate (Phule Bhagwa Super)",
+            "mr": "डाळिंब वाण फुले भगवा सुपर"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "4982",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "5",
-          "plantName": "नारळ बाणवली",
+          "plantName": {
+            "en": "Coconut (Banavali)",
+            "mr": "नारळ बाणवली"
+          },
+          "category": "coconut",
           "rate": "250",
           "availableQty": "531",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "6",
-          "plantName": "चिकू वाण कालीपत्ती",
+          "plantName": {
+            "en": "Sapota / Chikoo (Kalipatti)",
+            "mr": "चिकू वाण कालीपत्ती"
+          },
+          "category": "sapota",
           "rate": "150",
           "availableQty": "3812",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "7",
-          "plantName": "शोभिवंत रोपे",
+          "plantName": {
+            "en": "Ornamental Plants",
+            "mr": "शोभिवंत रोपे"
+          },
+          "category": "ornamental",
           "rate": "--",
           "availableQty": "18418",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "8",
-          "plantName": "इतर रोपे",
+          "plantName": {
+            "en": "Other Plants & Grafts",
+            "mr": "इतर रोपे"
+          },
+          "category": "other",
           "rate": "--",
           "availableQty": "3680",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "9",
-          "plantName": "चिंच लोकल",
+          "plantName": {
+            "en": "Tamarind (Local)",
+            "mr": "चिंच लोकल"
+          },
+          "category": "other",
           "rate": "30",
           "availableQty": "2292",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "10",
-          "plantName": "सीताफळ वाण फुले पुरंदर",
+          "plantName": {
+            "en": "Custard Apple (Phule Purandar)",
+            "mr": "सीताफळ वाण फुले पुरंदर"
+          },
+          "category": "custard-apple",
           "rate": "50",
           "availableQty": "2970",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "11",
-          "plantName": "लिंबू वाण फुले सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati)",
+            "mr": "लिंबू वाण फुले सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "4864",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "12",
-          "plantName": "पेरू वाण सरदार",
+          "plantName": {
+            "en": "Guava (Sardar / L-49)",
+            "mr": "पेरू वाण सरदार"
+          },
+          "category": "guava",
           "rate": "60",
           "availableQty": "11545",
           "updatedOn": "22/09/2026"
         },
         {
           "srNo": "13",
-          "plantName": "आंबा वाण केशर ,तोतापुरी, फुले अभिरुची",
+          "plantName": {
+            "en": "Mango (Kesar, Totapuri, Phule Abhiruchi)",
+            "mr": "आंबा वाण केशर ,तोतापुरी, फुले अभिरुची"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "14101",
           "updatedOn": "22/09/2026"
@@ -324,47 +506,83 @@
     {
       "id": "nursery-05",
       "srNo": 5,
-      "centerName": "उद्यानविद्या रोपवाटिका, रा.छ.शा.म. कृषी महाविद्यालय कोल्हापूर ०२३१-२६०७५९०",
-      "phone": "०२३१-२६०७५९०",
+      "centerName": {
+        "mr": "उद्यानविद्या रोपवाटिका, रा.छ.शा.म. कृषी महाविद्यालय, कोल्हापूर",
+        "en": "Horticulture Nursery, RCSM College of Agriculture, Kolhapur"
+      },
+      "shortName": {
+        "mr": "कोल्हापूर (कृषी महा.)",
+        "en": "Kolhapur (COA)"
+      },
+      "location": {
+        "mr": "कोल्हापूर",
+        "en": "Kolhapur"
+      },
+      "phone": "0231-2607590",
+      "phoneMr": "०२३१-२६०७५९०",
       "items": [
         {
           "srNo": "1",
-          "plantName": "शोभिवंत रोपे",
+          "plantName": {
+            "en": "Ornamental Plants",
+            "mr": "शोभिवंत रोपे"
+          },
+          "category": "ornamental",
           "rate": "--",
           "availableQty": "4106",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "इतर रोपे",
+          "plantName": {
+            "en": "Other Plants & Grafts",
+            "mr": "इतर रोपे"
+          },
+          "category": "other",
           "rate": "--",
           "availableQty": "92",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "जांभूळ वाण लोकल",
+          "plantName": {
+            "en": "Jamun (Local)",
+            "mr": "जांभूळ वाण लोकल"
+          },
+          "category": "other",
           "rate": "30",
           "availableQty": "943",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "4",
-          "plantName": "लिंबू वाण फुले सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati)",
+            "mr": "लिंबू वाण फुले सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1779",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "5",
-          "plantName": "चिंच वाण लोकल",
+          "plantName": {
+            "en": "Tamarind (Local)",
+            "mr": "चिंच वाण लोकल"
+          },
+          "category": "other",
           "rate": "30",
           "availableQty": "50",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "6",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "4080",
           "updatedOn": "30/09/2026"
@@ -374,19 +592,39 @@
     {
       "id": "nursery-06",
       "srNo": 6,
-      "centerName": "कृषी संशोधन प्रकल्प,कसबे दिग्रज,सांगली- ०२३३ -२४३७२७५",
-      "phone": "०२३३ -२४३७२७५",
+      "centerName": {
+        "mr": "कृषी संशोधन प्रकल्प, कसबे दिग्रज, सांगली",
+        "en": "Agricultural Research Station, Kasabe Digraj, Sangli"
+      },
+      "shortName": {
+        "mr": "कसबे दिग्रज, सांगली",
+        "en": "Kasabe Digraj, Sangli"
+      },
+      "location": {
+        "mr": "कसबे दिग्रज, सांगली",
+        "en": "Kasabe Digraj, Sangli"
+      },
+      "phone": "0233-2437275",
+      "phoneMr": "०२३३-२४३७२७५",
       "items": [
         {
           "srNo": "1",
-          "plantName": "डाळिंब वाण फुले भगवा सुपर",
+          "plantName": {
+            "en": "Pomegranate (Phule Bhagwa Super)",
+            "mr": "डाळिंब वाण फुले भगवा सुपर"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "2850",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "1670",
           "updatedOn": "30/09/2026"
@@ -396,33 +634,61 @@
     {
       "id": "nursery-07",
       "srNo": 7,
-      "centerName": "राष्ट्रीय कृषी संशोधन प्रकल्प,सोलापूर -०२१७-२३७३०४७",
-      "phone": "०२१७-२३७३०४७",
+      "centerName": {
+        "mr": "राष्ट्रीय कृषी संशोधन प्रकल्प, सोलापूर",
+        "en": "National Agricultural Research Project (NARP), Solapur"
+      },
+      "shortName": {
+        "mr": "सोलापूर (NARP)",
+        "en": "Solapur (NARP)"
+      },
+      "location": {
+        "mr": "सोलापूर",
+        "en": "Solapur"
+      },
+      "phone": "0217-2373047",
+      "phoneMr": "०२१७-२३७३०४७",
       "items": [
         {
           "srNo": "1",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "674",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "लिंबू वाण फुले सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati)",
+            "mr": "लिंबू वाण फुले सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1863",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "सीताफळ वाण फुले पुरंदर",
+          "plantName": {
+            "en": "Custard Apple (Phule Purandar)",
+            "mr": "सीताफळ वाण फुले पुरंदर"
+          },
+          "category": "custard-apple",
           "rate": "50",
           "availableQty": "1871",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "4",
-          "plantName": "डाळिंब वाण फुले भगवा सुपर",
+          "plantName": {
+            "en": "Pomegranate (Phule Bhagwa Super)",
+            "mr": "डाळिंब वाण फुले भगवा सुपर"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "1321",
           "updatedOn": "30/09/2026"
@@ -432,33 +698,61 @@
     {
       "id": "nursery-08",
       "srNo": 8,
-      "centerName": "अखिल भारतीय समन्वयीत फळपिके , संशोधन प्रकल्प,उपकेंद्र श्रीरामपूर- ०२४२२-२२७२५४/ ०२४२६-२४३३४४",
-      "phone": "०२४२२-२२७२५४/ ०२४२६-२४३३४४",
+      "centerName": {
+        "mr": "अखिल भारतीय समन्वयीत फळपिके संशोधन प्रकल्प, उपकेंद्र श्रीरामपूर",
+        "en": "AICRP on Tropical Fruits Sub-Centre, Shrirampur"
+      },
+      "shortName": {
+        "mr": "श्रीरामपूर (फळपिके)",
+        "en": "Shrirampur (Fruits)"
+      },
+      "location": {
+        "mr": "श्रीरामपूर, जि. अहिल्यानगर",
+        "en": "Shrirampur, Ahilyanagar"
+      },
+      "phone": "02422-227254 / 02426-243344",
+      "phoneMr": "०२४२२-२२७२५४ / ०२४२६-२४३३४४",
       "items": [
         {
           "srNo": "1",
-          "plantName": "लिंबू वाण साई  सरबत्ती (पिशवीतील )",
+          "plantName": {
+            "en": "Acid Lime (Sai Sharbati — Polybag)",
+            "mr": "लिंबू वाण साई सरबत्ती (पिशवीतील )"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1270",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "लिंबू वाण फुले सरबत्ती (पिशवीतील )",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati — Polybag)",
+            "mr": "लिंबू वाण फुले सरबत्ती (पिशवीतील )"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "5354",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "मोसंबी वाण फुले रसिका  (पिशवीतील )",
+          "plantName": {
+            "en": "Sweet Orange / Mosambi (Phule Rasika — Polybag)",
+            "mr": "मोसंबी वाण फुले रसिका (पिशवीतील )"
+          },
+          "category": "mosambi",
           "rate": "80",
           "availableQty": "152",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "4",
-          "plantName": "मोसंबी वाण फुले मोसंबी (पिशवीतील )",
+          "plantName": {
+            "en": "Sweet Orange / Mosambi (Phule Mosambi — Polybag)",
+            "mr": "मोसंबी वाण फुले मोसंबी (पिशवीतील )"
+          },
+          "category": "mosambi",
           "rate": "80",
           "availableQty": "7315",
           "updatedOn": "30/09/2026"
@@ -468,12 +762,28 @@
     {
       "id": "nursery-09",
       "srNo": 9,
-      "centerName": "डाळिंब संशोधन व तंत्रज्ञान प्रसारण केंद्र ,लखमापूर  ता. बागलाण जि. नाशिक- ०२५५५-२३५५५५ , २३५४४४",
-      "phone": "०२५५५-२३५५५५",
+      "centerName": {
+        "mr": "डाळिंब संशोधन व तंत्रज्ञान प्रसारण केंद्र, लखमापूर, ता. बागलाण, जि. नाशिक",
+        "en": "Pomegranate Research & Technology Dissemination Centre, Lakhmapur, Baglan, Nashik"
+      },
+      "shortName": {
+        "mr": "लखमापूर, नाशिक",
+        "en": "Lakhmapur, Nashik"
+      },
+      "location": {
+        "mr": "लखमापूर, जि. नाशिक",
+        "en": "Lakhmapur, Nashik"
+      },
+      "phone": "02555-235555 / 235444",
+      "phoneMr": "०२५५५-२३५५५५, २३५४४४",
       "items": [
         {
           "srNo": "1",
-          "plantName": "डाळिंब वाण फुले भगवा सुपर",
+          "plantName": {
+            "en": "Pomegranate (Phule Bhagwa Super)",
+            "mr": "डाळिंब वाण फुले भगवा सुपर"
+          },
+          "category": "pomegranate",
           "rate": "30",
           "availableQty": "1000",
           "updatedOn": "30/09/2026"
@@ -483,26 +793,50 @@
     {
       "id": "nursery-10",
       "srNo": 10,
-      "centerName": "कृषी महाविद्यालय धुळे  - ०२५६२-२३०३६८",
-      "phone": "०२५६२-२३०३६८",
+      "centerName": {
+        "mr": "कृषी महाविद्यालय, धुळे",
+        "en": "College of Agriculture, Dhule"
+      },
+      "shortName": {
+        "mr": "धुळे (कृषी महा.)",
+        "en": "Dhule (COA)"
+      },
+      "location": {
+        "mr": "धुळे",
+        "en": "Dhule"
+      },
+      "phone": "02562-230368",
+      "phoneMr": "०२५६२-२३०३६८",
       "items": [
         {
           "srNo": "1",
-          "plantName": "लिंबू वाण फुले सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati)",
+            "mr": "लिंबू वाण फुले सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1500",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "लिंबू वाण साई सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Sai Sharbati)",
+            "mr": "लिंबू वाण साई सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1500",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "200",
           "updatedOn": "30/09/2026"
@@ -512,33 +846,61 @@
     {
       "id": "nursery-11",
       "srNo": 11,
-      "centerName": "राष्ट्रीय कृषी संशोधन प्रकल्प, शेंडापार्क,कोल्हापूर- ०२३१-२६९२४१६",
-      "phone": "०२३१-२६९२४१६",
+      "centerName": {
+        "mr": "राष्ट्रीय कृषी संशोधन प्रकल्प, शेंडापार्क, कोल्हापूर",
+        "en": "National Agricultural Research Project (NARP), Shendapark, Kolhapur"
+      },
+      "shortName": {
+        "mr": "शेंडापार्क, कोल्हापूर",
+        "en": "Shendapark, Kolhapur"
+      },
+      "location": {
+        "mr": "शेंडापार्क, कोल्हापूर",
+        "en": "Shendapark, Kolhapur"
+      },
+      "phone": "0231-2692416",
+      "phoneMr": "०२३१-२६९२४१६",
       "items": [
         {
           "srNo": "1",
-          "plantName": "इतर रोपे",
+          "plantName": {
+            "en": "Other Plants & Grafts",
+            "mr": "इतर रोपे"
+          },
+          "category": "other",
           "rate": "--",
           "availableQty": "500",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "2",
-          "plantName": "सीताफळ वाण फुले पुरंदर",
+          "plantName": {
+            "en": "Custard Apple (Phule Purandar)",
+            "mr": "सीताफळ वाण फुले पुरंदर"
+          },
+          "category": "custard-apple",
           "rate": "50",
           "availableQty": "1000",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "3",
-          "plantName": "लिंबू वाण फुले सरबत्ती",
+          "plantName": {
+            "en": "Acid Lime (Phule Sharbati)",
+            "mr": "लिंबू वाण फुले सरबत्ती"
+          },
+          "category": "lime",
           "rate": "40",
           "availableQty": "1600",
           "updatedOn": "30/09/2026"
         },
         {
           "srNo": "4",
-          "plantName": "आंबा वाण केशर",
+          "plantName": {
+            "en": "Mango (Kesar)",
+            "mr": "आंबा वाण केशर"
+          },
+          "category": "mango",
           "rate": "90",
           "availableQty": "300",
           "updatedOn": "30/09/2026"
