@@ -134549,43 +134549,115 @@
     "cerealSeeds": [
       {
         "srNo": "1",
-        "crop": "बरसीम",
-        "variety": "फुले -वरदान",
-        "seedType": "सत्यप्रत  बियाणे",
-        "ratePerBag": "४००/-  रुपये   (  प्रती  बॅग १ किलो  )",
-        "availableBags": "१०० बॅगा",
-        "quintal": "१ क्विं."
+        "crop": {
+          "en": "Berseem",
+          "mr": "बरसीम"
+        },
+        "variety": {
+          "en": "Phule Vardhan",
+          "mr": "फुले वरदान"
+        },
+        "seedType": {
+          "en": "Truthful Seed",
+          "mr": "सत्यप्रत बियाणे"
+        },
+        "ratePerBag": {
+          "en": "Rs. 400/- (Per 1 kg Bag)",
+          "mr": "४००/- रुपये (प्रती बॅग १ किलो)"
+        },
+        "availableBags": {
+          "en": "100 Bags",
+          "mr": "१०० बॅगा"
+        },
+        "quintal": {
+          "en": "1 Qtl",
+          "mr": "१ क्विं."
+        }
       },
       {
         "srNo": "2",
-        "crop": "हरभरा",
-        "variety": "फुले -विश्वराज",
-        "seedType": "प्रमाणित बियाणे",
-        "ratePerBag": "२४००/-  रुपये   (  प्रती  बॅग ३०किलो  )",
-        "availableBags": "१० बॅगा",
-        "quintal": "३ क्विं."
+        "crop": {
+          "en": "Chickpea (Gram)",
+          "mr": "हरभरा"
+        },
+        "variety": {
+          "en": "Phule Vishwaraj",
+          "mr": "फुले विश्वराज"
+        },
+        "seedType": {
+          "en": "Certified Seed",
+          "mr": "प्रमाणित बियाणे"
+        },
+        "ratePerBag": {
+          "en": "Rs. 2,400/- (Per 30 kg Bag)",
+          "mr": "२४००/- रुपये (प्रती बॅग ३० किलो)"
+        },
+        "availableBags": {
+          "en": "10 Bags",
+          "mr": "१० बॅगा"
+        },
+        "quintal": {
+          "en": "3 Qtls",
+          "mr": "३ क्विं."
+        }
       },
       {
         "srNo": "3",
-        "crop": "गहू",
-        "variety": "फुले - अनुपम",
-        "seedType": "सत्यप्रत  बियाणे",
-        "ratePerBag": "२४००/-  रुपये   (  प्रती  बॅग ४०किलो  )",
-        "availableBags": "१०० बॅगा",
-        "quintal": "४०  क्विं."
+        "crop": {
+          "en": "Wheat",
+          "mr": "गहू"
+        },
+        "variety": {
+          "en": "Phule Anupam",
+          "mr": "फुले अनुपम"
+        },
+        "seedType": {
+          "en": "Truthful Seed",
+          "mr": "सत्यप्रत बियाणे"
+        },
+        "ratePerBag": {
+          "en": "Rs. 2,400/- (Per 40 kg Bag)",
+          "mr": "२४००/- रुपये (प्रती बॅग ४० किलो)"
+        },
+        "availableBags": {
+          "en": "100 Bags",
+          "mr": "१०० बॅगा"
+        },
+        "quintal": {
+          "en": "40 Qtls",
+          "mr": "४० क्विं."
+        }
       },
       {
         "srNo": "4",
-        "crop": "गहू",
-        "variety": "फुले -समाधान",
-        "seedType": "सत्यप्रत  बियाणे",
-        "ratePerBag": "२४००/-  रुपये   (  प्रती  बॅग ४०किलो  )",
-        "availableBags": "२०  बॅगा",
-        "quintal": "८  क्विं"
+        "crop": {
+          "en": "Wheat",
+          "mr": "गहू"
+        },
+        "variety": {
+          "en": "Phule Samadhan",
+          "mr": "फुले समाधान"
+        },
+        "seedType": {
+          "en": "Truthful Seed",
+          "mr": "सत्यप्रत बियाणे"
+        },
+        "ratePerBag": {
+          "en": "Rs. 2,400/- (Per 40 kg Bag)",
+          "mr": "२४००/- रुपये (प्रती बॅग ४० किलो)"
+        },
+        "availableBags": {
+          "en": "20 Bags",
+          "mr": "२० बॅगा"
+        },
+        "quintal": {
+          "en": "8 Qtls",
+          "mr": "८ क्विं."
+        }
       }
     ],
     "vegetableSeedsNote": {
-      "mr": "भाजीपाला बियाणे उपलब्धतासाठा (Update On : 11/25/2026 4:40:09 PM) — सद्यस्थितीत साठा ० नोंदी.",
+      "mr": "भाजीपाला बियाणे उपलब्धतासाठा (अद्यतन दिनांक: २५/११/२०२६) — सद्यस्थितीत साठा ० नोंदी.",
       "en": "Vegetable Seeds stock table currently shows 0 listed lots as of 25/11/2026 4:40:09 PM."
     }
   },

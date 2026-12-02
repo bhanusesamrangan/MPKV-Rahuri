@@ -1411,6 +1411,64 @@ export const SEARCH_INDEX: SearchItem[] = [
     ]
   },
   {
+    "id": "page_farmer-bakery-products",
+    "title": {
+      "en": "Bakery Products",
+      "mr": "मफुकृवि बेकरी उत्पादने"
+    },
+    "subtitle": {
+      "en": "Inputs & MPKV Products • MPKV Rahuri",
+      "mr": "कृषि निविष्ठा व उत्पादने • मफुकृवि राहुरी"
+    },
+    "description": {
+      "en": "Nutritious value-added millet and agri-bakery products crafted under MPKV Food Science & Technology wing, with official price list PDF.",
+      "mr": "कृषी विद्यापीठ विकसित पौष्टिक बेकरी उत्पादने व दरपत्रक."
+    },
+    "href": "/farmer/bakery-products",
+    "category": "farmer",
+    "categoryLabel": {
+      "en": "Farmer & Seeds",
+      "mr": "शेतकरी व बियाणे"
+    },
+    "keywords": [
+      "bakery products",
+      "bakery",
+      "mpkv products",
+      "farmer inputs",
+      "बेकरी उत्पादने"
+    ]
+  },
+  {
+    "id": "page_farmer-drinking-water",
+    "title": {
+      "en": "Phule Drinking Water",
+      "mr": "फुले पिण्याचे पाणी"
+    },
+    "subtitle": {
+      "en": "Inputs & MPKV Products • MPKV Rahuri",
+      "mr": "कृषि निविष्ठा व उत्पादने • मफुकृवि राहुरी"
+    },
+    "description": {
+      "en": "University packaged drinking water initiative listed under MPKV Rahuri Agro Inputs & Products portal.",
+      "mr": "विद्यापीठ उत्पादने दालनातील 'फुले पिण्याचे पाणी' उपक्रम."
+    },
+    "href": "/farmer/drinking-water",
+    "category": "farmer",
+    "categoryLabel": {
+      "en": "Farmer & Seeds",
+      "mr": "शेतकरी व बियाणे"
+    },
+    "keywords": [
+      "phule drinking water",
+      "drinking water",
+      "water",
+      "mpkv products",
+      "farmer inputs",
+      "फुले पिण्याचे पाणी",
+      "पिण्याचे पाणी"
+    ]
+  },
+  {
     "id": "page_farmer-kisan-aadhar",
     "title": {
       "en": "Kisan Aadhar Sammelan",

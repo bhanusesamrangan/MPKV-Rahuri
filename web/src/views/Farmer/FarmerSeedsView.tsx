@@ -15,14 +15,16 @@ import { useLanguage } from '@/context/LanguageContext';
 import { FarmerBreadcrumb } from './components/FarmerBreadcrumb';
 import { TableActionToolbar } from '@/components/TableActionToolbar';
 
+type BilingualValue = string | { en: string; mr: string };
+
 interface SeedRow {
-  srNo: string;
-  crop: string;
-  variety: string;
-  seedType: string;
-  ratePerBag: string;
-  availableBags: string;
-  quintal: string;
+  srNo: BilingualValue;
+  crop: BilingualValue;
+  variety: BilingualValue;
+  seedType: BilingualValue;
+  ratePerBag: BilingualValue;
+  availableBags: BilingualValue;
+  quintal: BilingualValue;
 }
 
 export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
@@ -30,22 +32,46 @@ export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
   const [query, setQuery] = useState('');
   const [cropFilter, setCropFilter] = useState<string>('all');
 
+  const getTxt = (v: any): string =>
+    typeof v === 'string'
+      ? v
+      : language === 'mr'
+      ? v?.mr || v?.en || ''
+      : v?.en || v?.mr || '';
+
+  const getKey = (v: BilingualValue): string =>
+    typeof v === 'string' ? v : v?.en || v?.mr || '';
+
+  const getSearchBlob = (v: BilingualValue): string =>
+    typeof v === 'string' ? v : `${v?.en || ''} ${v?.mr || ''}`;
+
   const seeds: SeedRow[] = pageData?.cerealSeeds || [];
-  const crops = useMemo(
-    () => ['all', ...Array.from(new Set(seeds.map((s) => s.crop)))],
-    [seeds]
-  );
+  const crops = useMemo(() => {
+    const map = new Map<string, BilingualValue>();
+    for (const s of seeds) {
+      const k = getKey(s.crop);
+      if (!map.has(k)) {
+        map.set(k, s.crop);
+      }
+    }
+    return [
+      { key: 'all', label: null as BilingualValue | null },
+      ...Array.from(map.entries()).map(([key, label]) => ({ key, label })),
+    ];
+  }, [seeds]);
 
   const visibleSeeds = useMemo(() => {
     const q = query.trim().toLowerCase();
     return seeds.filter((s) => {
-      const okCrop = cropFilter === 'all' || s.crop === cropFilter;
-      const okQ = !q || s.crop.toLowerCase().includes(q) || s.variety.toLowerCase().includes(q);
+      const okCrop = cropFilter === 'all' || getKey(s.crop) === cropFilter;
+      const okQ =
+        !q ||
+        getSearchBlob(s.crop).toLowerCase().includes(q) ||
+        getSearchBlob(s.variety).toLowerCase().includes(q) ||
+        getSearchBlob(s.seedType).toLowerCase().includes(q);
       return okCrop && okQ;
     });
   }, [seeds, cropFilter, query]);
-
-  const getTxt = (v: any) => (typeof v === 'string' ? v : language === 'mr' ? v?.mr || v?.en || '' : v?.en || '');
 
   return (
     <div className="w-full min-h-screen bg-[#f6f9f0] text-slate-800">
@@ -71,7 +97,7 @@ export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
             <div className="p-4 rounded-2xl bg-white/10 border border-white/15">
               <p className="text-[10px] uppercase tracking-wider text-amber-200 font-bold flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
-                Live Update Timestamp
+                {language === 'mr' ? 'अद्ययावत दिनांक व वेळ' : 'Live Update Timestamp'}
               </p>
               <p className="text-sm font-extrabold text-white mt-1 font-mono">
                 {pageData?.lastUpdated || '11/25/2026 4:40:09 PM'}
@@ -80,7 +106,7 @@ export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
             <div className="p-4 rounded-2xl bg-amber-400 text-slate-950">
               <p className="text-[10px] uppercase tracking-wider font-extrabold flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5" />
-                Seed Cell Rahuri
+                {language === 'mr' ? 'बियाणे विभाग, राहुरी' : 'Seed Cell Rahuri'}
               </p>
               <p className="text-sm font-extrabold mt-1 font-mono">{pageData?.contact}</p>
             </div>
@@ -98,15 +124,19 @@ export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
             >
               {crops.map((cr) => (
                 <button
-                  key={cr}
-                  onClick={() => setCropFilter(cr)}
+                  key={cr.key}
+                  onClick={() => setCropFilter(cr.key)}
                   className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                    cropFilter === cr
+                    cropFilter === cr.key
                       ? 'bg-[#274607] text-amber-200 border-[#274607]'
                       : 'bg-lime-50 text-slate-700 border-lime-200 hover:bg-lime-100'
                   }`}
                 >
-                  {cr === 'all' ? (language === 'mr' ? `सर्व पिके (${seeds.length})` : `All Seed Lots (${seeds.length})`) : cr}
+                  {cr.key === 'all'
+                    ? language === 'mr'
+                      ? `सर्व पिके (${seeds.length})`
+                      : `All Seed Lots (${seeds.length})`
+                    : getTxt(cr.label)}
                 </button>
               ))}
             </div>
@@ -139,7 +169,7 @@ export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
             >
               <thead>
                 <tr className="bg-lime-50/70 text-[11px] uppercase tracking-wider text-slate-600 border-b border-lime-200">
-                  <th className="py-3.5 px-5">Sr. No.</th>
+                  <th className="py-3.5 px-5">{language === 'mr' ? 'अ.क्र.' : 'Sr. No.'}</th>
                   <th className="py-3.5 px-5">{language === 'mr' ? 'पीक' : 'Crop'}</th>
                   <th className="py-3.5 px-5">{language === 'mr' ? 'वाण' : 'Variety'}</th>
                   <th className="py-3.5 px-5">{language === 'mr' ? 'बियाणाचे प्रकार' : 'Seed Class'}</th>
@@ -149,19 +179,19 @@ export const FarmerSeedsView: React.FC<{ pageData: any }> = ({ pageData }) => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100">
-                {visibleSeeds.map((s) => (
-                  <tr key={s.srNo} className="hover:bg-lime-50/40 transition-colors">
-                    <td className="py-3.5 px-5 font-mono text-xs text-slate-500">{s.srNo}</td>
-                    <td className="py-3.5 px-5 font-bold text-slate-900">{s.crop}</td>
-                    <td className="py-3.5 px-5 font-semibold text-lime-900">{s.variety}</td>
+                {visibleSeeds.map((s, idx) => (
+                  <tr key={getKey(s.srNo) || idx} className="hover:bg-lime-50/40 transition-colors">
+                    <td className="py-3.5 px-5 font-mono text-xs text-slate-500">{getTxt(s.srNo)}</td>
+                    <td className="py-3.5 px-5 font-bold text-slate-900">{getTxt(s.crop)}</td>
+                    <td className="py-3.5 px-5 font-semibold text-lime-900">{getTxt(s.variety)}</td>
                     <td className="py-3.5 px-5">
                       <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-xs font-bold">
-                        {s.seedType}
+                        {getTxt(s.seedType)}
                       </span>
                     </td>
-                    <td className="py-3.5 px-5 text-slate-700">{s.ratePerBag}</td>
-                    <td className="py-3.5 px-5 font-bold text-emerald-800">{s.availableBags}</td>
-                    <td className="py-3.5 px-5 text-right font-bold text-slate-900">{s.quintal}</td>
+                    <td className="py-3.5 px-5 text-slate-700">{getTxt(s.ratePerBag)}</td>
+                    <td className="py-3.5 px-5 font-bold text-emerald-800">{getTxt(s.availableBags)}</td>
+                    <td className="py-3.5 px-5 text-right font-bold text-slate-900">{getTxt(s.quintal)}</td>
                   </tr>
                 ))}
               </tbody>

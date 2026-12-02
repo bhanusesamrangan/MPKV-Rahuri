@@ -883,6 +883,20 @@
               "mr": "फुले लिक्विड मायक्रोग्रेड २"
             },
             "href": "/farmer/phule-micrograde"
+          },
+          {
+            "title": {
+              "en": "Bakery Products",
+              "mr": "बेकरी उत्पादने"
+            },
+            "href": "/farmer/bakery-products"
+          },
+          {
+            "title": {
+              "en": "Phule Drinking Water",
+              "mr": "फुले पिण्याचे पाणी"
+            },
+            "href": "/farmer/drinking-water"
           }
         ]
       }

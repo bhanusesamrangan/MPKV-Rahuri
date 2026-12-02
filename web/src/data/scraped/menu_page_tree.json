@@ -886,6 +886,24 @@
             "href": "/farmer/phule-micrograde",
             "slug": "farmer-inputs",
             "is_external": false
+          },
+          {
+            "title": {
+              "en": "Bakery Products",
+              "mr": "बेकरी उत्पादने"
+            },
+            "href": "/farmer/bakery-products",
+            "slug": "farmer-inputs",
+            "is_external": false
+          },
+          {
+            "title": {
+              "en": "Phule Drinking Water",
+              "mr": "फुले पिण्याचे पाणी"
+            },
+            "href": "/farmer/drinking-water",
+            "slug": "farmer-inputs",
+            "is_external": false
           }
         ]
       }
