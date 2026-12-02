@@ -12,8 +12,8 @@ export const Header: React.FC = () => {
     ? 'महात्मा फुले कृषि विद्यापीठ, राहुरी'
     : 'Mahatma Phule Krishi Vidyapeeth, Rahuri';
   const locationSubtitle = isMr
-    ? 'राहुरी, जि. अहिल्यानगर, महाराष्ट्र • राज्य कृषि विद्यापीठ'
-    : 'Rahuri, Dist. Ahilyanagar, Maharashtra • State Agricultural University';
+    ? 'राज्य कृषि विद्यापीठ'
+    : 'State Agricultural University';
 
   return (
     <header className="w-full bg-[#fdfcf9] border-b border-stone-200/60 relative z-30 transition-colors">

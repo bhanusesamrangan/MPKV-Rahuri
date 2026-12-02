@@ -95,14 +95,14 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
 
   return (
     <div className="w-full bg-[#fbfbfa] min-h-screen text-slate-800">
-      <ExtensionBreadcrumb currentPageTitle={{ en: 'Communication Centre & Radio 90.8 FM', mr: 'संप्रेषण केंद्र व ९०.८ एफएम वाहिनी' }} />
+      <ExtensionBreadcrumb currentPageTitle={{ en: 'Community Radio, Phule Krishi Vahini 90.8 FM', mr: 'सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम' }} />
 
       <ExtensionHero
         theme="radio"
         badge={{ en: 'Mass Media & Broadcast Wing', mr: 'जनसंपर्क, माध्यम व प्रसारण शाखा' }}
         title={{
-          en: 'Communication Centre & Radio 90.8 FM',
-          mr: 'संप्रेषण केंद्र व ९०.८ एफएम वाहिनी'
+          en: 'Community Radio, Phule Krishi Vahini 90.8 FM',
+          mr: 'सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम'
         }}
         subtitle={{
           en: 'Broadcasting agricultural science to millions through Vidyapeeth Vahini Community Radio CRS 90.8 FM, documentary films, exhibitions, and print media.',

@@ -53,7 +53,7 @@ export const StudentSportsView: React.FC<{ pageData: any }> = ({ pageData }) => 
               <Trophy className="w-4 h-4 text-amber-300" />
               <span>{getTxt(pageData?.hero?.badge)}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.45]">
               {getTxt(pageData?.hero?.title)}
             </h1>
             <p className="text-sm sm:text-base text-amber-50/90 leading-relaxed max-w-2xl">

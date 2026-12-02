@@ -349,7 +349,7 @@ export const ExtensionAticView: React.FC<ExtensionAticViewProps> = () => {
           en: 'A unified single-window dissemination and diagnostic delivery hub bridging innovative agricultural research, farm inputs, and advisory directly to the farming community.',
           mr: 'विद्यापीठाने विकसित केलेले सुधारित तंत्रज्ञान, दर्जेदार निविष्ठा, पीक रोगनिदान व शेती सल्ला एकाच छताखाली पुरविणारी मध्यवर्ती एक खिडकी यंत्रणा.'
         }}
-        helplinePhone="1800 233 3235"
+        helplinePhone="02426-243861"
         quickChips={[
           { label: language === 'mr' ? 'स्थापना १३ ऑगस्ट २००१' : 'Est. 13th August 2001', icon: Calendar },
           { label: language === 'mr' ? '४ विषय विशेषज्ञ (SMS)' : '4 Subject Matter Specialists', icon: Users },
@@ -432,8 +432,8 @@ export const ExtensionAticView: React.FC<ExtensionAticViewProps> = () => {
                   <div className="text-xs sm:text-sm font-extrabold text-blue-800 mt-0.5">4 Specializations</div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-center">
-                  <div className="text-[10px] text-stone-500 uppercase font-bold">Kisan Helpline</div>
-                  <div className="text-xs sm:text-sm font-extrabold text-amber-800 mt-0.5">1800 233 3235</div>
+                  <div className="text-[10px] text-stone-500 uppercase font-bold">ATIC Helpline</div>
+                  <div className="text-xs sm:text-sm font-extrabold text-amber-800 mt-0.5">02426-243861</div>
                 </div>
               </div>
             </div>

@@ -78,7 +78,7 @@ export const LibraryContactView: React.FC<{ pageData: any }> = ({ pageData }) =>
             <Users className="w-3.5 h-3.5" />
             <span>{getTxt(pageData?.hero?.badge)}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight max-w-4xl">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight max-w-4xl leading-[1.45]">
             {getTxt(pageData?.hero?.title)}
           </h1>
           <p className="text-sm sm:text-base text-stone-300 max-w-3xl leading-relaxed">

@@ -501,8 +501,8 @@ export function getPageData(slugInput: string | string[]): any | null {
       },
       content: {
         p1: {
-          en: 'This section pertains to the central university headquarters at Rahuri, Post Graduate Institute (PGI) Rahuri, Dr. A.S. College of Agricultural Engineering and Technology Rahuri, and central university schemes. All academic, research, and extension activities are administered from the central Rahuri campus under ICAR guidelines.',
-          mr: 'हा विभाग महात्मा फुले कृषि विद्यापीठाचे मध्यवर्ती मुख्यालय राहुरी, पदव्युत्तर महाविद्यालय (PGI) राहुरी, डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय राहुरी आणि विद्यापीठ प्रक्षेत्राशी संबंधित आहे. येथील सर्व शैक्षणिक, संशोधन व विस्तार उपक्रम भा.कृ.अनु.प. (ICAR) च्या मानकांनुसार राहुरी मध्यवर्ती संकुलातून संचलित केले जातात.'
+          en: 'This section pertains to the central university headquarters at Rahuri, Government Post Graduate Institute, Rahuri, Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri, and central university schemes. All academic, research, and extension activities are administered from the central Rahuri campus under ICAR guidelines.',
+          mr: 'हा विभाग महात्मा फुले कृषि विद्यापीठाचे मध्यवर्ती मुख्यालय राहुरी, शासकीय पदव्युत्तर संस्था, राहुरी, डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी आणि विद्यापीठ प्रक्षेत्राशी संबंधित आहे. येथील सर्व शैक्षणिक, संशोधन व विस्तार उपक्रम भा.कृ.अनु.प. (ICAR) च्या मानकांनुसार राहुरी मध्यवर्ती संकुलातून संचलित केले जातात.'
         }
       }
     };

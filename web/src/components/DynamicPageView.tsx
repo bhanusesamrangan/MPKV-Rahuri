@@ -257,7 +257,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
           <div className="absolute top-0 right-0 -mr-16 -mt-16 w-72 h-72 rounded-full bg-emerald-100/50 blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-4xl">
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-slate-800 leading-tight">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-slate-800 leading-[1.45]">
                 {heroTitle}
               </h1>
 

@@ -1,23 +1,31 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Play, Pause, Radio, Music, Volume2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+
+export type AudioTab = 'anthem' | 'rajya' | 'uni' | 'icar' | 'radio';
 
 interface AudioCenterModalProps {
   isOpen: boolean;
   onClose: () => void;
-  initialTab?: 'rajya' | 'uni' | 'icar' | 'radio';
+  initialTab?: AudioTab;
 }
 
 export const AudioCenterModal: React.FC<AudioCenterModalProps> = ({
   isOpen,
   onClose,
-  initialTab = 'rajya'
+  initialTab = 'anthem'
 }) => {
   const { language } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'rajya' | 'uni' | 'icar' | 'radio'>(initialTab);
+  const [activeTab, setActiveTab] = useState<AudioTab>(initialTab);
   const [isRadioPlaying, setIsRadioPlaying] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab, isOpen]);
 
   if (!isOpen) return null;
 
@@ -41,7 +49,15 @@ export const AudioCenterModal: React.FC<AudioCenterModalProps> = ({
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex border-b border-slate-200 bg-slate-50 text-xs font-semibold">
+        <div className="flex flex-wrap border-b border-slate-200 bg-slate-50 text-xs font-semibold">
+          <button
+            onClick={() => setActiveTab('anthem')}
+            className={`flex-1 py-2.5 px-2.5 text-center transition-all whitespace-nowrap ${
+              activeTab === 'anthem' ? 'bg-white text-orange-800 border-b-2 border-orange-500 font-bold' : 'text-slate-600 hover:text-orange-700'
+            }`}
+          >
+            {language === 'mr' ? 'राष्ट्रगीत' : 'National Anthem'}
+          </button>
           <button
             onClick={() => setActiveTab('rajya')}
             className={`flex-1 py-2.5 px-3 text-center transition-all ${
@@ -81,6 +97,22 @@ export const AudioCenterModal: React.FC<AudioCenterModalProps> = ({
 
         {/* Tab Body */}
         <div className="p-6">
+          {activeTab === 'anthem' && (
+            <div className="space-y-4 text-center">
+              <div className="p-4 bg-gradient-to-br from-orange-50 via-white to-emerald-50 rounded-xl border border-orange-200">
+                <h4 className="font-bold text-slate-900 text-base mb-1">
+                  {language === 'mr' ? 'भारताचे राष्ट्रगीत — जन गण मन' : 'National Anthem of India — Jana Gana Mana'}
+                </h4>
+                <p className="text-xs text-slate-600 mb-4">
+                  {language === 'mr' ? 'रवींद्रनाथ टागोर रचित भारताचे अधिकृत राष्ट्रगीत' : 'Official Vocal Rendition • Composed by Rabindranath Tagore'}
+                </p>
+                <audio controls className="w-full" src="/media/audio/NationalAnthem.mp3">
+                  Your browser does not support audio playback.
+                </audio>
+              </div>
+            </div>
+          )}
+
           {activeTab === 'rajya' && (
             <div className="space-y-4 text-center">
               <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-100">

@@ -37,17 +37,33 @@ export const OrganizationalTreeDiagram: React.FC = () => {
     setExpandedSection(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
-  // Agriculture Colleges (9 Listed in Chart)
+  // Constituent Colleges under Agriculture & Allied Faculty (13 from Constituent Colleges Directory)
   const agriColleges = [
-    { en: 'College of Agriculture, Pune', mr: 'कृषि महाविद्यालय, पुणे' },
-    { en: 'College of Agriculture, Dhule', mr: 'कृषि महाविद्यालय, धुळे' },
-    { en: 'RCSM College of Agriculture, Kolhapur', mr: 'राजर्षी छत्रपती शाहू महाराज कृषि महाविद्यालय, कोल्हापूर' },
-    { en: 'College of Agriculture, Nandurbar', mr: 'कृषि महाविद्यालय, नंदुरबार' },
-    { en: 'College of Agriculture, Karad', mr: 'यशवंतराव चव्हाण कृषि महाविद्यालय, कराड' },
-    { en: 'College of Agriculture, Muktainagar', mr: 'कृषि महाविद्यालय, मुक्ताईनगर' },
-    { en: 'PAH College of Agriculture, Halgaon', mr: 'पुण्यश्लोक अहिल्यादेवी होळकर कृषि महाविद्यालय, हळगाव' },
-    { en: 'College of Horticulture, Pune', mr: 'उद्यानविद्या महाविद्यालय, पुणे' },
-    { en: 'Post Graduate Institute, Rahuri', mr: 'पदव्युत्तर संस्था (PGI), राहुरी' }
+    { en: 'Government College of Agriculture, Pune', mr: 'शासकीय कृषि महाविद्यालय, पुणे' },
+    { en: 'Government College of Agriculture, Dhule', mr: 'शासकीय कृषि महाविद्यालय, धुळे' },
+    { en: 'Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur', mr: 'राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर' },
+    { en: 'Government College of Agriculture, Nandurbar', mr: 'शासकीय कृषि महाविद्यालय, नंदुरबार' },
+    { en: 'Government College of Agriculture, Karad', mr: 'शासकीय कृषि महाविद्यालय, कराड' },
+    { en: 'Government College of Agriculture, Muktainagar', mr: 'शासकीय कृषि महाविद्यालय, मुक्ताईनगर' },
+    { en: 'Punyashlok Ahilyadevi Holkar Government College of Agriculture, Halgaon', mr: 'पुण्यश्लोक अहिल्यादेवी होळकर शासकीय कृषि महाविद्यालय, हळगाव' },
+    { en: 'Government College of Agriculture, Kashti, Malegaon', mr: 'शासकीय कृषि महाविद्यालय, काष्टी, मालेगाव' },
+    { en: 'Government College of Horticulture, Pune', mr: 'शासकीय उद्यानविद्या महाविद्यालय, पुणे' },
+    { en: 'Government College of Horticulture, Kashti, Malegaon', mr: 'शासकीय उद्यानविद्या महाविद्यालय, काष्टी, मालेगाव' },
+    { en: 'Government College of Agri. Business Management, Kashti, Malegaon', mr: 'शासकीय कृषि व्यवसाय व्यवस्थापन महाविद्यालय, काष्टी, मालेगाव' },
+    { en: 'Government College of Food Technology, Kashti, Malegaon', mr: 'शासकीय अन्नतंत्रज्ञान महाविद्यालय, काष्टी, मालेगाव' },
+    { en: 'Government Post Graduate Institute, Rahuri', mr: 'शासकीय पदव्युत्तर संस्था, राहुरी' }
+  ];
+
+  // Constituent Colleges under Agricultural Engineering Faculty (2 from Constituent Colleges Directory)
+  const enggColleges = [
+    {
+      en: 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri',
+      mr: 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी'
+    },
+    {
+      en: 'Government College of Agricultural Engineering and Technology, Kashti, Malegaon',
+      mr: 'शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, काष्टी, मालेगाव'
+    }
   ];
 
   // Agriculture 14 Departments
@@ -103,7 +119,7 @@ export const OrganizationalTreeDiagram: React.FC = () => {
               { id: 'all' as const, label: { en: 'Full Tree View', mr: 'संपूर्ण वृक्ष' } },
               { id: 'agri' as const, label: { en: 'Agriculture', mr: 'कृषि' } },
               { id: 'engg' as const, label: { en: 'Engineering', mr: 'अभियांत्रिकी' } },
-              { id: 'lower' as const, label: { en: 'Lower Education', mr: 'कनिष्ठ शिक्षण' } },
+              { id: 'lower' as const, label: { en: 'Agril. Tech. Education', mr: 'कृषि तंत्रज्ञान शिक्षण' } },
               { id: 'officers' as const, label: { en: 'University Officers', mr: 'अधिकारी' } }
             ].map(tab => (
               <button
@@ -274,14 +290,19 @@ export const OrganizationalTreeDiagram: React.FC = () => {
                           </h4>
                         </div>
 
-                        {/* College: Dr. ASCAET Rahuri */}
-                        <div className="p-2 rounded-xl bg-blue-50/70 border border-blue-200 space-y-1 text-xs">
-                          <span className="text-[10px] font-bold text-blue-800 uppercase block">College (Dean)</span>
-                          <span className="font-bold text-stone-900 block leading-tight">
-                            {language === 'mr'
-                              ? 'डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी'
-                              : 'Dr. AS College of Agricultural Engineering & Technology, Rahuri'}
+                        {/* Engineering Constituent Colleges (2) */}
+                        <div className="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2 text-xs">
+                          <span className="text-[10px] font-bold text-blue-800 uppercase block">
+                            {language === 'mr' ? 'घटक महाविद्यालये' : 'Colleges (Dean)'} ({enggColleges.length})
                           </span>
+                          <ul className="space-y-1.5 text-[11px] text-stone-800 font-semibold">
+                            {enggColleges.map((col, idx) => (
+                              <li key={idx} className="flex items-start gap-1.5 leading-snug">
+                                <span className="text-blue-600 font-bold">•</span>
+                                <span>{getBilingual(col)}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
 
                         {/* 5 Engineering Departments */}
@@ -309,30 +330,32 @@ export const OrganizationalTreeDiagram: React.FC = () => {
                     )}
 
                     {/* ---------------------------------------------------- */}
-                    {/* STREAM 3: LOWER AGRICULTURAL EDUCATION              */}
+                    {/* STREAM 3: AGRICULTURAL TECHNOLOGY EDUCATION          */}
                     {/* ---------------------------------------------------- */}
                     {(selectedBranch === 'all' || selectedBranch === 'lower') && (
                       <div className="bg-white rounded-2xl border-2 border-amber-300 p-4 shadow-xs space-y-3">
                         <div className="text-center pb-2 border-b border-amber-100">
                           <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 inline-block mb-1">
-                            Dean (Lower Agri)
+                            Dean (ATE)
                           </span>
                           <h4 className="text-sm font-bold text-stone-900">
-                            {language === 'mr' ? 'कनिष्ठ कृषि शिक्षण' : 'Lower Agricultural Education'}
+                            {language === 'mr' ? 'कृषि तंत्रज्ञान शिक्षण' : 'Agricultural Technology Education'}
                           </h4>
                         </div>
 
                         <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5 text-xs">
                           <span className="text-[10px] font-bold text-amber-900 uppercase block">
-                            Agricultural Technical Schools (Principal)
+                            {language === 'mr' ? 'तंत्र शिक्षण केंद्रे' : 'Schools & Polytechnics'}
                           </span>
                           <span className="font-bold text-stone-900 block leading-tight">
-                            {language === 'mr' ? 'कृषि तंत्र विद्यालये (प्राचार्य)' : 'Agricultural Technical Schools (Principal)'}
+                            {language === 'mr'
+                              ? 'कृषि तंत्र विद्यालये / कृषि तंत्रनिकेतन (प्राचार्य)'
+                              : 'Agricultural Technical Schools/Agril. Polytechnic (Principal)'}
                           </span>
                           <p className="text-[11px] text-stone-600 leading-relaxed">
                             {language === 'mr'
-                              ? '९ घटक तंत्र विद्यालये, ७६ संलग्न विद्यालये व २२ कृषि तंत्रनिकेतनांचे संचलन.'
-                              : 'Administers 9 constituent and 76 affiliated schools plus polytechnics.'}
+                              ? '९ घटक व ५४ संलग्न कृषि तंत्र विद्यालये आणि २१ संलग्न कृषि तंत्रनिकेतनांचे संचलन.'
+                              : 'Administers 9 constituent and 54 affiliated schools & 21 affiliated Agri. Polytechnics.'}
                           </p>
                         </div>
 

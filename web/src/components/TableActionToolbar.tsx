@@ -59,11 +59,11 @@ export const TableActionToolbar: React.FC<TableActionToolbarProps> = ({
         type="button"
         onClick={handlePrint}
         title={language === 'mr' ? 'हा तक्ता मुद्रित करा (Print Table)' : 'Print this table'}
-        className={`inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white text-slate-700 font-semibold shadow-2xs hover:bg-stone-50 hover:text-slate-900 transition-all ${
-          compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
+        className={`inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white text-slate-700 font-semibold leading-normal whitespace-nowrap shadow-2xs hover:bg-stone-50 hover:text-slate-900 transition-all cursor-pointer ${
+          compact ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-1.5 text-xs'
         }`}
       >
-        <Printer className="w-3.5 h-3.5 text-slate-500" />
+        <Printer className="w-3.5 h-3.5 text-slate-500 shrink-0" />
         <span>{language === 'mr' ? 'प्रिंट' : 'Print'}</span>
       </button>
 
@@ -72,11 +72,11 @@ export const TableActionToolbar: React.FC<TableActionToolbarProps> = ({
         type="button"
         onClick={handleExportExcel}
         title={language === 'mr' ? 'हा तक्ता एक्सेलमध्ये डाउनलोड करा (.xlsx)' : 'Export this table to Excel (.xlsx)'}
-        className={`inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-950 font-semibold shadow-2xs hover:bg-emerald-100 hover:border-emerald-400 transition-all ${
-          compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
+        className={`inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-950 font-semibold leading-normal whitespace-nowrap shadow-2xs hover:bg-emerald-100 hover:border-emerald-400 transition-all cursor-pointer ${
+          compact ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-1.5 text-xs'
         }`}
       >
-        <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+        <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
         <span>{language === 'mr' ? 'एक्सेल निर्यात' : 'Export Excel'}</span>
       </button>
     </div>

@@ -228,7 +228,7 @@ export const GuestHouseView: React.FC<GuestHouseViewProps> = ({ pageData }) => {
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-4xl">
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-[1.45]">
                 {language === 'mr'
                   ? 'अतिथीगृह निवास दर व अधिकृत संपर्क दालन'
                   : 'Official Guest House Tariff & In-Charge Contact Directory'}

@@ -139,8 +139,8 @@ export const CentralAdministrationView: React.FC<CentralAdministrationViewProps>
       phone: '02426-243205',
       email: 'dean.mpkv@gov.in',
       mandate: {
-        en: 'Academic curricula standards, accreditation compliance (NAEAB), 10 constituent colleges, and Post Graduate Institute (PGI).',
-        mr: 'शैक्षणिक गुणवत्ता नियंत्रण, आयसीएआर अधिस्वीकृती, १० घटक महाविद्यालये व पदव्युत्तर संस्थेचे संचलन.'
+        en: 'Academic curricula standards, accreditation compliance (NAEAB), 15 constituent colleges, and Government Post Graduate Institute, Rahuri.',
+        mr: 'शैक्षणिक गुणवत्ता नियंत्रण, आयसीएआर अधिस्वीकृती, १५ घटक महाविद्यालये व शासकीय पदव्युत्तर संस्था, राहुरीचे संचलन.'
       },
       tagColor: 'bg-rose-100 text-rose-950 border-rose-300'
     },
@@ -369,7 +369,7 @@ export const CentralAdministrationView: React.FC<CentralAdministrationViewProps>
                 <span className="text-amber-300 font-semibold">{language === 'mr' ? 'राहुरी मध्यवर्ती संकुल' : 'Rahuri Central Campus'}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-[1.45]">
                 {language === 'mr'
                   ? 'विद्यापीठ मध्यवर्ती प्रशासन व प्रशासकीय रचना'
                   : 'Central Administration & Governance Profile'}

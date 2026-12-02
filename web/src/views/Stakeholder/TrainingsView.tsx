@@ -209,8 +209,8 @@ export const TrainingsView: React.FC<TrainingsViewProps> = ({ pageData }) => {
         mr: 'देशभरातील कृषी विद्यापीठ प्राध्यापक व आयसीएआर शास्त्रज्ञ'
       },
       organizer: {
-        en: 'Post Graduate Institute (PGI), MPKV Rahuri',
-        mr: 'पदव्युत्तर संस्था (PGI), मफुकृवि राहुरी'
+        en: 'Government Post Graduate Institute, Rahuri (MPKV)',
+        mr: 'शासकीय पदव्युत्तर संस्था, राहुरी (मफुकृवि)'
       },
       topics: [
         { en: 'Advanced Genomics, Gene Editing & Molecular Breeding', mr: 'प्रगत जीनोमिक्स, जनुक संपादन व आण्विक पैदास' },
@@ -344,7 +344,7 @@ export const TrainingsView: React.FC<TrainingsViewProps> = ({ pageData }) => {
             </div>
 
             <div className="space-y-2">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-[1.45]">
                 {language === 'mr' ? 'प्रशिक्षण, कार्यशाळा व क्षमता संवर्धन' : 'Trainings, Workshops & Capacity Building'}
               </h1>
               <p className="text-sm sm:text-base text-emerald-100/90 font-medium leading-relaxed max-w-3xl">

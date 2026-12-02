@@ -29,7 +29,8 @@ import {
   Landmark,
   Coins,
   Search,
-  Filter
+  Filter,
+  Wrench
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { ResearchBreadcrumb } from './components/ResearchBreadcrumb';
@@ -44,7 +45,7 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
   const [selectedCropCategory, setSelectedCropCategory] = useState<string>('all');
   const [varietySearch, setVarietySearch] = useState<string>('');
 
-  // 1. Core High-Level Metric Stats (Synchronized with Live MPKV Website)
+  // 1. Core High-Level Metric Stats
   const stats = [
     {
       value: '27',
@@ -56,17 +57,17 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       badgeColor: 'bg-emerald-100 text-emerald-950 border-emerald-300'
     },
     {
-      value: '270+',
+      value: '342+',
       labelMr: 'विकसित पीक वाण',
-      labelEn: 'Crop Varieties Released',
-      subMr: '५३ वर्षांचे ऐतिहासिक योगदान',
-      subEn: '53-Year Research Legacy',
+      labelEn: 'Varieties',
+      subMr: 'सुधारित व संकरित पीक वाण',
+      subEn: 'High-Yielding & Hybrid Varieties',
       icon: Sprout,
       badgeColor: 'bg-amber-100 text-amber-950 border-amber-300'
     },
     {
-      value: '1,577+',
-      labelMr: 'कृषी शिफारसी',
+      value: '1,907+',
+      labelMr: 'कृषी शिफारसी व तंत्रज्ञान',
       labelEn: 'Agro Technologies & Recommendations',
       subMr: 'संयुक्त अग्रेस्को मान्यताप्राप्त तंत्रज्ञान',
       subEn: 'Joint AGRESCO Validated',
@@ -74,13 +75,22 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       badgeColor: 'bg-cyan-100 text-cyan-950 border-cyan-300'
     },
     {
-      value: '6',
+      value: '13',
       labelMr: 'नोंदणीकृत पेटंट्स',
-      labelEn: 'Granted Patents (2025–26)',
+      labelEn: 'Patents',
       subMr: '६२ मोबाईल अ‍ॅप्स, ३५ कॉपीराईट्स',
-      subEn: '62 Apps, 35 Copyrights, 13 Design Patents',
+      subEn: '62 Apps, 35 Copyrights, 13 Patents',
       icon: Award,
       badgeColor: 'bg-purple-100 text-purple-950 border-purple-300'
+    },
+    {
+      value: '557',
+      labelMr: 'शेती अवजारे व यंत्रे',
+      labelEn: 'Implements',
+      subMr: 'शेती यांत्रिकीकरण व आधुनिक अवजारे',
+      subEn: 'Farm Implements & Mechanization',
+      icon: Wrench,
+      badgeColor: 'bg-orange-100 text-orange-950 border-orange-300'
     }
   ];
 
@@ -133,6 +143,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Sugarcane',
       cropMr: 'ऊस',
       category: 'cash',
+      varietiesCategory: 'cash_crops',
+      varietySr: '7',
       varieties: 'Co-86032, CoM-265',
       descEn: 'CoM-265 (Phule 265) and Co-86032 (Nira) revolutionized sugarcane yields and sucrose recovery across Maharashtra.'
     },
@@ -140,6 +152,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Pomegranate',
       cropMr: 'डाळिंब',
       category: 'fruits',
+      varietiesCategory: 'horticulture',
+      varietySr: '13',
       varieties: 'Bhagwa, Phule Super Bhagwa',
       descEn: 'Global export benchmark covering 85%+ commercial orchards with radiant crimson arils and drought resistance.'
     },
@@ -147,6 +161,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Gram / Chickpea',
       cropMr: 'हरभरा',
       category: 'pulses',
+      varietiesCategory: 'pulses_oilseeds',
+      varietySr: '5',
       varieties: 'Vikas, Vishwas, Vijay, Digvijay, Vikram',
       descEn: 'Wilt-resistant and bold-seeded varieties that made Maharashtra a national leader in rabi pulse production.'
     },
@@ -154,6 +170,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Rabi Sorghum',
       cropMr: 'रब्बी ज्वारी',
       category: 'cereals',
+      varietiesCategory: 'cereals',
+      varietySr: '1',
       varieties: 'Phule Vasudha, Phule Revati, Phule Suchitra',
       descEn: 'Pearly lustrous grain with high roti quality and palatable fodder for deep-to-medium black scarcity soils.'
     },
@@ -161,6 +179,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Onion',
       cropMr: 'कांदा',
       category: 'vegetables',
+      varietiesCategory: 'horticulture',
+      varietySr: '10',
       varieties: 'Phule Samarth, Baswant 780, N-53, N-2-4-1',
       descEn: 'Iconic red and rabi varieties with exceptional storability, pungent taste, and high export market value.'
     },
@@ -168,6 +188,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Rice / Paddy',
       cropMr: 'भात',
       category: 'cereals',
+      varietiesCategory: 'cereals',
+      varietySr: '14',
       varieties: 'Indrayani, Samruddhi',
       descEn: 'Fragrant and long-grain rice selections well-suited for Western Ghat terraces and plateau valleys.'
     },
@@ -175,6 +197,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Acid Lime',
       cropMr: 'कागदी लिंबू',
       category: 'fruits',
+      varietiesCategory: 'horticulture',
+      varietySr: '13',
       varieties: 'Sai Sarbati, Phule Sarbati',
       descEn: 'Canker-tolerant, thin-peeled, highly juicy selections providing year-round hast-bahar harvests.'
     },
@@ -182,6 +206,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Pearl Millet',
       cropMr: 'बाजरी',
       category: 'cereals',
+      varietiesCategory: 'cereals',
+      varietySr: '14',
       varieties: 'Shraddha, Saburi',
       descEn: 'Downy mildew resistant hybrids with high iron and zinc density, thriving under rainfed scarcity belts.'
     },
@@ -189,6 +215,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Sweet Lime / Mosambi',
       cropMr: 'मोसंबी',
       category: 'fruits',
+      varietiesCategory: 'horticulture',
+      varietySr: '13',
       varieties: 'Phule Mosambi, Nucellar',
       descEn: 'High brix, disease-resistant citrus rootstocks tailored for the Canal command tracts of Central Maharashtra.'
     },
@@ -196,6 +224,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Soybean',
       cropMr: 'सोयाबीन',
       category: 'oilseeds',
+      varietiesCategory: 'pulses_oilseeds',
+      varietySr: '6',
       varieties: 'Phule Sangam (KDS-726), Phule Kimaya (KDS-753)',
       descEn: 'Rust-tolerant, non-shattering pods with high oil and protein content, dominating Maharashtra kharif acreage.'
     },
@@ -203,6 +233,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Guava',
       cropMr: 'पेरू',
       category: 'fruits',
+      varietiesCategory: 'horticulture',
+      varietySr: '13',
       varieties: 'Sardar (Lucknow-49)',
       descEn: 'Prolific yielding table guava with creamy pulp, high vitamin C content, and universal commercial popularity.'
     },
@@ -210,6 +242,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Aster',
       cropMr: 'अ‍ॅस्टर',
       category: 'flowers',
+      varietiesCategory: 'fodder',
+      varietySr: '12',
       varieties: 'Phule Ganesh Pink',
       descEn: 'Long-stalked, attractive pink pom-pom florets with long vase life, widely preferred in festive flower markets.'
     },
@@ -217,6 +251,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Okra / Bhendi',
       cropMr: 'भेंडी',
       category: 'vegetables',
+      varietiesCategory: 'horticulture',
+      varietySr: '10',
       varieties: 'Phule Utkarsha',
       descEn: 'Yellow Vein Mosaic Virus (YVMV) resistant, tender five-ridged dark green pods with premium market acceptance.'
     },
@@ -224,6 +260,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Kidney Bean / Rajma',
       cropMr: 'राजमा',
       category: 'pulses',
+      varietiesCategory: 'pulses_oilseeds',
+      varietySr: '5',
       varieties: 'Varun',
       descEn: 'High-protein, uniform speckled grain adapted to rabi irrigated conditions of scarcity and plateau zones.'
     },
@@ -231,6 +269,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Hyacinth Bean / Wal',
       cropMr: 'वाल',
       category: 'pulses',
+      varietiesCategory: 'pulses_oilseeds',
+      varietySr: '5',
       varieties: 'Phule Suyash',
       descEn: 'Photoperiod-insensitive vegetable and grain bean with tender pods and high nutritional density.'
     },
@@ -238,6 +278,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Ridge Gourd',
       cropMr: 'दोडका',
       category: 'vegetables',
+      varietiesCategory: 'horticulture',
+      varietySr: '10',
       varieties: 'Phule Prajakta',
       descEn: 'Deep green straight tender fruits with prominent ridges, high tolerance to downy and powdery mildew.'
     },
@@ -245,6 +287,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       cropEn: 'Tuberose / Gulchadi',
       cropMr: 'गुलछडी',
       category: 'flowers',
+      varietiesCategory: 'fodder',
+      varietySr: '12',
       varieties: 'Phule Rajani',
       descEn: 'Single floreted, highly aromatic spikes prized for essential oil extraction and loose flower garlands.'
     }
@@ -416,21 +460,22 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
           mr: 'दृष्टीक्षेपात संशोधन — संशोधन संचालनालय, राहुरी'
         }}
         subtitle={{
-          en: 'Guiding Western Maharashtra through 27 research stations across 5 agro-climatic zones, 82 Non-Plan State schemes, 45 ICAR-AICRP projects, 270+ released varieties, and 1,577+ validated technologies.',
-          mr: 'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत २७ संशोधन केंद्रे, ८२ राज्य शासन योजना, ४५ अखिल भारतीय समन्वित प्रकल्प, २७०+ सुधारित वाण आणि १५७७+ तंत्रज्ञान शिफारशींच्या माध्यमातून कृषी क्रांती.'
+          en: 'Guiding Western Maharashtra through 27 research stations across 5 agro-climatic zones, 82 Non-Plan State schemes, 45 ICAR-AICRP projects, 342+ released varieties, 1,907+ agro technologies, 13 patents, and 557 farm implements.',
+          mr: 'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत २७ संशोधन केंद्रे, ८२ राज्य शासन योजना, ४५ अखिल भारतीय समन्वित प्रकल्प, ३४२+ सुधारित वाण, १९०७+ तंत्रज्ञान शिफारसी, १३ पेटंट्स आणि ५५७ शेती अवजारांच्या माध्यमातून कृषी क्रांती.'
         }}
         quickChips={[
           { label: language === 'mr' ? '२७ संशोधन केंद्रे' : '27 Research Stations', icon: MapPin },
-          { label: language === 'mr' ? '२७०+ विकसित वाण' : '270+ Released Varieties', icon: Sprout },
-          { label: language === 'mr' ? '१,५७७+ तंत्रज्ञान शिफारसी' : '1,577+ Agro Technologies', icon: CheckCircle2 },
-          { label: language === 'mr' ? '६ नोंदणीकृत पेटंट्स' : '6 Granted Patents', icon: Award }
+          { label: language === 'mr' ? '३४२+ विकसित वाण' : '342+ Varieties', icon: Sprout },
+          { label: language === 'mr' ? '१,९०७+ तंत्रज्ञान शिफारसी' : '1,907+ Agro Technologies', icon: CheckCircle2 },
+          { label: language === 'mr' ? '१३ नोंदणीकृत पेटंट्स' : '13 Patents', icon: Award },
+          { label: language === 'mr' ? '५५७ शेती अवजारे' : '557 Implements', icon: Wrench }
         ]}
       />
 
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-6 sm:py-8 space-y-12">
 
-        {/* 1. Four Key Metrics Counter Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 1. Key Metrics Counter Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {stats.map((s, idx) => {
             const Icon = s.icon;
             return (
@@ -442,9 +487,6 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
                   <div className={`p-3 rounded-2xl ${s.badgeColor} border`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                    MPKV Research
-                  </span>
                 </div>
                 <div className="pt-4">
                   <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-serif">
@@ -577,8 +619,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
 
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed text-justify font-medium">
               {language === 'mr'
-                ? 'जमीन, पाणी, हवामान आणि उपलब्ध साधनसामग्रीचा साकल्याने विचार करून कोरडवाहू शेती, सिंचित शेती तसेच उच्च तंत्रज्ञान शेतीसाठी अनुकूल तंत्रज्ञान विकसित करण्यावर विद्यापीठाने भर दिला आहे. गेल्या ५३ वर्षांत पेरणी, पुनर्लागवड, आंतरमशागत व काढणी सुलभ करण्यासाठी ३९ प्रकारची शेती अवजारे व यंत्रे विकसित केली आहेत. तसेच शेतीपिके, चारापिके, भाजीपाला, फळपिके, शोभिवंत वनस्पती, नगदी पिके, मसाले व औषधी वनस्पतींचे २७० हून अधिक सुधारित व संकरित वाण प्रसारित केले आहेत. याशिवाय राष्ट्रीय पशु आनुवंशिक संसाधन ब्युरो (NBAGR, कर्नाल) कडे खिल्लार गाय, उस्मानाबादी व संगमनेरी शेळी, दख्खनी मेंढी, पंढरपुरी म्हैस या शुद्ध जातींची नोंदणी केली असून फुले त्रिवेणी ही तिहेरी संकरित गाय विकसित केली आहे. शेतकऱ्यांसाठी १५७७ हून अधिक पीक उत्पादन तंत्रज्ञान शिफारसी विकसित करण्यात आल्या आहेत.'
-                : 'Taking into consideration the availability of land, water, weather conditions, and existing resources, the university has concentrated its efforts to develop suitable technologies for dryland agriculture, irrigated farming, and hi-tech agriculture. During the last 53 years, the University has developed about 39 different types of Farm Implements and Machineries for sowing, transplanting, interculturing, and harvesting operations, and 270 improved / F1 hybrid varieties across field crops, forages, vegetables, horticultural and ornamental crops, cash crops, spices, aromatic, and medicinal plants. The university has registered pure breeds of cattle (Khillar), goat (Osmanabadi & Sangamneri), sheep (Deccani), and buffalo (Pandharpuri) with NBAGR, Karnal, and developed the Phule Triveni triple-cross cattle breed. More than 1,577 crop production technologies have been recommended for productivity improvement.'}
+                ? 'जमीन, पाणी, हवामान आणि उपलब्ध साधनसामग्रीचा साकल्याने विचार करून कोरडवाहू शेती, सिंचित शेती तसेच उच्च तंत्रज्ञान शेतीसाठी अनुकूल तंत्रज्ञान विकसित करण्यावर विद्यापीठाने भर दिला आहे. गेल्या ५३ वर्षांत पेरणी, पुनर्लागवड, आंतरमशागत व काढणी सुलभ करण्यासाठी ५५७ शेती अवजारे व यंत्रे विकसित केली आहेत. तसेच शेतीपिके, चारापिके, भाजीपाला, फळपिके, शोभिवंत वनस्पती, नगदी पिके, मसाले व औषधी वनस्पतींचे ३४२ हून अधिक सुधारित व संकरित वाण प्रसारित केले आहेत. याशिवाय राष्ट्रीय पशु आनुवंशिक संसाधन ब्युरो (NBAGR, कर्नाल) कडे खिल्लार गाय, उस्मानाबादी व संगमनेरी शेळी, दख्खनी मेंढी, पंढरपुरी म्हैस या शुद्ध जातींची नोंदणी केली असून फुले त्रिवेणी ही तिहेरी संकरित गाय विकसित केली आहे. शेतकऱ्यांसाठी १९०७ हून अधिक पीक उत्पादन तंत्रज्ञान शिफारसी विकसित करण्यात आल्या आहेत.'
+                : 'Taking into consideration the availability of land, water, weather conditions, and existing resources, the university has concentrated its efforts to develop suitable technologies for dryland agriculture, irrigated farming, and hi-tech agriculture. The University has developed 557 Farm Implements and Machineries for sowing, transplanting, interculturing, and harvesting operations, and 342+ improved / F1 hybrid varieties across field crops, forages, vegetables, horticultural and ornamental crops, cash crops, spices, aromatic, and medicinal plants. The university has registered pure breeds of cattle (Khillar), goat (Osmanabadi & Sangamneri), sheep (Deccani), and buffalo (Pandharpuri) with NBAGR, Karnal, and developed the Phule Triveni triple-cross cattle breed. More than 1,907+ crop production technologies have been recommended for productivity improvement.'}
             </p>
           </div>
 
@@ -706,8 +748,11 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
 
                   <div className="pt-3 mt-2 border-t border-stone-100 flex items-center justify-between text-[11px] font-bold text-emerald-800">
                     <span>MPKV Released</span>
-                    <Link href="/research/varieties" className="hover:underline flex items-center gap-1">
-                      <span>{language === 'mr' ? 'तपशील' : 'Gazette'}</span>
+                    <Link
+                      href={`/research/varieties?category=${item.varietiesCategory}#variety-${item.varietySr}`}
+                      className="hover:underline flex items-center gap-1"
+                    >
+                      <span>{language === 'mr' ? 'तपशील' : 'View More'}</span>
                       <ChevronRight className="w-3 h-3" />
                     </Link>
                   </div>
@@ -763,8 +808,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
 
           {/* H. IPR Achievements, PPV & FRA Honor, Apps & Design Patents (Paragraph 7) */}
           <div className="p-6 sm:p-8 rounded-3xl bg-white border border-stone-200/90 shadow-xs space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-100 text-blue-950 border border-blue-300 text-xs font-bold uppercase tracking-wider">
-              <Cpu className="w-3.5 h-3.5 text-blue-700" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider">
+              <Cpu className="w-3.5 h-3.5 text-orange-700" />
               <span>{language === 'mr' ? 'डिजिटल अ‍ॅप्स, पीपीव्ही व कॉपीराईट्स' : 'Digital Apps, PPV & FRA Honors & Copyrights'}</span>
             </div>
 
@@ -775,8 +820,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-              <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-200 text-center">
-                <div className="text-xl font-bold text-blue-950 font-serif">62</div>
+              <div className="p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-center">
+                <div className="text-xl font-bold text-orange-950 font-serif">62</div>
                 <div className="text-[11px] font-semibold text-stone-600 mt-0.5">Mobile & Web Apps</div>
               </div>
               <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-center">
@@ -854,15 +899,15 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
             </div>
 
             {/* Breeder Seed Distribution Network Callout Banner */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-emerald-700/40 mt-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-[#f4faf6] to-amber-50/75 text-slate-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-emerald-200 shadow-2xs mt-4">
               <div className="space-y-1">
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400 text-slate-950">
+                <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300">
                   Breeder Seed Distribution Network
                 </span>
-                <div className="text-xl sm:text-2xl font-black text-amber-300 font-serif">
+                <div className="text-xl sm:text-2xl font-black text-emerald-900 font-serif">
                   2,900+ MoUs Signed
                 </div>
-                <p className="text-xs text-emerald-100/90 max-w-2xl leading-relaxed font-medium">
+                <p className="text-xs text-stone-700 max-w-2xl leading-relaxed font-medium">
                   {language === 'mr'
                     ? 'शेतकरी उत्पादक कंपन्या (FPOs), खासगी बियाणे कंपन्या व स्वयंसेवी संस्थांसोबत (NGOs) प्रमाणित मूलभूत बियाणे वितरणासाठी २९००+ सामंजस्य करार.'
                     : 'The university has signed 2,900+ MoUs for distribution and certified multiplication of breeder seed with FPOs, private seed firms, and NGOs.'}
@@ -872,20 +917,20 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
           </div>
 
           {/* K. External Funding Projects Breakdown (Page 2 of Live Site) */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-emerald-950 text-white space-y-6 shadow-md">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50/80 via-[#f7faf7] to-amber-50/60 text-slate-900 border border-emerald-200 space-y-6 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200/80 pb-4">
               <div>
-                <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-400 text-slate-950">
+                <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300">
                   External Grants & Funding
                 </span>
-                <h3 className="text-lg sm:text-xl font-bold text-white mt-1 font-serif">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-1.5 font-serif">
                   {language === 'mr' ? 'बाह्य अनुदानित कार्यरत संशोधन प्रकल्प' : 'External Funding Projects Functioning in the University'}
                 </h3>
               </div>
 
               <Link
                 href="/research/funded-projects"
-                className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shrink-0"
+                className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-2xs shrink-0"
               >
                 <span>{language === 'mr' ? 'प्रकल्प तपशील' : 'Explore Grants'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -896,12 +941,12 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
               {externalFundingProjects.map((proj, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-between gap-3"
+                  className="p-3.5 rounded-2xl bg-white border border-emerald-200/70 shadow-2xs flex items-center justify-between gap-3"
                 >
-                  <span className="text-xs font-medium text-emerald-100 leading-tight">
+                  <span className="text-xs font-semibold text-slate-800 leading-tight">
                     {proj.agency}
                   </span>
-                  <span className="text-sm font-extrabold text-amber-300 font-serif px-2 py-0.5 rounded bg-black/30 border border-white/10 shrink-0">
+                  <span className="text-sm font-extrabold text-amber-950 font-serif px-2.5 py-0.5 rounded bg-amber-100 border border-amber-200 shrink-0">
                     {proj.count}
                   </span>
                 </div>

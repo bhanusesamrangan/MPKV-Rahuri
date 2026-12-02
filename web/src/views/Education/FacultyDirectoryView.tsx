@@ -151,7 +151,7 @@ export const FacultyDirectoryView: React.FC<FacultyDirectoryViewProps> = ({ page
                 <span className="text-amber-300 font-semibold">{language === 'mr' ? 'राहुरी कॅम्पस' : 'Rahuri Campus'}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-[1.45]">
                 {language === 'mr'
                   ? 'प्राध्यापक वृंद व शास्त्रज्ञ निर्देशिका'
                   : 'Faculty & Scientists Directory'}
@@ -159,8 +159,8 @@ export const FacultyDirectoryView: React.FC<FacultyDirectoryViewProps> = ({ page
 
               <p className="text-xs sm:text-sm lg:text-[14px] text-emerald-100/90 leading-relaxed font-normal max-w-3xl">
                 {language === 'mr'
-                  ? 'डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, पदव्युत्तर संस्था (PGI) आणि विद्यापीठाच्या विविध संशोधन विभागांमधील निष्णात प्राध्यापक, शास्त्रज्ञ व विषय तज्ज्ञ.'
-                  : 'Distinguished professors, agricultural engineers, scientists, and researchers of Dr. Annasaheb Shinde College of Agricultural Engineering & Technology (AICTE Accredited) and MPKV academic leadership.'}
+                  ? 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी, शासकीय पदव्युत्तर संस्था, राहुरी आणि विद्यापीठाच्या विविध संशोधन विभागांमधील निष्णात प्राध्यापक, शास्त्रज्ञ व विषय तज्ज्ञ.'
+                  : 'Distinguished professors, agricultural engineers, scientists, and researchers of Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri (AICTE Accredited) and MPKV academic leadership.'}
               </p>
 
               {/* Quick Stat Chips */}
@@ -557,8 +557,8 @@ export const FacultyDirectoryView: React.FC<FacultyDirectoryViewProps> = ({ page
 
           <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed font-normal">
             {language === 'mr'
-              ? 'महात्मा फुले कृषी विद्यापीठाचे डॉ. अण्णासाहेब शिंदे कृषी अभियांत्रिकी महाविद्यालय हे भारतातील कृषी यांत्रिकीकरण, ड्रोन तंत्रज्ञान, सिंचन व्यवस्थापन व कृषी प्रक्रिया क्षेत्रातील अग्रेसर महाविद्यालय आहे. येथील प्राध्यापकांनी विकसित केलेली कृषी अवजारे, जलसंधारण तंत्रज्ञान आणि सौर ऊर्जा यंत्रे महाराष्ट्रासह संपूर्ण भारतात प्रमाणित वापरली जातात.'
-              : 'Dr. Annasaheb Shinde College of Agricultural Engineering & Technology (ASCAET, Rahuri) is an AICTE-accredited institution pioneering farm mechanization, agricultural drone piloting, micro-irrigation engineering, and renewable energy technologies in India.'}
+              ? 'महात्मा फुले कृषी विद्यापीठाचे डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी हे भारतातील कृषी यांत्रिकीकरण, ड्रोन तंत्रज्ञान, सिंचन व्यवस्थापन व कृषी प्रक्रिया क्षेत्रातील अग्रेसर महाविद्यालय आहे. येथील प्राध्यापकांनी विकसित केलेली कृषी अवजारे, जलसंधारण तंत्रज्ञान आणि सौर ऊर्जा यंत्रे महाराष्ट्रासह संपूर्ण भारतात प्रमाणित वापरली जातात.'
+              : 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri is an AICTE-accredited institution pioneering farm mechanization, agricultural drone piloting, micro-irrigation engineering, and renewable energy technologies in India.'}
           </p>
         </section>
 

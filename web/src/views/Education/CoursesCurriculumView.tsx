@@ -29,6 +29,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { printElement } from '@/utils/printElement';
 import { EducationBreadcrumb } from './components/EducationBreadcrumb';
 import { EducationHero, HeroTheme } from './components/EducationHero';
+import fallbackDiplomaSchoolsData from '@/data/scraped/pages/education-diploma-schools.json';
 
 interface CoursesCurriculumViewProps {
   pageData: any;
@@ -38,7 +39,9 @@ interface CoursesCurriculumViewProps {
 export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pageData, subType = 'bachelors' }) => {
   const { language, getBilingual } = useLanguage();
   const [schoolSearch, setSchoolSearch] = useState('');
+  const [schoolCategory, setSchoolCategory] = useState<'all' | 'constituent-schools' | 'affiliated-schools' | 'constituent-poly' | 'affiliated-poly'>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [schoolViewMode, setSchoolViewMode] = useState<'table' | 'grid'>('table');
 
   const breadcrumbItems = pageData?.breadcrumb || [
     { title: { en: 'Education', mr: 'शिक्षण' }, href: '/education/at-a-glance' },
@@ -97,9 +100,9 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
         ]
       : subType === 'diploma-schools'
       ? [
-          { label: language === 'mr' ? 'स्वातंत्र्यपूर्व काळापासून समृद्ध वारसा' : 'Pioneered Since Pre-Independence' },
-          { label: language === 'mr' ? '९ घटक कृषि तंत्र विद्यालये' : '9 Constituent Tech Schools' },
-          { label: language === 'mr' ? '१ घटक कृषि तंत्रनिकेतन (काष्टी)' : '1 Constituent Polytechnic (Kashti)' }
+          { label: language === 'mr' ? '९ घटक व ५७ संलग्न तंत्र विद्यालये' : '66 Agri. Tech. Schools (9 Const. + 57 Affil.)' },
+          { label: language === 'mr' ? '१ घटक व २१ संलग्न तंत्रनिकेतने' : '22 Agri. Polytechnics (1 Const. + 21 Affil.)' },
+          { label: language === 'mr' ? 'वार्षिक प्रवेश क्षमता: ५,०४० जागा' : 'Annual Intake: 5,040 Seats' }
         ]
       : [
           { label: language === 'mr' ? 'माळी प्रशिक्षण प्रमाणपत्र वर्ग' : 'Mali (Gardener) Training' },
@@ -129,32 +132,75 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
     { sr: 18, name: 'Floriculture and Landscaping', file: 'https://mpkv.ac.in/Uploads/Education/Floriculture%20&%20Landscaping_20191128023822.pdf', stream: 'Horticulture' },
     { sr: 19, name: 'Agricultural Biotechnology', file: 'https://mpkv.ac.in/Uploads/Education/M.Sc.%20Agril.%20Biotechnology_20191128023851.pdf', stream: 'Biotechnology' },
     { sr: 20, name: 'Agricultural Business Management (M.B.A. Agri)', file: 'https://mpkv.ac.in/Uploads/Education/M.B.A.%20(Agri.)_20191128023922.pdf', stream: 'Agri Business' },
-    { sr: 21, name: 'Farm Machinery and Power Engineering', file: 'https://mpkv.ac.in/Uploads/Education/FMPE_20191128024024.pdf', stream: 'Engineering' },
-    { sr: 22, name: 'Irrigation & Drainage Engineering', file: 'https://mpkv.ac.in/Uploads/Education/IDE_20191128024056.pdf', stream: 'Engineering' },
-    { sr: 23, name: 'Process and Food Engineering', file: 'https://mpkv.ac.in/Uploads/Education/Agril.%20Process%20Engg._20191128024123.pdf', stream: 'Engineering' },
-    { sr: 24, name: 'Soil & Water Conservation Engineering', file: 'https://mpkv.ac.in/Uploads/Education/SWCE_20191128024150.pdf', stream: 'Engineering' }
+    { sr: 21, name: 'Farm Machinery and Power Engineering', file: 'https://mpkv.ac.in/Uploads/Education/FMPE_20191128024024.pdf', stream: 'Agril. Engineering' },
+    { sr: 22, name: 'Irrigation & Drainage Engineering', file: 'https://mpkv.ac.in/Uploads/Education/IDE_20191128024056.pdf', stream: 'Agril. Engineering' },
+    { sr: 23, name: 'Process and Food Engineering', file: 'https://mpkv.ac.in/Uploads/Education/Agril.%20Process%20Engg._20191128024123.pdf', stream: 'Agril. Engineering' },
+    { sr: 24, name: 'Soil & Water Conservation Engineering', file: 'https://mpkv.ac.in/Uploads/Education/SWCE_20191128024150.pdf', stream: 'Agril. Engineering' }
   ];
 
-  // 9 Constituent Agricultural Technology Schools
-  const constituentSchoolsOfficial = [
-    { sr: 1, name: { en: 'Agricultural Technical School, Puntamba, Tal. Rahata, Dist. Ahilyanagar - 423107', mr: 'कृषि तंत्र विद्यालय, पुणतांबा, ता. राहाता, जि. अहिल्यानगर - ४२३१०७' }, intake: 60, phone: '(02423) 274224', email: 'atspuntamba@gmail.com' },
-    { sr: 2, name: { en: 'Agricultural Technical School, Dhule, Dist. Dhule - 424004', mr: 'कृषि तंत्र विद्यालय, धुळे, जि. धुळे - ४२४००४' }, intake: 60, phone: '(02562) 220042', email: 'atsdhule@gmail.com' },
-    { sr: 3, name: { en: 'Agricultural Technical School, College of Agriculture Campus, Pune - 411005', mr: 'कृषि तंत्र विद्यालय, कृषि महाविद्यालय संकुल, पुणे - ४११००५' }, intake: 60, phone: '(020) 25537033', email: 'atspune@gmail.com' },
-    { sr: 4, name: { en: 'Agricultural Technical School, Kasaba Bawada, Kolhapur - 416006', mr: 'कृषि तंत्र विद्यालय, कसबा बावडा, कोल्हापूर - ४१६००६' }, intake: 60, phone: '(0231) 2605851', email: 'atskolhapur@gmail.com' },
-    { sr: 5, name: { en: 'Agricultural Technical School, Borgaon, Dist. Satara - 415519', mr: 'कृषि तंत्र विद्यालय, बोरगाव, जि. सातारा - ४१५५१९' }, intake: 60, phone: '(02162) 262035', email: 'atsborgaon@gmail.com' },
-    { sr: 6, name: { en: 'Agricultural Technical School, Chas, Tal. & Dist. Ahilyanagar - 414002', mr: 'कृषि तंत्र विद्यालय, चास, ता. व जि. अहिल्यानगर - ४१४००२' }, intake: 60, phone: '(0241) 2551300', email: 'atschas@gmail.com' },
-    { sr: 7, name: { en: 'Agricultural Technical School, Digraj, Dist. Sangli - 416305', mr: 'कृषि तंत्र विद्यालय, डिग्रज, जि. सांगली - ४१६३०५' }, intake: 60, phone: '(0233) 2460222', email: 'atsdigraj@gmail.com' },
-    { sr: 8, name: { en: 'Agricultural Technical School, Jalgaon, Dist. Jalgaon - 425001', mr: 'कृषि तंत्र विद्यालय, जळगाव, जि. जळगाव - ४२५००१' }, intake: 60, phone: '(0257) 2250123', email: 'atsjalgaon@gmail.com' },
-    { sr: 9, name: { en: 'Agricultural Technical School, Solapur, Dist. Solapur - 413002', mr: 'कृषि तंत्र विद्यालय, सोलापूर, जि. सोलापूर - ४१३००२' }, intake: 60, phone: '(0217) 2373209', email: 'atssolapur@gmail.com' }
+  const streamBadgeStyles: Record<string, string> = {
+    Agriculture: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    'Food Science': 'bg-orange-50 text-orange-800 border-orange-200',
+    Horticulture: 'bg-rose-50 text-rose-800 border-rose-200',
+    Biotechnology: 'bg-purple-50 text-purple-800 border-purple-200',
+    'Agri Business': 'bg-amber-50 text-amber-900 border-amber-200',
+    'Agril. Engineering': 'bg-sky-50 text-sky-800 border-sky-200',
+  };
+
+  // Complete Agricultural Technical Schools & Polytechnics from live EduDiplomaSchool
+  const diplomaSchoolsSource: any = pageData?.affiliatedSchools?.length ? pageData : fallbackDiplomaSchoolsData;
+  const schoolGroups = [
+    {
+      id: 'constituent-schools' as const,
+      title: { en: 'Constituent Agricultural Technical Schools', mr: 'घटक कृषि तंत्र विद्यालये' },
+      badge: { en: 'Constituent Tech School', mr: 'घटक विद्यालय' },
+      accent: 'bg-amber-50 text-amber-900 border-amber-200',
+      rows: (diplomaSchoolsSource?.constituentSchools || []) as any[],
+    },
+    {
+      id: 'affiliated-schools' as const,
+      title: { en: 'Affiliated Agricultural Technical Schools', mr: 'संलग्न कृषि तंत्र विद्यालये' },
+      badge: { en: 'Affiliated Tech School', mr: 'संलग्न विद्यालय' },
+      accent: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+      rows: (diplomaSchoolsSource?.affiliatedSchools || []) as any[],
+    },
+    {
+      id: 'constituent-poly' as const,
+      title: { en: 'Constituent Agricultural Polytechnic', mr: 'घटक कृषि तंत्रनिकेतन' },
+      badge: { en: 'Constituent Polytechnic', mr: 'घटक तंत्रनिकेतन' },
+      accent: 'bg-sky-50 text-sky-900 border-sky-200',
+      rows: (diplomaSchoolsSource?.constituentPolytechnics || []) as any[],
+    },
+    {
+      id: 'affiliated-poly' as const,
+      title: { en: 'Affiliated Agricultural Polytechnics', mr: 'संलग्न कृषि तंत्रनिकेतने' },
+      badge: { en: 'Affiliated Polytechnic', mr: 'संलग्न तंत्रनिकेतन' },
+      accent: 'bg-teal-50 text-teal-900 border-teal-200',
+      rows: (diplomaSchoolsSource?.affiliatedPolytechnics || []) as any[],
+    },
   ];
 
-  // Filter schools if searching
-  const filteredSchools = constituentSchoolsOfficial.filter(s =>
-    !schoolSearch ||
-    s.name.en.toLowerCase().includes(schoolSearch.toLowerCase()) ||
-    s.name.mr.toLowerCase().includes(schoolSearch.toLowerCase()) ||
-    s.phone.includes(schoolSearch) ||
-    s.email.toLowerCase().includes(schoolSearch.toLowerCase())
+  const totalDiplomaSchoolsCount = schoolGroups.reduce((acc, g) => acc + g.rows.length, 0);
+
+  const filteredSchoolGroups = schoolGroups
+    .filter((g) => schoolCategory === 'all' || g.id === schoolCategory)
+    .map((g) => {
+      const q = schoolSearch.toLowerCase().trim();
+      const matched = g.rows.filter((r) => {
+        if (!q) return true;
+        return (
+          String(r.name || '').toLowerCase().includes(q) ||
+          String(r.phone || '').toLowerCase().includes(q) ||
+          String(r.email || '').toLowerCase().includes(q) ||
+          String(r.intake || '').toLowerCase().includes(q)
+        );
+      });
+      return { ...g, rows: matched };
+    })
+    .filter((g) => g.rows.length > 0);
+
+  const filteredSchoolCards = filteredSchoolGroups.flatMap((g) =>
+    g.rows.map((r) => ({ ...r, groupBadge: g.badge, groupAccent: g.accent, groupId: g.id }))
   );
 
   return (
@@ -481,12 +527,12 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                     {language === 'mr' ? 'सर्वोच्च पदव्युत्तर संशोधन केंद्र (स्था. १९७२)' : 'Apex Post Graduate Institute (Est. 1972)'}
                   </span>
                   <h3 className="text-lg sm:text-xl font-bold text-white">
-                    {language === 'mr' ? 'पदव्युत्तर संस्था (PGI), राहुरी व संलग्न महाविद्यालये' : 'Post Graduate Institute (PGI), Rahuri & Off-Campus PG Centers'}
+                    {language === 'mr' ? 'शासकीय पदव्युत्तर संस्था, राहुरी व संलग्न केंद्रे' : 'Government Post Graduate Institute, Rahuri & Off-Campus PG Centers'}
                   </h3>
                   <p className="text-xs sm:text-sm text-purple-100 leading-relaxed">
                     {language === 'mr'
-                      ? 'मध्यवर्ती संकुल राहुरी येथे PGI आणि डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय पदव्युत्तर व आचार्य पदवी शिक्षण देतात. तसेच पुणे, धुळे, कोल्हापूर येथे एम.एस्सी. आणि पुणे येथे एम.बी.ए. (कृषि) व कृषि हवामानशास्त्रातील पीएच.डी. चे शिक्षण दिले जाते.'
-                      : 'There is a Post-Graduate Institute (PGI) and Dr. ASCAET at Central Campus Rahuri offering master’s and doctoral programmes in agriculture and engineering. M.Sc. is also conducted at CoA Pune, Dhule, Kolhapur; M.B.A. (Agri) and Ph.D. in Agril. Meteorology at CoA Pune.'}
+                      ? 'मध्यवर्ती संकुल राहुरी येथे शासकीय पदव्युत्तर संस्था आणि डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय पदव्युत्तर व आचार्य पदवी शिक्षण देतात. तसेच शासकीय कृषि महाविद्यालय, पुणे, धुळे व राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर येथे एम.एस्सी. आणि पुणे येथे एम.बी.ए. (कृषि) व कृषि हवामानशास्त्रातील पीएच.डी. चे शिक्षण दिले जाते.'
+                      : 'Government Post Graduate Institute, Rahuri and Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri offer master’s and doctoral programmes at Central Campus Rahuri. M.Sc. is also conducted at Government College of Agriculture, Pune & Dhule, and Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur; M.B.A. (Agri) and Ph.D. in Agril. Meteorology at Government College of Agriculture, Pune.'}
                   </p>
                 </div>
                 <Link
@@ -556,7 +602,11 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                       className="p-4 rounded-xl bg-white border border-stone-200 shadow-xs hover:border-purple-400 transition-all flex flex-col justify-between"
                     >
                       <div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-50 text-purple-800 border border-purple-200">
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${
+                            streamBadgeStyles[item.stream] || 'bg-stone-50 text-stone-700 border-stone-200'
+                          }`}
+                        >
                           {item.stream}
                         </span>
                         <h4 className="text-sm font-bold text-stone-900 mt-2 leading-snug">
@@ -598,7 +648,11 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                             <td className="py-3 px-4 font-semibold text-stone-500">{item.sr}</td>
                             <td className="py-3 px-4 font-bold text-stone-900">{item.name}</td>
                             <td className="py-3 px-4">
-                              <span className="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200 text-xs font-semibold">
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold whitespace-nowrap ${
+                                  streamBadgeStyles[item.stream] || 'bg-stone-50 text-stone-700 border-stone-200'
+                                }`}
+                              >
                                 {item.stream}
                               </span>
                             </td>
@@ -626,192 +680,230 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
           </section>
         )}
 
-        {/* === CASE D: DIPLOMA SCHOOLS === */}
+        {/* === CASE D: DIPLOMA SCHOOLS & POLYTECHNICS === */}
         {isDiplomaSchools && (
           <section aria-labelledby="schools-heading" className="space-y-8">
             <div className="border-b border-stone-200 pb-4">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 tracking-wider uppercase mb-1">
-                <Building className="w-3.5 h-3.5 text-amber-500" />
-                <span>{language === 'mr' ? '९ घटक कृषि तंत्र विद्यालये' : '9 Constituent Agricultural Technical Schools'}</span>
+                <School className="w-3.5 h-3.5 text-amber-600" />
+                <span>
+                  {language === 'mr'
+                    ? `${totalDiplomaSchoolsCount} कृषि तंत्र विद्यालये व तंत्रनिकेतने`
+                    : `${totalDiplomaSchoolsCount} Agricultural Technical Schools & Polytechnics`}
+                </span>
               </div>
               <h2 id="schools-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
-                {language === 'mr' ? 'घटक कृषि तंत्र विद्यालये व तंत्रनिकेतने' : 'Constituent Agricultural Technology Schools & Polytechnics'}
+                {language === 'mr'
+                  ? 'कृषि तंत्र विद्यालये व तंत्रनिकेतने यादी'
+                  : 'Agricultural Technical Schools & Polytechnics Directory'}
               </h2>
             </div>
 
-            {/* History Note from Official Page Paragraph 60-65 */}
+            {/* Official Mandate Note from https://mpkv.ac.in/Education/EduDiplomaSchool */}
             <div className="bg-amber-50/60 rounded-2xl border border-amber-200 p-6 sm:p-8 space-y-3">
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-stone-950">
-                {language === 'mr' ? 'ऐतिहासिक पार्श्वभूमी' : 'Historical Mandate'}
+                {language === 'mr' ? 'ऐतिहासिक पार्श्वभूमी व उद्दिष्ट' : 'Mandate & Curriculum Overview'}
               </span>
               <h3 className="text-base sm:text-lg font-bold text-stone-900">
-                {language === 'mr' ? 'महाराष्ट्रातील कनिष्ठ कृषि शिक्षणाची परंपरा' : 'Pioneering Lower Agricultural Education in Maharashtra'}
+                {language === 'mr' ? 'महाराष्ट्रातील कृषि तंत्रज्ञान शिक्षणाची परंपरा' : 'Pioneering Agricultural Technical Education in Maharashtra'}
               </h3>
               <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
                 {language === 'mr'
-                  ? 'भारताच्या स्वातंत्र्यापूर्वी महाराष्ट्रात कनिष्ठ कृषि शिक्षणाची सुरुवात झाली. हे विभाग सहयोगी अधिष्ठाता यांच्या नेतृत्वाखाली कार्यरत असून शेतकऱ्यांच्या मुलांना आधुनिक शेतीचे प्रात्यक्षिक ज्ञान व स्वतःचा कृषोद्योग सुरू करण्याची प्रेरणा दिली जाते. सध्या विद्यापीठात ९ घटक आणि ७६ संलग्न तंत्र विद्यालये कार्यरत असून त्यांची वार्षिक प्रवेश क्षमता ५,१०० हून अधिक आहे.'
-                  : 'Lower agricultural education was started in Maharashtra before independence of India. The division is headed by Associate Dean who is responsible for maintaining and imparting the training in technical schools and polytechnics. At present, the University has nine constituent and seventy-six affiliated Agricultural Technical Schools with an annual intake capacity of over 5,000 students, fostering agri-entrepreneurship.'}
+                  ? 'भारताच्या स्वातंत्र्यापूर्वी महाराष्ट्रात कृषि तंत्र शिक्षणाची सुरुवात झाली. सध्या विद्यापीठात ९ घटक आणि ५७ संलग्न कृषि तंत्र विद्यालये (प्रत्येकी ६० जागा) तसेच १ घटक आणि २१ संलग्न कृषि तंत्रनिकेतने कार्यरत असून त्यांची एकूण वार्षिक प्रवेश क्षमता ५,०४० विद्यार्थी आहे. बियाणे उत्पादन, सेंद्रिय शेती, कृषी प्रक्रिया व यंत्रे यांद्वारे ग्रामीण तरुणांना स्वयंरोजगार व कृषी उद्योजकतेसाठी सक्षम केले जाते.'
+                  : 'Agricultural technical education in Maharashtra began before independence to build skilled grass-root manpower. Currently, the University oversees 9 constituent and 57 affiliated Agricultural Technical Schools (66 total) along with 1 constituent and 21 affiliated Agricultural Polytechnics (22 total), with a combined annual intake of 5,040 students selected on district SSC merit lists.'}
               </p>
             </div>
 
-            {/* School Search and View Toggle Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={schoolSearch}
-                  onChange={(e) => setSchoolSearch(e.target.value)}
-                  placeholder={language === 'mr' ? 'विद्यालय, जिल्हा किंवा फोन शोधा...' : 'Search school name, town, phone...'}
-                  className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500/30 bg-white"
-                />
-              </div>
-
-              {/* View Mode Toggle & Print */}
-              <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-                <div className="flex items-center gap-1.5 p-1 rounded-xl bg-stone-100 border border-stone-200">
-                  <button
-                    onClick={() => setViewMode('grid')}
-                    className={`p-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
-                      viewMode === 'grid'
-                        ? 'bg-white text-amber-900 shadow-xs'
-                        : 'text-stone-500 hover:text-stone-800'
-                    }`}
-                    title={language === 'mr' ? 'ग्रिड दृश्य' : 'Grid View'}
-                  >
-                    <LayoutGrid className="w-4 h-4" />
-                    <span className="hidden sm:inline">{language === 'mr' ? 'ग्रिड' : 'Grid'}</span>
-                  </button>
-                  <button
-                    onClick={() => setViewMode('table')}
-                    className={`p-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
-                      viewMode === 'table'
-                        ? 'bg-white text-amber-900 shadow-xs'
-                        : 'text-stone-500 hover:text-stone-800'
-                    }`}
-                    title={language === 'mr' ? 'तक्ता दृश्य' : 'Table View'}
-                  >
-                    <TableIcon className="w-4 h-4" />
-                    <span className="hidden sm:inline">{language === 'mr' ? 'तक्ता' : 'Table'}</span>
-                  </button>
+            {/* School Category Tabs, Search & View Toggle Bar */}
+            <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="relative flex-1 max-w-md">
+                  <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={schoolSearch}
+                    onChange={(e) => setSchoolSearch(e.target.value)}
+                    placeholder={language === 'mr' ? 'विद्यालय, तालुका, जिल्हा, फोन किंवा ईमेल शोधा...' : 'Search school, polytechnic, town, phone, email...'}
+                    className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500/30 bg-stone-50"
+                  />
                 </div>
 
-                <button
-                  onClick={() => printElement('diploma-schools-printable', language === 'mr' ? 'मफुकृवि ९ घटक कृषि तंत्र विद्यालये' : 'MPKV 9 Constituent Agricultural Technical Schools')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 hover:text-stone-900 font-semibold text-xs border border-stone-200 transition-colors shadow-2xs cursor-pointer no-print"
-                  title={language === 'mr' ? 'तंत्र विद्यालयांची यादी प्रिंट करा' : 'Print Tech Schools'}
-                >
-                  <Printer className="w-3.5 h-3.5 text-stone-600" />
-                  <span className="hidden sm:inline">{language === 'mr' ? 'प्रिंट' : 'Print'}</span>
-                </button>
+                {/* View Mode Toggle & Print */}
+                <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-stone-100 border border-stone-200">
+                    <button
+                      type="button"
+                      onClick={() => setSchoolViewMode('table')}
+                      className={`p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                        schoolViewMode === 'table'
+                          ? 'bg-white text-amber-900 shadow-xs'
+                          : 'text-stone-500 hover:text-stone-800'
+                      }`}
+                      title={language === 'mr' ? 'यादी / तक्ता दृश्य' : 'List / Table View'}
+                    >
+                      <TableIcon className="w-4 h-4" />
+                      <span>{language === 'mr' ? 'यादी / तक्ता' : 'List / Table'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSchoolViewMode('grid')}
+                      className={`p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                        schoolViewMode === 'grid'
+                          ? 'bg-white text-amber-900 shadow-xs'
+                          : 'text-stone-500 hover:text-stone-800'
+                      }`}
+                      title={language === 'mr' ? 'कार्ड्स दृश्य' : 'Card Grid View'}
+                    >
+                      <LayoutGrid className="w-4 h-4" />
+                      <span>{language === 'mr' ? 'कार्ड्स' : 'Cards'}</span>
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => printElement('diploma-schools-printable', language === 'mr' ? 'मफुकृवि कृषि तंत्र विद्यालये व तंत्रनिकेतने यादी' : 'MPKV Agricultural Technical Schools & Polytechnics')}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 hover:text-stone-900 font-semibold text-xs border border-stone-200 transition-colors shadow-2xs cursor-pointer no-print"
+                    title={language === 'mr' ? 'यादी प्रिंट करा' : 'Print Tech Schools'}
+                  >
+                    <Printer className="w-3.5 h-3.5 text-stone-600" />
+                    <span className="hidden sm:inline">{language === 'mr' ? 'प्रिंट' : 'Print'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Category Filter Tabs */}
+              <div className="flex flex-wrap gap-2 pt-3 border-t border-stone-100">
+                {[
+                  { id: 'all' as const, label: language === 'mr' ? `सर्व (${totalDiplomaSchoolsCount})` : `All (${totalDiplomaSchoolsCount})` },
+                  ...schoolGroups.map((g) => ({
+                    id: g.id,
+                    label: `${getBilingual(g.title)} (${g.rows.length})`,
+                  })),
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setSchoolCategory(tab.id)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      schoolCategory === tab.id
+                        ? 'bg-amber-700 text-white shadow-xs'
+                        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div id="diploma-schools-printable">
-            {/* 9 Constituent Schools Content */}
-            {viewMode === 'grid' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredSchools.map((s) => (
-                  <div
-                    key={s.sr}
-                    className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs hover:border-amber-400 transition-all flex flex-col justify-between"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                          {language === 'mr' ? `घटक विद्यालय #${s.sr}` : `School #${s.sr}`}
-                        </span>
-                        <span className="text-xs font-extrabold text-amber-900 px-2 py-0.5 rounded-md bg-amber-50/80">
-                          {s.intake} {language === 'mr' ? 'जागा' : 'Seats'}
-                        </span>
-                      </div>
-
-                      <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
-                        {getBilingual(s.name)}
-                      </h4>
+            <div id="diploma-schools-printable" className="space-y-8">
+              {filteredSchoolGroups.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center text-stone-500">
+                  <School className="w-12 h-12 text-stone-300 mx-auto mb-3" />
+                  <p className="text-base font-semibold">
+                    {language === 'mr' ? 'कोणतेही कृषि तंत्र विद्यालय सापडले नाही.' : 'No agricultural technical school or polytechnic matched your search.'}
+                  </p>
+                </div>
+              ) : schoolViewMode === 'table' ? (
+                filteredSchoolGroups.map((group) => (
+                  <div key={group.id} className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+                        <School className="w-5 h-5 text-amber-700" />
+                        <span>{getBilingual(group.title)}</span>
+                      </h3>
+                      <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${group.accent}`}>
+                        {group.rows.length} {language === 'mr' ? 'संस्था' : group.rows.length === 1 ? 'Institution' : 'Institutions'}
+                      </span>
                     </div>
 
-                    <div className="space-y-2 pt-4 border-t border-stone-100 mt-4 text-xs">
-                      <div className="flex items-center gap-2 text-stone-600">
-                        <Phone className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                        <a href={`tel:${s.phone.replace(/[^0-9]/g, '')}`} className="hover:underline hover:text-amber-900">
-                          {s.phone}
-                        </a>
-                      </div>
-                      <div className="flex items-center gap-2 text-stone-600">
-                        <Mail className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                        <a href={`mailto:${s.email}`} className="hover:underline hover:text-amber-900 truncate">
-                          {s.email}
-                        </a>
+                    <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                          <thead className="bg-stone-100 text-stone-800 font-bold uppercase text-[11px] tracking-wider border-b border-stone-200">
+                            <tr>
+                              <th className="py-3 px-4 w-16 text-center">{language === 'mr' ? 'अ.क्र.' : 'Sr. No.'}</th>
+                              <th className="py-3 px-4">{language === 'mr' ? 'विद्यालय / तंत्रनिकेतनाचे नाव व पत्ता' : 'Name & Address'}</th>
+                              <th className="py-3 px-4 text-center w-28">{language === 'mr' ? 'प्रवेश क्षमता' : 'Intake'}</th>
+                              <th className="py-3 px-4">{language === 'mr' ? 'दूरध्वनी / मोबाईल' : 'Phone / Mobile No.'}</th>
+                              <th className="py-3 px-4">{language === 'mr' ? 'ई-मेल' : 'E-mail'}</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-stone-200">
+                            {group.rows.map((s: any, idx: number) => (
+                              <tr key={`${group.id}-${s.sr}-${idx}`} className="hover:bg-amber-50/30 transition-colors">
+                                <td className="py-3 px-4 font-bold text-stone-500 text-center">{s.sr}</td>
+                                <td className="py-3 px-4 font-semibold text-stone-900 leading-snug">
+                                  {s.name}
+                                </td>
+                                <td className="py-3 px-4 text-center font-extrabold text-amber-900 whitespace-nowrap">
+                                  {s.intake || '—'}
+                                </td>
+                                <td className="py-3 px-4 text-xs text-stone-700 whitespace-nowrap">
+                                  {s.phone && s.phone !== '--' ? s.phone : '—'}
+                                </td>
+                                <td className="py-3 px-4 text-xs">
+                                  {s.email && s.email !== '--' ? (
+                                    <a
+                                      href={`mailto:${String(s.email).split(/\s+/)[0]}`}
+                                      className="text-amber-800 hover:underline font-medium break-all"
+                                    >
+                                      {s.email}
+                                    </a>
+                                  ) : (
+                                    <span className="text-stone-400">—</span>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
                     </div>
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-stone-100 text-stone-700 font-bold uppercase text-[11px] tracking-wider border-b border-stone-200">
-                      <tr>
-                        <th className="py-3.5 px-4">{language === 'mr' ? 'अ.क्र.' : 'Sr.'}</th>
-                        <th className="py-3.5 px-4">{language === 'mr' ? 'घटक विद्यालयाचे नाव व पत्ता' : 'Constituent School Name & Address'}</th>
-                        <th className="py-3.5 px-4 text-center">{language === 'mr' ? 'प्रवेश क्षमता' : 'Intake'}</th>
-                        <th className="py-3.5 px-4">{language === 'mr' ? 'संपर्क फोन व ईमेल' : 'Contact Details'}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-stone-200">
-                      {filteredSchools.map((s) => (
-                        <tr key={s.sr} className="hover:bg-stone-50/80 transition-colors">
-                          <td className="py-3.5 px-4 font-semibold text-stone-500">{s.sr}</td>
-                          <td className="py-3.5 px-4 font-bold text-stone-900 max-w-sm">
-                            {getBilingual(s.name)}
-                          </td>
-                          <td className="py-3.5 px-4 text-center font-extrabold text-amber-900">
+                ))
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {filteredSchoolCards.map((s: any, idx: number) => (
+                    <div
+                      key={`${s.groupId}-${s.sr}-${idx}`}
+                      className="bg-white rounded-2xl border border-stone-200 p-5 shadow-xs hover:border-amber-400 transition-all flex flex-col justify-between"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${s.groupAccent}`}>
+                            {getBilingual(s.groupBadge)} #{s.sr}
+                          </span>
+                          <span className="text-xs font-extrabold text-amber-900 px-2 py-0.5 rounded-md bg-amber-50/80">
                             {s.intake} {language === 'mr' ? 'जागा' : 'Seats'}
-                          </td>
-                          <td className="py-3.5 px-4 text-xs text-stone-600 space-y-1">
-                            <div className="flex items-center gap-1.5 font-medium">
-                              <Phone className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                              <a href={`tel:${s.phone.replace(/[^0-9]/g, '')}`} className="hover:underline">
-                                {s.phone}
-                              </a>
-                            </div>
-                            <div className="flex items-center gap-1.5 text-stone-500">
-                              <Mail className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                              <a href={`mailto:${s.email}`} className="hover:underline">
-                                {s.email}
-                              </a>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-            </div>
+                          </span>
+                        </div>
 
-            {/* Kashti Polytechnic Highlight */}
-            <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 inline-block mb-1">
-                  {language === 'mr' ? 'घटक कृषि तंत्रनिकेतन' : 'Constituent Polytechnic'}
-                </span>
-                <h4 className="text-base font-bold text-stone-900">
-                  {language === 'mr' ? 'कृषि तंत्रनिकेतन, काष्टी, ता. मालेगाव, जि. नाशिक - ४२३२०६' : 'Agriculture Polytechnic, Kashti, Tal. Malegaon, Dist. Nashik - 423206'}
-                </h4>
-                <p className="text-xs text-stone-600 mt-0.5">
-                  {language === 'mr' ? 'प्रवेश क्षमता: ४० जागा | मो. ९४२३७८४५३५ | agripolytechnickashti@gmail.com' : 'Intake: 40 Seats | Mobile: 9423784535 | Email: agripolytechnickashti@gmail.com'}
-                </p>
-              </div>
-              <a
-                href="tel:9423784535"
-                className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shrink-0 transition-colors"
-              >
-                {language === 'mr' ? 'थेट संपर्क' : 'Call Campus'}
-              </a>
+                        <h4 className="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                          {s.name}
+                        </h4>
+                      </div>
+
+                      <div className="space-y-2 pt-4 border-t border-stone-100 mt-4 text-xs">
+                        {s.phone && s.phone !== '--' && (
+                          <div className="flex items-center gap-2 text-stone-600">
+                            <Phone className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                            <span>{s.phone}</span>
+                          </div>
+                        )}
+                        {s.email && s.email !== '--' && (
+                          <div className="flex items-center gap-2 text-stone-600">
+                            <Mail className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                            <a href={`mailto:${String(s.email).split(/\s+/)[0]}`} className="hover:underline hover:text-amber-900 break-all">
+                              {s.email}
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
         )}
@@ -921,13 +1013,13 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                         </span>
                         <h4 className="text-base font-bold text-stone-900">
                           {language === 'mr'
-                            ? 'माळी प्रशिक्षण केंद्र, राजर्षी छत्रपती शाहू महाराज कृषि महाविद्यालय, कोल्हापूर - ४१६००६'
-                            : 'Mali Training Centre, Rajarshee Chhatrapati Shahu Maharaj College of Agriculture, Kolhapur - 416006'}
+                            ? 'माळी प्रशिक्षण केंद्र, उद्यानविद्या रोपवाटिका, महात्मा फुले कृषि विद्यापीठ, राहुरी, जि. अहिल्यानगर - ४१३ ७२२'
+                            : 'Mali Training Centre, Horticulture Nursery, Mahatma Phule Krishi Vidyapeeth, Rahuri, Dist. Ahilyanagar - 413 722'}
                         </h4>
                         <p className="text-xs text-stone-600 leading-relaxed">
                           {language === 'mr'
-                            ? 'उपोष्णकटिबंधीय फळझाडे, रोपवाटिका कायदे, खत व कीड व्यवस्थापन आणि व्यावसायिक बागकाम तंत्रज्ञानाचे प्रात्यक्षिक प्रशिक्षण.'
-                            : 'Hands-on nursery establishment, subtropical fruit orchards, drip fertigation, and commercial landscape architecture.'}
+                            ? 'रोपवाटिका व्यवस्थापन, फळ व शोभिवंत झाडांची अभिवृद्धी, पॉलिहाऊस रोपे आणि व्यावसायिक उद्यानविद्या तंत्रज्ञानाचे प्रात्यक्षिक प्रशिक्षण.'
+                            : 'Hands-on nursery establishment, fruit & ornamental plant propagation, polyhouse nursery management, and commercial landscape horticulture.'}
                         </p>
                       </div>
 
@@ -938,11 +1030,11 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                         </div>
                         <div className="flex items-center gap-2 text-stone-600">
                           <Phone className="w-3.5 h-3.5 text-orange-700" />
-                          <span>(0231) 2605851</span>
+                          <span>02426-243442</span>
                         </div>
                         <div className="flex items-center gap-2 text-stone-600">
                           <Mail className="w-3.5 h-3.5 text-orange-700" />
-                          <span>ackolhapur@rediffmail.com</span>
+                          <span>hortfarmnurserympkv@gmail.com</span>
                         </div>
                       </div>
                     </div>
@@ -955,36 +1047,54 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                     {language === 'mr' ? 'विनाअनुदानित मान्यताप्राप्त माळी प्रशिक्षण केंद्रे' : 'Unaided Approved Mali Training Centers'}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
-                      <div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-stone-700">नारायणगाव (पुणे)</span>
-                        <h4 className="text-sm font-bold text-stone-900 mt-2">Mali Training Centre, Narayangaon, Tal. Junnar, Dist. Pune</h4>
+                    {[
+                      {
+                        location: { en: 'Narayangaon (Pune)', mr: 'नारायणगाव (पुणे)' },
+                        name: {
+                          en: 'Mali Training Centre, Narayangaon, Tal. Junnar, Dist. Pune',
+                          mr: 'माळी प्रशिक्षण केंद्र, नारायणगाव, ता. जुन्नर, जि. पुणे',
+                        },
+                        intake: { en: 'Intake: 40 Seats', mr: 'प्रवेश क्षमता: ४० जागा' },
+                        phone: '9730804768',
+                      },
+                      {
+                        location: { en: 'Shardanagar (Baramati)', mr: 'शारदानगर (बारामती)' },
+                        name: {
+                          en: 'Mali Training Centre, Agricultural Development Trust, Baramati',
+                          mr: 'माळी प्रशिक्षण केंद्र, ॲग्रिकल्चरल डेव्हलपमेंट ट्रस्ट, बारामती',
+                        },
+                        intake: { en: 'Intake: 40 Seats', mr: 'प्रवेश क्षमता: ४० जागा' },
+                        phone: '(02112) 255180',
+                      },
+                      {
+                        location: { en: 'Pravaranagar (Ahilyanagar)', mr: 'प्रवरानगर (अहिल्यानगर)' },
+                        name: {
+                          en: 'Mali Training Centre, Pravaranagar, Loni, Tal. Rahata',
+                          mr: 'माळी प्रशिक्षण केंद्र, प्रवरानगर, लोणी, ता. राहाता',
+                        },
+                        intake: { en: 'Intake: 40 Seats', mr: 'प्रवेश क्षमता: ४० जागा' },
+                        phone: '(02422) 273698',
+                      },
+                    ].map((center) => (
+                      <div key={center.location.en} className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
+                        <div>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-stone-700">
+                            {language === 'mr' ? center.location.mr : center.location.en}
+                          </span>
+                          <h4 className="text-sm font-bold text-stone-900 mt-2">
+                            {language === 'mr' ? center.name.mr : center.name.en}
+                          </h4>
+                        </div>
+                        <div className="pt-3 border-t border-stone-100 mt-3 text-xs space-y-1 text-stone-600">
+                          <div className="font-bold text-orange-900">
+                            {language === 'mr' ? center.intake.mr : center.intake.en}
+                          </div>
+                          <div>
+                            {language === 'mr' ? 'दूरध्वनी:' : 'Phone:'} {center.phone}
+                          </div>
+                        </div>
                       </div>
-                      <div className="pt-3 border-t border-stone-100 mt-3 text-xs space-y-1 text-stone-600">
-                        <div className="font-bold text-orange-900">Intake: 40 Seats</div>
-                        <div>Phone: 9730804768</div>
-                      </div>
-                    </div>
-                    <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
-                      <div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-stone-700">शारदानगर (बारामती)</span>
-                        <h4 className="text-sm font-bold text-stone-900 mt-2">Mali Training Centre, Agricultural Development Trust, Baramati</h4>
-                      </div>
-                      <div className="pt-3 border-t border-stone-100 mt-3 text-xs space-y-1 text-stone-600">
-                        <div className="font-bold text-orange-900">Intake: 40 Seats</div>
-                        <div>Phone: (02112) 255180</div>
-                      </div>
-                    </div>
-                    <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between">
-                      <div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-stone-700">प्रवरानगर (अहिल्यानगर)</span>
-                        <h4 className="text-sm font-bold text-stone-900 mt-2">Mali Training Centre, Pravaranagar, Loni, Tal. Rahata</h4>
-                      </div>
-                      <div className="pt-3 border-t border-stone-100 mt-3 text-xs space-y-1 text-stone-600">
-                        <div className="font-bold text-orange-900">Intake: 40 Seats</div>
-                        <div>Phone: (02422) 273698</div>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -1022,8 +1132,8 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                         <td className="py-3.5 px-4 font-semibold text-stone-500">2</td>
                         <td className="py-3.5 px-4 font-bold text-stone-900 max-w-sm">
                           {language === 'mr'
-                            ? 'माळी प्रशिक्षण केंद्र, राजर्षी छत्रपती शाहू महाराज कृषि महाविद्यालय, कोल्हापूर - ४१६००६'
-                            : 'Mali Training Centre, Rajarshee Chhatrapati Shahu Maharaj College of Agriculture, Kolhapur - 416006'}
+                            ? 'माळी प्रशिक्षण केंद्र, उद्यानविद्या रोपवाटिका, महात्मा फुले कृषि विद्यापीठ, राहुरी, जि. अहिल्यानगर - ४१३ ७२२'
+                            : 'Mali Training Centre, Horticulture Nursery, Mahatma Phule Krishi Vidyapeeth, Rahuri, Dist. Ahilyanagar - 413 722'}
                         </td>
                         <td className="py-3.5 px-4">
                           <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
@@ -1031,7 +1141,7 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-center font-bold text-orange-900">40</td>
-                        <td className="py-3.5 px-4 text-xs text-stone-600">(0231) 2605851 | ackolhapur@rediffmail.com</td>
+                        <td className="py-3.5 px-4 text-xs text-stone-600">02426-243442 | hortfarmnurserympkv@gmail.com</td>
                       </tr>
                       <tr className="hover:bg-stone-50/80">
                         <td className="py-3.5 px-4 font-semibold text-stone-500">3</td>

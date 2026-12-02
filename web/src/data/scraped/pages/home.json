@@ -169,8 +169,8 @@
     {
       "level": "h6",
       "text": {
-        "en": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग कृषी विद्यालय, पुणे",
-        "mr": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग कृषी विद्यालय, पुणे"
+        "en": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग शासकीय कृषि महाविद्यालय, पुणे",
+        "mr": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग शासकीय कृषि महाविद्यालय, पुणे"
       },
       "order": 16
     },
@@ -397,43 +397,43 @@
     },
     {
       "text": {
-        "en": "College of Agriculture, Nandurbar",
-        "mr": "College of Agriculture, Nandurbar"
+        "en": "Government College of Agriculture, Nandurbar",
+        "mr": "Government College of Agriculture, Nandurbar"
       },
       "order": 46
     },
     {
       "text": {
-        "en": "College of Agriculture, Karad",
-        "mr": "College of Agriculture, Karad"
+        "en": "Government College of Agriculture, Karad",
+        "mr": "Government College of Agriculture, Karad"
       },
       "order": 47
     },
     {
       "text": {
-        "en": "Rajashri Chatrapti Shahu Maharaj College of Agriculture, Kolhapur",
-        "mr": "Rajashri Chatrapti Shahu Maharaj College of Agriculture, Kolhapur"
+        "en": "Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur",
+        "mr": "Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur"
       },
       "order": 48
     },
     {
       "text": {
-        "en": "College of Agriculture, Dhule",
-        "mr": "College of Agriculture, Dhule"
+        "en": "Government College of Agriculture, Dhule",
+        "mr": "Government College of Agriculture, Dhule"
       },
       "order": 49
     },
     {
       "text": {
-        "en": "Centenary Building of College of Agriculture, Pune",
-        "mr": "Centenary Building of College of Agriculture, Pune"
+        "en": "Centenary Building of Government College of Agriculture, Pune",
+        "mr": "Centenary Building of Government College of Agriculture, Pune"
       },
       "order": 50
     },
     {
       "text": {
-        "en": "College of Agriculture, Pune",
-        "mr": "College of Agriculture, Pune"
+        "en": "Government College of Agriculture, Pune",
+        "mr": "Government College of Agriculture, Pune"
       },
       "order": 51
     },
@@ -453,15 +453,15 @@
     },
     {
       "text": {
-        "en": "Post Graduate Institute",
-        "mr": "Post Graduate Institute"
+        "en": "Government Post Graduate Institute, Rahuri",
+        "mr": "Government Post Graduate Institute, Rahuri"
       },
       "order": 54
     },
     {
       "text": {
-        "en": "Dr. Annasaheb Shinde College of Agriculture Engineering & Technology",
-        "mr": "Dr. Annasaheb Shinde College of Agriculture Engineering & Technology"
+        "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
+        "mr": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri"
       },
       "order": 55
     },
@@ -516,8 +516,8 @@
     },
     {
       "text": {
-        "en": "The office was shifted to College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\".",
-        "mr": "The office was shifted to College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\"."
+        "en": "The office was shifted to Government College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\".",
+        "mr": "The office was shifted to Government College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\"."
       },
       "order": 63
     },
@@ -1517,8 +1517,8 @@
     {
       "id": "table_5",
       "caption": {
-        "en": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग कृषी विद्यालय, पुणे",
-        "mr": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग कृषी विद्यालय, पुणे"
+        "en": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग शासकीय कृषि महाविद्यालय, पुणे",
+        "mr": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग शासकीय कृषि महाविद्यालय, पुणे"
       },
       "headers": [
         {
@@ -5052,7 +5052,7 @@
         "mr": "श्री. दत्तात्रय विठोबा भरणे"
       },
       "designation": {
-        "en": "Hon’ble Minister for Agriculture & Pro-Chancellor",
+        "en": "Hon’ble Minister of Agriculture of Maharashtra & Pro-Chancellor",
         "mr": "मा. कृषि मंत्री, महाराष्ट्र राज्य तथा प्रति-कुलपती"
       },
       "photo": "",
@@ -5959,8 +5959,8 @@
       "type": "heading",
       "level": "h6",
       "text": {
-        "en": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग कृषी विद्यालय, पुणे",
-        "mr": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग कृषी विद्यालय, पुणे"
+        "en": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग शासकीय कृषि महाविद्यालय, पुणे",
+        "mr": "मोदी बाग रोपवाटिका,उद्यानविद्या विभाग शासकीय कृषि महाविद्यालय, पुणे"
       },
       "order": 16
     },
@@ -6215,48 +6215,48 @@
     {
       "type": "paragraph",
       "text": {
-        "en": "College of Agriculture, Nandurbar",
-        "mr": "College of Agriculture, Nandurbar"
+        "en": "Government College of Agriculture, Nandurbar",
+        "mr": "Government College of Agriculture, Nandurbar"
       },
       "order": 46
     },
     {
       "type": "paragraph",
       "text": {
-        "en": "College of Agriculture, Karad",
-        "mr": "College of Agriculture, Karad"
+        "en": "Government College of Agriculture, Karad",
+        "mr": "Government College of Agriculture, Karad"
       },
       "order": 47
     },
     {
       "type": "paragraph",
       "text": {
-        "en": "Rajashri Chatrapti Shahu Maharaj College of Agriculture, Kolhapur",
-        "mr": "Rajashri Chatrapti Shahu Maharaj College of Agriculture, Kolhapur"
+        "en": "Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur",
+        "mr": "Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur"
       },
       "order": 48
     },
     {
       "type": "paragraph",
       "text": {
-        "en": "College of Agriculture, Dhule",
-        "mr": "College of Agriculture, Dhule"
+        "en": "Government College of Agriculture, Dhule",
+        "mr": "Government College of Agriculture, Dhule"
       },
       "order": 49
     },
     {
       "type": "paragraph",
       "text": {
-        "en": "Centenary Building of College of Agriculture, Pune",
-        "mr": "Centenary Building of College of Agriculture, Pune"
+        "en": "Centenary Building of Government College of Agriculture, Pune",
+        "mr": "Centenary Building of Government College of Agriculture, Pune"
       },
       "order": 50
     },
     {
       "type": "paragraph",
       "text": {
-        "en": "College of Agriculture, Pune",
-        "mr": "College of Agriculture, Pune"
+        "en": "Government College of Agriculture, Pune",
+        "mr": "Government College of Agriculture, Pune"
       },
       "order": 51
     },
@@ -6279,16 +6279,16 @@
     {
       "type": "paragraph",
       "text": {
-        "en": "Post Graduate Institute",
-        "mr": "Post Graduate Institute"
+        "en": "Government Post Graduate Institute, Rahuri",
+        "mr": "Government Post Graduate Institute, Rahuri"
       },
       "order": 54
     },
     {
       "type": "paragraph",
       "text": {
-        "en": "Dr. Annasaheb Shinde College of Agriculture Engineering & Technology",
-        "mr": "Dr. Annasaheb Shinde College of Agriculture Engineering & Technology"
+        "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
+        "mr": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri"
       },
       "order": 55
     },
@@ -6351,8 +6351,8 @@
     {
       "type": "paragraph",
       "text": {
-        "en": "The office was shifted to College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\".",
-        "mr": "The office was shifted to College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\"."
+        "en": "The office was shifted to Government College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\".",
+        "mr": "The office was shifted to Government College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahmednagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer \"Mahatma Jyotiba Phule\"."
       },
       "order": 63
     },
@@ -6442,14 +6442,14 @@
           "children": [
             {
               "title": {
-                "en": "Post Graduate Institute (PGI), Rahuri",
-                "mr": "पदव्युत्तर महाविद्यालय (PGI), राहुरी"
+                "en": "Government Post Graduate Institute, Rahuri",
+                "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
               },
               "href": "/post-graduate-institute-rahuri"
             },
             {
               "title": {
-                "en": "Dr. A.S. College of Agril. Engg. & Tech., Rahuri",
+                "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
                 "mr": "डॉ. अ. शि. कृषि अभियांत्रिकी महाविद्यालय, राहुरी"
               },
               "href": "/dr-as-caet-rahuri"
@@ -6616,15 +6616,15 @@
             },
             {
               "title": {
-                "en": "Communication Centre & Radio 90.8 FM",
-                "mr": "संप्रेषण केंद्र व ९०.८ एफएम वाहिनी"
+                "en": "Community Radio, Phule Krishi Vahini 90.8 FM",
+                "mr": "सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम"
               },
               "href": "/communication-centre"
             },
             {
               "title": {
-                "en": "Extension Publications & Krishidarshani",
-                "mr": "विस्तार प्रकाशने व कृषिदर्शनी"
+                "en": "Publications",
+                "mr": "प्रकाशने"
               },
               "href": "/extension/publications"
             }

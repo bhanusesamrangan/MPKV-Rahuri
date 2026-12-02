@@ -23,7 +23,7 @@ export type ResearchHeroTheme =
   | 'glance'          // Deep Emerald & Gold
   | 'profile'         // Executive Midnight Navy & Cobalt
   | 'thrust'          // Teal & High-Tech Amber
-  | 'review'          // Purple & Statutory Slate
+  | 'review'          // Teal & Emerald Statutory Governance
   | 'aicrp'           // Forest Green & Mint
   | 'state-schemes'   // Sapphire & Azure
   | 'funded-projects' // Royal Purple & Gold
@@ -58,152 +58,165 @@ interface ThemeConfig {
   badgeBorder: string;
   badgeIcon: React.ElementType;
   subtitleText: string;
+  chipIconColor: string;
 }
 
 const THEME_CONFIGS: Record<ResearchHeroTheme, ThemeConfig> = {
   glance: {
-    bgGradient: 'from-[#04361e] via-[#054227] to-[#0a5834]',
-    borderBottom: 'border-amber-500',
-    pattern: 'bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]',
-    glow1: 'bg-amber-400/10',
-    glow2: 'bg-emerald-400/10',
-    badgeBg: 'bg-amber-500/15',
-    badgeText: 'text-amber-300',
+    bgGradient: 'from-[#0c4a2e] via-[#125c3a] to-[#197248]',
+    borderBottom: 'border-amber-400',
+    pattern: 'bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:16px_16px]',
+    glow1: 'bg-amber-400/20',
+    glow2: 'bg-emerald-400/15',
+    badgeBg: 'bg-amber-400/20',
+    badgeText: 'text-amber-200',
     badgeBorder: 'border-amber-400/40',
     badgeIcon: Microscope,
-    subtitleText: 'text-emerald-100/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-amber-300'
   },
   profile: {
-    bgGradient: 'from-[#0b172a] via-[#0f2337] to-[#1e3a5f]',
-    borderBottom: 'border-blue-400',
-    pattern: 'bg-[radial-gradient(#60a5fa_1px,transparent_1px)] [background-size:20px_20px]',
-    glow1: 'bg-blue-500/15',
-    glow2: 'bg-indigo-400/10',
-    badgeBg: 'bg-blue-500/20',
-    badgeText: 'text-blue-200',
-    badgeBorder: 'border-blue-400/40',
+    bgGradient: 'from-[#0f4f33] via-[#156341] to-[#1c7850]',
+    borderBottom: 'border-yellow-400',
+    pattern: 'bg-[radial-gradient(#fde047_1px,transparent_1px)] [background-size:20px_20px]',
+    glow1: 'bg-yellow-300/20',
+    glow2: 'bg-emerald-400/15',
+    badgeBg: 'bg-yellow-400/20',
+    badgeText: 'text-yellow-100',
+    badgeBorder: 'border-yellow-300/40',
     badgeIcon: Building,
-    subtitleText: 'text-slate-200/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-yellow-300'
   },
   thrust: {
-    bgGradient: 'from-[#042f2e] via-[#0f4f46] to-[#134e4a]',
-    borderBottom: 'border-teal-400',
-    pattern: 'bg-[radial-gradient(#2dd4bf_1px,transparent_1px)] [background-size:18px_18px]',
+    bgGradient: 'from-[#0d4a44] via-[#115e56] to-[#177268]',
+    borderBottom: 'border-amber-400',
+    pattern: 'bg-[radial-gradient(#5eead4_1px,transparent_1px)] [background-size:18px_18px]',
     glow1: 'bg-teal-400/15',
-    glow2: 'bg-amber-400/10',
-    badgeBg: 'bg-teal-500/20',
-    badgeText: 'text-teal-200',
-    badgeBorder: 'border-teal-400/40',
+    glow2: 'bg-amber-400/20',
+    badgeBg: 'bg-teal-400/20',
+    badgeText: 'text-teal-100',
+    badgeBorder: 'border-teal-300/40',
     badgeIcon: Target,
-    subtitleText: 'text-teal-100/90'
+    subtitleText: 'text-teal-50/95',
+    chipIconColor: 'text-yellow-300'
   },
   review: {
-    bgGradient: 'from-[#2e1065] via-[#3b0764] to-[#1e1b4b]',
-    borderBottom: 'border-purple-400',
-    pattern: 'bg-[radial-gradient(#c084fc_1px,transparent_1px)] [background-size:20px_20px]',
-    glow1: 'bg-purple-500/15',
-    glow2: 'bg-indigo-400/10',
-    badgeBg: 'bg-purple-500/20',
-    badgeText: 'text-purple-200',
-    badgeBorder: 'border-purple-400/40',
+    bgGradient: 'from-[#114a30] via-[#18603f] to-[#1f754d]',
+    borderBottom: 'border-yellow-400',
+    pattern: 'bg-[radial-gradient(#6ee7b7_1px,transparent_1px)] [background-size:20px_20px]',
+    glow1: 'bg-emerald-400/15',
+    glow2: 'bg-yellow-400/20',
+    badgeBg: 'bg-emerald-400/20',
+    badgeText: 'text-emerald-100',
+    badgeBorder: 'border-emerald-300/40',
     badgeIcon: Calendar,
-    subtitleText: 'text-purple-100/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-amber-300'
   },
   aicrp: {
-    bgGradient: 'from-[#064e3b] via-[#047857] to-[#065f46]',
-    borderBottom: 'border-emerald-400',
-    pattern: 'bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:16px_16px]',
+    bgGradient: 'from-[#194d23] via-[#21632d] to-[#2a7a38]',
+    borderBottom: 'border-lime-400',
+    pattern: 'bg-[radial-gradient(#86efac_1px,transparent_1px)] [background-size:16px_16px]',
     glow1: 'bg-emerald-400/15',
-    glow2: 'bg-teal-400/10',
-    badgeBg: 'bg-emerald-500/20',
-    badgeText: 'text-emerald-200',
-    badgeBorder: 'border-emerald-400/40',
+    glow2: 'bg-yellow-400/20',
+    badgeBg: 'bg-lime-400/20',
+    badgeText: 'text-lime-100',
+    badgeBorder: 'border-lime-300/40',
     badgeIcon: Layers,
-    subtitleText: 'text-emerald-100/90'
+    subtitleText: 'text-green-50/95',
+    chipIconColor: 'text-lime-300'
   },
   'state-schemes': {
-    bgGradient: 'from-[#1e3a8a] via-[#1d4ed8] to-[#172554]',
-    borderBottom: 'border-sky-400',
-    pattern: 'bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:18px_18px]',
-    glow1: 'bg-blue-400/15',
-    glow2: 'bg-sky-400/10',
-    badgeBg: 'bg-sky-500/20',
-    badgeText: 'text-sky-200',
-    badgeBorder: 'border-sky-400/40',
+    bgGradient: 'from-[#0d543c] via-[#13694c] to-[#1a7d5c]',
+    borderBottom: 'border-orange-400',
+    pattern: 'bg-[radial-gradient(#fdba74_1px,transparent_1px)] [background-size:18px_18px]',
+    glow1: 'bg-orange-400/20',
+    glow2: 'bg-amber-300/20',
+    badgeBg: 'bg-orange-400/20',
+    badgeText: 'text-orange-100',
+    badgeBorder: 'border-orange-300/40',
     badgeIcon: ShieldCheck,
-    subtitleText: 'text-sky-100/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-amber-300'
   },
   'funded-projects': {
-    bgGradient: 'from-[#312e81] via-[#3730a3] to-[#1e1b4b]',
-    borderBottom: 'border-amber-400',
-    pattern: 'bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:18px_18px]',
-    glow1: 'bg-amber-400/15',
-    glow2: 'bg-indigo-400/10',
-    badgeBg: 'bg-amber-500/20',
-    badgeText: 'text-amber-200',
-    badgeBorder: 'border-amber-400/40',
+    bgGradient: 'from-[#125233] via-[#186640] to-[#1f7b4e]',
+    borderBottom: 'border-yellow-300',
+    pattern: 'bg-[radial-gradient(#fde047_1px,transparent_1px)] [background-size:18px_18px]',
+    glow1: 'bg-yellow-300/20',
+    glow2: 'bg-amber-400/20',
+    badgeBg: 'bg-yellow-300/20',
+    badgeText: 'text-yellow-100',
+    badgeBorder: 'border-yellow-300/40',
     badgeIcon: Sparkles,
-    subtitleText: 'text-indigo-100/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-yellow-300'
   },
   zones: {
-    bgGradient: 'from-[#451a03] via-[#78350f] to-[#361907]',
-    borderBottom: 'border-amber-500',
-    pattern: 'bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:18px_18px]',
-    glow1: 'bg-amber-500/15',
-    glow2: 'bg-orange-500/10',
-    badgeBg: 'bg-amber-500/20',
-    badgeText: 'text-amber-200',
-    badgeBorder: 'border-amber-400/40',
+    bgGradient: 'from-[#174f2b] via-[#1e6336] to-[#267843]',
+    borderBottom: 'border-amber-400',
+    pattern: 'bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:18px_18px]',
+    glow1: 'bg-amber-400/20',
+    glow2: 'bg-lime-400/15',
+    badgeBg: 'bg-amber-400/20',
+    badgeText: 'text-amber-100',
+    badgeBorder: 'border-amber-300/40',
     badgeIcon: MapPin,
-    subtitleText: 'text-amber-100/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-amber-300'
   },
   varieties: {
-    bgGradient: 'from-[#14532d] via-[#166534] to-[#15803d]',
+    bgGradient: 'from-[#1e4d18] via-[#2b6622] to-[#397f2d]',
     borderBottom: 'border-amber-400',
-    pattern: 'bg-[radial-gradient(#fde047_1px,transparent_1px)] [background-size:16px_16px]',
-    glow1: 'bg-amber-400/15',
-    glow2: 'bg-emerald-400/10',
-    badgeBg: 'bg-amber-500/20',
-    badgeText: 'text-amber-200',
-    badgeBorder: 'border-amber-400/40',
+    pattern: 'bg-[radial-gradient(#bef264_1px,transparent_1px)] [background-size:16px_16px]',
+    glow1: 'bg-amber-400/20',
+    glow2: 'bg-lime-400/15',
+    badgeBg: 'bg-lime-400/20',
+    badgeText: 'text-lime-100',
+    badgeBorder: 'border-lime-300/40',
     badgeIcon: Sprout,
-    subtitleText: 'text-emerald-100/90'
+    subtitleText: 'text-lime-50/95',
+    chipIconColor: 'text-yellow-300'
   },
   recommendations: {
-    bgGradient: 'from-[#083344] via-[#0e7490] to-[#155e75]',
-    borderBottom: 'border-cyan-400',
-    pattern: 'bg-[radial-gradient(#22d3ee_1px,transparent_1px)] [background-size:18px_18px]',
-    glow1: 'bg-cyan-400/15',
-    glow2: 'bg-teal-400/10',
-    badgeBg: 'bg-cyan-500/20',
-    badgeText: 'text-cyan-200',
-    badgeBorder: 'border-cyan-400/40',
+    bgGradient: 'from-[#0f5243] via-[#146856] to-[#1a7d68]',
+    borderBottom: 'border-yellow-400',
+    pattern: 'bg-[radial-gradient(#fde047_1px,transparent_1px)] [background-size:18px_18px]',
+    glow1: 'bg-yellow-300/20',
+    glow2: 'bg-teal-400/15',
+    badgeBg: 'bg-yellow-300/20',
+    badgeText: 'text-yellow-100',
+    badgeBorder: 'border-yellow-300/40',
     badgeIcon: CheckCircle2,
-    subtitleText: 'text-cyan-100/90'
+    subtitleText: 'text-teal-50/95',
+    chipIconColor: 'text-yellow-300'
   },
   implements: {
-    bgGradient: 'from-[#1e293b] via-[#334155] to-[#0f172a]',
-    borderBottom: 'border-sky-400',
-    pattern: 'bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:20px_20px]',
-    glow1: 'bg-sky-400/15',
-    glow2: 'bg-slate-400/10',
-    badgeBg: 'bg-sky-500/20',
-    badgeText: 'text-sky-200',
-    badgeBorder: 'border-sky-400/40',
+    bgGradient: 'from-[#145238] via-[#1a6646] to-[#217a55]',
+    borderBottom: 'border-orange-400',
+    pattern: 'bg-[radial-gradient(#fdba74_1px,transparent_1px)] [background-size:20px_20px]',
+    glow1: 'bg-orange-400/20',
+    glow2: 'bg-amber-300/20',
+    badgeBg: 'bg-orange-400/20',
+    badgeText: 'text-orange-100',
+    badgeBorder: 'border-orange-300/40',
     badgeIcon: Wrench,
-    subtitleText: 'text-slate-200/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-amber-300'
   },
   patents: {
-    bgGradient: 'from-[#292524] via-[#44403c] to-[#1c1917]',
-    borderBottom: 'border-amber-400',
-    pattern: 'bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:18px_18px]',
-    glow1: 'bg-amber-400/15',
-    glow2: 'bg-stone-400/10',
-    badgeBg: 'bg-amber-500/20',
-    badgeText: 'text-amber-200',
-    badgeBorder: 'border-amber-400/40',
+    bgGradient: 'from-[#185226] via-[#206631] to-[#297c3d]',
+    borderBottom: 'border-yellow-400',
+    pattern: 'bg-[radial-gradient(#fde68a_1px,transparent_1px)] [background-size:18px_18px]',
+    glow1: 'bg-yellow-300/20',
+    glow2: 'bg-emerald-400/15',
+    badgeBg: 'bg-amber-400/20',
+    badgeText: 'text-amber-100',
+    badgeBorder: 'border-amber-300/40',
     badgeIcon: Award,
-    subtitleText: 'text-stone-200/90'
+    subtitleText: 'text-emerald-50/95',
+    chipIconColor: 'text-yellow-300'
   }
 };
 
@@ -238,7 +251,7 @@ export const ResearchHero: React.FC<ResearchHeroProps> = ({
         <div className="space-y-1.5 max-w-4xl">
           <h1
             id="hero-title"
-            className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-tight"
+            className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-[1.45] drop-shadow-xs"
           >
             {displayTitle}
           </h1>
@@ -258,9 +271,9 @@ export const ResearchHero: React.FC<ResearchHeroProps> = ({
               return (
                 <div
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-sm border border-white/15 text-white/90 text-[11px] sm:text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-xs border border-white/15 text-white/95 text-[11px] sm:text-xs font-semibold"
                 >
-                  <ChipIcon className="w-3 h-3 text-amber-300" />
+                  <ChipIcon className={`w-3 h-3 ${cfg.chipIconColor} shrink-0`} />
                   <span>{chip.label}</span>
                 </div>
               );

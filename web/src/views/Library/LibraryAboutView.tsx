@@ -69,7 +69,7 @@ export const LibraryAboutView: React.FC<{ pageData: any }> = ({ pageData }) => {
                 <span>{getTxt(hero?.badge)}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-[1.45]">
                 {getTxt(hero?.title)}
               </h1>
 

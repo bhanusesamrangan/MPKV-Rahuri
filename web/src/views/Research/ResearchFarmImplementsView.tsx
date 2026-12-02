@@ -115,7 +115,7 @@ export const ResearchFarmImplementsView: React.FC<ResearchFarmImplementsViewProp
         {/* Procurement & Contact Notice Card */}
         <section className="p-5 sm:p-6 rounded-3xl bg-white border border-stone-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="p-3 rounded-2xl bg-slate-900 text-sky-400 shrink-0">
+            <div className="p-3 rounded-2xl bg-amber-50 text-orange-800 border border-amber-200 shrink-0">
               <Building2 className="w-6 h-6" />
             </div>
             <div className="space-y-1">
@@ -134,7 +134,7 @@ export const ResearchFarmImplementsView: React.FC<ResearchFarmImplementsViewProp
             href="/media/docs/20261103_124128_626906256126c9bc9503f65b14f7efd1.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-sky-800 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md shrink-0 self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md shrink-0 self-start md:self-auto"
           >
             <Download className="w-4 h-4" />
             <span>{language === 'mr' ? 'अधिकृत अवजारे माहिती पुस्तिका PDF' : 'Download Implements Brochure'}</span>
@@ -206,7 +206,7 @@ export const ResearchFarmImplementsView: React.FC<ResearchFarmImplementsViewProp
               </thead>
               <tbody className="divide-y divide-stone-200 font-medium text-stone-800">
                 {filteredImplements.map((item, idx) => (
-                  <tr key={item.id} className="hover:bg-sky-50/30 transition-colors">
+                  <tr key={item.id} className="hover:bg-amber-50/40 transition-colors">
                     <td className="py-3.5 px-4 font-bold text-stone-600 text-center whitespace-nowrap">
                       {idx + 1}
                     </td>

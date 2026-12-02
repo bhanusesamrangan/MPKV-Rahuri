@@ -275,7 +275,7 @@ export const ActStatuteView: React.FC<ActStatuteViewProps> = ({ pageData }) => {
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight font-serif">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-[1.45] font-serif">
               {language === 'mr'
                 ? 'महाराष्ट्र कृषी विद्यापीठे कायदा १९८३ व परिनियम १९९०'
                 : 'Maharashtra Agricultural Universities Act, 1983 & Statutes, 1990'}

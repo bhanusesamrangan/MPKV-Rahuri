@@ -41,7 +41,7 @@ export const FarmerScientistForumView: React.FC<{ pageData: any }> = ({ pageData
               <Calendar className="w-3.5 h-3.5" />
               <span>{getTxt(pageData?.hero?.badge)}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.45]">
               {getTxt(pageData?.hero?.title)}
             </h1>
             <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed">

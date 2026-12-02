@@ -49,8 +49,8 @@
       "mr": "विद्यापीठ प्रवेश प्रक्रिया व पात्रता निकष"
     },
     "subtitle": {
-      "en": "Official three-tier admission framework across MCAER State Level CAP rounds, University Degree programmes, and Non-Degree Diploma / Mali trainings.",
-      "mr": "MCAER राज्यस्तरीय प्रवेश (UG, PG, Ph.D.), विद्यापीठ स्तरीय ABM व पशुपालन पदवी तसेच कृषी पदविका आणि माळी प्रशिक्षण प्रवेश प्रक्रिया."
+      "en": "Official admission framework across MCAER State Level CAP rounds and Non-Degree Diploma / Mali trainings.",
+      "mr": "MCAER राज्यस्तरीय प्रवेश (UG, PG, Ph.D.) तसेच कृषी पदविका आणि माळी प्रशिक्षण प्रवेश प्रक्रिया."
     },
     "badge": {
       "en": "MCAER & MPKV University Admissions",
@@ -92,34 +92,10 @@
       ]
     },
     {
-      "id": "university",
-      "level": {
-        "en": "Level 02 • University Level",
-        "mr": "स्तर ०२ • विद्यापीठ स्तर"
-      },
-      "title": {
-        "en": "Admission through University",
-        "mr": "विद्यापीठ स्तरावरील पदवी प्रवेश"
-      },
-      "authority": {
-        "en": "MPKV Central Campus Authority",
-        "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी"
-      },
-      "desc": {
-        "en": "Admissions of following courses are conducted at University level.",
-        "mr": "खालील विशेष अभ्यासक्रमांचे प्रवेश विद्यापीठ स्तरावर घेतले जातात."
-      },
-      "courses": [
-        {
-          "label": "U.G. (ABM & Animal Husbandry)"
-        }
-      ]
-    },
-    {
       "id": "nondegree",
       "level": {
-        "en": "Level 03 • Vocational & Diploma",
-        "mr": "स्तर ०३ • पदविका व प्रशिक्षण"
+        "en": "Level 02 • Vocational & Diploma",
+        "mr": "स्तर ०२ • पदविका व प्रशिक्षण"
       },
       "title": {
         "en": "Admission to Non Degree Course",
@@ -184,16 +160,7 @@
       "href": "/media/docs/students/eligibility_diploma.pdf"
     }
   ],
-  "circulars": [
-    {
-      "srNo": 1,
-      "title": {
-        "en": "PROSPECTUS (Admission to Non-Professional course of B.Sc.(Hons)(Agricultural Business Management) For the Academic Year 2019-20)",
-        "mr": "माहितीपुस्तिका — बी.एस्सी. (ऑनर्स) कृषी व्यवसाय व्यवस्थापन (ABM) शैक्षणिक वर्ष २०१९-२०"
-      },
-      "href": ""
-    }
-  ],
+  "circulars": [],
   "contact": {
     "designation": {
       "en": "The Deputy Registrar (Academic)",

@@ -141,7 +141,7 @@ export const TransparencyRtiView: React.FC<TransparencyRtiViewProps> = ({ pageDa
     },
     {
       level: { en: 'Public Information Officer (Pune Campus)', mr: 'जनमाहिती अधिकारी (पुणे कॅम्पस)' },
-      officer: { en: 'Assistant Registrar, College of Agriculture, Pune', mr: 'सहाय्यक कुलसचिव, कृषी महाविद्यालय, पुणे' },
+      officer: { en: 'Assistant Registrar, Government College of Agriculture, Pune', mr: 'सहाय्यक कुलसचिव, शासकीय कृषि महाविद्यालय, पुणे' },
       scope: { en: 'Pune Campus, Student Hostels & Regional Research Sub-Stations', mr: 'पुणे महाविद्यालय परिसर, वसतिगृहे व संलग्न विभागीय संशोधन केंद्रे' },
       address: { en: 'Shivajinagar, Pune (MS)', mr: 'शिवाजीनगर, पुणे (महाराष्ट्र)' },
       phone: '020-25537033',
@@ -150,7 +150,7 @@ export const TransparencyRtiView: React.FC<TransparencyRtiViewProps> = ({ pageDa
     },
     {
       level: { en: 'Public Information Officer (Kolhapur Campus)', mr: 'जनमाहिती अधिकारी (कोल्हापूर कॅम्पस)' },
-      officer: { en: 'Assistant Registrar, RCSM College of Agriculture', mr: 'सहाय्यक कुलसचिव, रा.छ.शा.म. कृषी महाविद्यालय' },
+      officer: { en: 'Assistant Registrar, Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur', mr: 'सहाय्यक कुलसचिव, राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर' },
       scope: { en: 'Kolhapur Campus, Southern Maharashtra Stations & KVK', mr: 'कोल्हापूर परिसर व दक्षिण महाराष्ट्र संशोधन केंद्रे' },
       address: { en: 'Kasaba Bawada, Kolhapur', mr: 'कसबा बावडा, कोल्हापूर' },
       phone: '0231-2605851',
@@ -446,7 +446,7 @@ export const TransparencyRtiView: React.FC<TransparencyRtiViewProps> = ({ pageDa
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight font-serif">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-[1.45] font-serif">
               {language === 'mr'
                 ? 'पारदर्शकता, माहिती अधिकार (RTI) व तक्रार निवारण प्रणाली'
                 : 'Statutory Transparency, Right to Information (RTI) & Grievance Redressal System'}

@@ -49,8 +49,58 @@ export const Footer: React.FC = () => {
               {language === 'mr' ? "ICAR 'अ' श्रेणी मान्यताप्राप्त" : "ICAR Accredited 'A' Grade"}
             </span>
             <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200/70 text-amber-900 font-medium text-[11px]">
-              {language === 'mr' ? 'स्थापना १९६८' : 'Est. 1968'}
+              {language === 'mr' ? 'स्थापना १९६९' : 'Est. 1969'}
             </span>
+          </div>
+
+          {/* Official Social Media Channels (Synced with https://mpkv.ac.in/) */}
+          <div className="pt-1.5 space-y-1.5">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
+              {language === 'mr' ? 'अधिकृत समाज माध्यमे' : 'Official Social Media'}
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="https://www.facebook.com/mpkv.rahuri.739"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MPKV Rahuri on Facebook"
+                title="Facebook"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200/90 text-slate-700 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-all text-[11px] font-semibold shadow-2xs group"
+              >
+                <svg className="w-3.5 h-3.5 text-[#1877F2] group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z" />
+                </svg>
+                <span>{language === 'mr' ? 'फेसबुक' : 'Facebook'}</span>
+              </a>
+
+              <a
+                href="https://twitter.com/MRahuri"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MPKV Rahuri on X (Twitter)"
+                title="X (Twitter)"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200/90 text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all text-[11px] font-semibold shadow-2xs group"
+              >
+                <svg className="w-3.5 h-3.5 text-slate-900 group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span>{language === 'mr' ? 'एक्स (ट्विटर)' : 'X (Twitter)'}</span>
+              </a>
+
+              <a
+                href="https://www.youtube.com/channel/UCvQZJjW9d5BqLUWhvpSbmjQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MPKV Rahuri on YouTube"
+                title="YouTube"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200/90 text-slate-700 hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000] transition-all text-[11px] font-semibold shadow-2xs group"
+              >
+                <svg className="w-3.5 h-3.5 text-[#FF0000] group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+                <span>{language === 'mr' ? 'यूट्यूब' : 'YouTube'}</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -78,13 +128,13 @@ export const Footer: React.FC = () => {
             <li>
               <Link href="/post-graduate-institute-rahuri" className="hover:text-amber-800 transition-colors flex items-center gap-1">
                 <span className="text-slate-400">›</span>
-                <span>{language === 'mr' ? 'पदव्युत्तर महाविद्यालय (PGI), राहुरी' : 'Post Graduate Institute, Rahuri'}</span>
+                <span>{language === 'mr' ? 'शासकीय पदव्युत्तर संस्था, राहुरी' : 'Government Post Graduate Institute, Rahuri'}</span>
               </Link>
             </li>
             <li>
               <Link href="/dr-as-caet-rahuri" className="hover:text-amber-800 transition-colors flex items-center gap-1">
                 <span className="text-slate-400">›</span>
-                <span>{language === 'mr' ? 'डॉ. अ.शि. कृषि अभियांत्रिकी महाविद्यालय' : 'Dr. A.S. CAET, Rahuri'}</span>
+                <span>{language === 'mr' ? 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी' : 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri'}</span>
               </Link>
             </li>
             <li>
@@ -114,7 +164,7 @@ export const Footer: React.FC = () => {
             <li>
               <Link href="/seeds-availability" className="hover:text-amber-800 transition-colors flex items-center gap-1 font-medium text-slate-800">
                 <span className="text-amber-600">›</span>
-                <span>{language === 'mr' ? 'बियाणे उपलब्धता साठा' : 'Certified Seeds Stock'}</span>
+                <span>{language === 'mr' ? 'बियाणे उपलब्धता साठा' : 'Seed Stock'}</span>
               </Link>
             </li>
             <li>

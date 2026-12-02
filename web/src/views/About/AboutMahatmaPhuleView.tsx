@@ -288,7 +288,7 @@ export const AboutMahatmaPhuleView: React.FC<AboutMahatmaPhuleViewProps> = ({ pa
 
             {/* Left Column: Hero Title & Core Ideological Credentials */}
             <div className="lg:col-span-7 space-y-2">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-extrabold text-white tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-extrabold text-white tracking-tight leading-[1.45]">
                 {language === 'mr'
                   ? 'क्रांतीसूर्य महात्मा जोतीराव गोविंदराव फुले'
                   : 'Mahatma Jyotirao Govindrao Phule'}

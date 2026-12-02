@@ -49,7 +49,7 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
     mr: 'दृष्टीक्षेपात शिक्षण'
   };
   const heroSubtitle = pageData?.hero?.subtitle || {
-    en: 'First State Agriculture University in Maharashtra established in 1968, pioneering ICAR-accredited quality education across 10 districts of Western Maharashtra.',
+    en: 'First State Agriculture University in Maharashtra established in 1969, pioneering ICAR-accredited quality education across 10 districts of Western Maharashtra.',
     mr: 'महाराष्ट्रातील पहिले राज्य कृषि विद्यापीठ — पश्चिम महाराष्ट्रातील १० जिल्ह्यांमध्ये उच्च दर्जाचे ICAR मान्यताप्राप्त कृषि शिक्षण.'
   };
   const heroBadge = pageData?.hero?.badge || {
@@ -76,18 +76,18 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
     {
       value: '1,00,000+',
       label: { en: 'Graduates Produced', mr: 'पदवीधर कृषि मनुष्यबळ' },
-      sub: { en: 'Leading agriculture globally since 1968', mr: 'स्थापनेपासून विविध क्षेत्रांत कार्यरत' },
+      sub: { en: 'Leading agriculture globally since 1969', mr: 'स्थापनेपासून विविध क्षेत्रांत कार्यरत' },
       icon: GraduationCap,
       color: 'from-emerald-700 to-emerald-900',
       badge: language === 'mr' ? 'अमृतमहोत्सवी वारसा' : 'Global Alumni'
     },
     {
-      value: '14',
+      value: '15',
       label: { en: 'Constituent Colleges', mr: 'घटक महाविद्यालये' },
       sub: { en: 'Across 10 districts of Western Maharashtra', mr: 'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत' },
       icon: Building2,
       color: 'from-amber-600 to-amber-800',
-      badge: language === 'mr' ? '६ विद्याशाखा' : '6 Disciplines'
+      badge: language === 'mr' ? '१४ पदवी व १ पदव्युत्तर' : '14 UG & 1 PG'
     },
     {
       value: 'Grade \'A\'',
@@ -98,12 +98,21 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
       badge: language === 'mr' ? 'सर्वोच्च गुणवत्ता' : 'Accredited'
     },
     {
-      value: '4,560',
-      label: { en: 'Annual Diploma Intake', mr: 'वार्षिक पदविका प्रवेश क्षमता' },
-      sub: { en: '82 Tech Schools & Polytechnics', mr: '८२ तंत्र विद्यालये व तंत्रनिकेतने' },
+      value: '7,164 / 472',
+      label: { en: 'Annual Intake (UG & PG)', mr: 'वार्षिक प्रवेश क्षमता (पदवी व पदव्युत्तर)' },
+      sub: { en: 'UG Intake: 7,164 Seats • PG Intake: 472 Seats', mr: 'पदवी (UG): ७,१६४ जागा • पदव्युत्तर (PG): ४७२ जागा' },
       icon: Users,
       color: 'from-stone-700 to-stone-900',
-      badge: language === 'mr' ? 'व्यावहारिक शिक्षण' : 'Vocational'
+      badge: language === 'mr' ? 'पदवी व पदव्युत्तर प्रवेश' : 'UG & PG Degree Intake'
+    },
+    {
+      value: '88',
+      valueSub: language === 'mr' ? '(६६ + २२)' : '(66 + 22)',
+      label: { en: 'Tech Schools & Polytechnics', mr: 'कृषि तंत्र विद्यालये व तंत्रनिकेतने' },
+      sub: { en: '66 Agri. Tech. Schools & 22 Agri. Polytechnics', mr: '६६ कृषि तंत्र विद्यालये व २२ कृषि तंत्रनिकेतने' },
+      icon: BookOpen,
+      color: 'from-amber-700 to-orange-800',
+      badge: language === 'mr' ? 'वार्षिक प्रवेश क्षमता: ५,०४०' : 'Annual Intake: 5,040'
     }
   ];
 
@@ -114,7 +123,7 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
       name: { en: 'Diploma Programmes', mr: 'पदविका अभ्यासक्रम' },
       duration: { en: '2 to 3 Years', mr: '२ ते ३ वर्षे' },
       eligibility: { en: '10th (SSC) Pass', mr: '१० वी उत्तीर्ण' },
-      intake: '4,560 Seats',
+      intake: '5,040 Seats | 88 Institutions',
       link: '/education/diploma',
       highlights: [
         { en: '10 Constituent Agricultural Technology Schools (2-year Marathi medium)', mr: '१० घटक कृषि तंत्र विद्यालये (२ वर्षे, मराठी माध्यम)' },
@@ -128,7 +137,7 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
       name: { en: 'Undergraduate Degrees (UG)', mr: 'पदवी अभ्यासक्रम (UG)' },
       duration: { en: '4 Years (8 Semesters)', mr: '४ वर्षे (८ सत्रावधी)' },
       eligibility: { en: '12th Science with MHT-CET / NEET / JEE', mr: '१२ वी विज्ञान (CET / NEET / JEE)' },
-      intake: '14 Constituent Colleges | 6 Degrees',
+      intake: '7,164 Annual Intake | 14 UG Colleges',
       link: '/education/bachelors',
       highlights: [
         { en: '8 Agriculture Colleges: Pune, Kolhapur, Dhule, Nandurbar, Karad, Muktainagar, Halgaon, Kashti', mr: '८ कृषि महाविद्यालये: पुणे, कोल्हापूर, धुळे, नंदुरबार, कराड, मुक्ताईनगर, हळगाव व काष्टी' },
@@ -142,26 +151,26 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
       name: { en: 'Post-Graduate Degrees (PG)', mr: 'पदव्युत्तर अभ्यासक्रम (PG)' },
       duration: { en: '2 Years (4 Semesters)', mr: '२ वर्षे (४ सत्रावधी)' },
       eligibility: { en: 'Relevant Bachelor’s Degree with MCAER-CET', mr: 'संबंधित पदवी व MCAER-CET प्रवेश परीक्षा' },
-      intake: 'PGI Rahuri, Dr. ASCAET, CoA Pune, Dhule, Kolhapur',
+      intake: '472 Annual Intake | PGI & Constituent Campuses',
       link: '/education/masters-doctoral',
       highlights: [
-        { en: 'Post-Graduate Institute (PGI) Rahuri offering M.Sc. (Agri) across 11 disciplines', mr: 'पदव्युत्तर संस्था (PGI) राहुरी येथे ११ शाखांमध्ये एम.एस्सी.' },
-        { en: 'Dr. ASCAET Rahuri offering M.Tech. (Agril. Engg) in 5 specialized streams', mr: 'डॉ. अण्णासाहेब शिंदे महाविद्यालयात ५ अभियांत्रिकी शाखांत एम.टेक.' },
-        { en: 'M.Sc. (Agri) also offered at College of Agriculture Pune, Dhule, and Kolhapur', mr: 'पुणे, धुळे व कोल्हापूर कृषि महाविद्यालयात एम.एस्सी. अभ्यासक्रम' },
-        { en: 'Specialized M.B.A. (Agri Business Management) at College of Agriculture Pune', mr: 'कृषि महाविद्यालय पुणे येथे एम.बी.ए. (कृषि व्यवसाय व्यवस्थापन)' }
+        { en: 'Government Post Graduate Institute, Rahuri offering M.Sc. (Agri) across 11 disciplines', mr: 'शासकीय पदव्युत्तर संस्था, राहुरी येथे ११ शाखांमध्ये एम.एस्सी.' },
+        { en: 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri offering M.Tech. (Agril. Engg) in 5 specialized streams', mr: 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी येथे ५ अभियांत्रिकी शाखांत एम.टेक.' },
+        { en: "Master's Program also offered at Government College of Agriculture, Pune, Dhule, and Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur", mr: 'शासकीय कृषि महाविद्यालय, पुणे, धुळे व राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर येथेही पदव्युत्तर (Master’s) अभ्यासक्रम उपलब्ध' },
+        { en: 'Specialized M.B.A. (Agri Business Management) at Government College of Agriculture, Pune', mr: 'शासकीय कृषि महाविद्यालय, पुणे येथे एम.बी.ए. (कृषि व्यवसाय व्यवस्थापन)' }
       ]
     },
     {
       id: 'Doctoral' as const,
       name: { en: 'Doctoral Research (Ph.D.)', mr: 'आचार्य पदवी संशोधन (Ph.D.)' },
       duration: { en: '3 Years (6 Semesters)', mr: '३ वर्षे (६ सत्रावधी)' },
-      eligibility: { en: 'Relevant Master’s Degree with ICAR-JRF/SRF / MCAER', mr: 'संबंधित पदव्युत्तर पदवी' },
+      eligibility: { en: 'Relevant Master’s Degree with ICAR-JRF/SRF / MCAER CET', mr: 'संबंधित पदव्युत्तर पदवी (ICAR-JRF/SRF / MCAER CET)' },
       intake: 'Ph.D. in 15+ Disciplines',
       link: '/education/masters-doctoral',
       highlights: [
-        { en: 'Advanced Ph.D. research at Post Graduate Institute (PGI) Rahuri in Agriculture', mr: 'पदव्युत्तर संस्था (PGI) राहुरी येथे कृषीच्या सर्व विषयांत पीएच.डी. संशोधन' },
-        { en: 'Ph.D. in Agricultural Engineering at Dr. ASCAET Rahuri', mr: 'डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय राहुरी येथे पीएच.डी.' },
-        { en: 'Ph.D. in Agricultural Meteorology at College of Agriculture Pune', mr: 'कृषि हवामानशास्त्रातील विशेष पीएच.डी. (कृषि महाविद्यालय पुणे)' },
+        { en: 'Advanced Ph.D. research at Government Post Graduate Institute, Rahuri in Agriculture', mr: 'शासकीय पदव्युत्तर संस्था, राहुरी येथे कृषीच्या सर्व विषयांत पीएच.डी. संशोधन' },
+        { en: 'Ph.D. in Agricultural Engineering at Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri', mr: 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी येथे पीएच.डी.' },
+        { en: 'Ph.D. in Agricultural Meteorology at Government College of Agriculture, Pune', mr: 'कृषि हवामानशास्त्रातील विशेष पीएच.डी. (शासकीय कृषि महाविद्यालय, पुणे)' },
         { en: 'Full access to AICRP research plots, Radioisotope lab, and CAAST climate center', mr: 'अखिल भारतीय संशोधन प्रकल्प, रेडिओआयसोटोप लॅब व हवामान संशोधन केंद्राची सुविधा' }
       ]
     }
@@ -209,7 +218,7 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
   const infraItems = [
     {
       title: { en: 'Hi-Tech Floriculture & Greenhouse Project', mr: 'हाय-टेक पुष्पशेती व संरक्षित शेती प्रकल्प' },
-      location: { en: 'College of Agriculture, Pune', mr: 'कृषि महाविद्यालय, पुणे' },
+      location: { en: 'Government College of Agriculture, Pune', mr: 'शासकीय कृषि महाविद्यालय, पुणे' },
       desc: {
         en: 'Fully automated climate-controlled polyhouses cultivating export-quality Dutch roses, gerberas, and exotic orchids with fertigation training.',
         mr: 'निर्यातक्षम डच गुलाब, जरबेरा व विदेशी फुलांसाठी स्वयंचलित हवामान नियंत्रित हरितगृहे आणि विद्राव्य खत प्रात्यक्षिक केंद्र.'
@@ -261,7 +270,7 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
         badge={heroBadge}
         theme="glance"
         quickChips={[
-          { label: language === 'mr' ? 'स्थापना १९६८ | पहिले राज्य कृषि विद्यापीठ' : 'Est. 1968 | 1st State Agril. University' },
+          { label: language === 'mr' ? 'स्थापना १९६९ | पहिले राज्य कृषि विद्यापीठ' : 'Est. 1969 | 1st State Agril. University' },
           { label: language === 'mr' ? 'NAEAB / ICAR "अ" श्रेणी (गुण ३.१२/४.०)' : 'NAEAB / ICAR "A" Grade (3.12 / 4.0)' },
           { label: language === 'mr' ? '१,००,०००+ पदवीधर माजी विद्यार्थी' : '1,00,000+ Skilled Graduates' }
         ]}
@@ -331,7 +340,7 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
               <div className="pt-3 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed space-y-2">
                 <p>
                   {language === 'mr'
-                    ? 'महात्मा फुले कृषि विद्यापीठ, राहुरी हे महाराष्ट्रातील पहिले राज्य कृषि विद्यापीठ असून त्याची स्थापना १९६८ मध्ये झाली. विद्यापीठाचे कार्यक्षेत्र पश्चिम महाराष्ट्रातील १० जिल्ह्यांमध्ये पसरलेले आहे. विद्यापीठाच्या शैक्षणिक उपक्रमांचे नेतृत्व करण्याची जबाबदारी शिक्षण संचालकांकडे आहे.'
+                    ? 'महात्मा फुले कृषि विद्यापीठ, राहुरी हे महाराष्ट्रातील पहिले राज्य कृषि विद्यापीठ असून त्याची स्थापना १९६९ मध्ये झाली. विद्यापीठाचे कार्यक्षेत्र पश्चिम महाराष्ट्रातील १० जिल्ह्यांमध्ये पसरलेले आहे. विद्यापीठाच्या शैक्षणिक उपक्रमांचे नेतृत्व करण्याची जबाबदारी शिक्षण संचालकांकडे आहे.'
                     : 'Mahatma Phule Krishi Vidyapeeth, Rahuri is the first State Agriculture University in Maharashtra established in 1969 having its jurisdiction in 10 districts of Western Maharashtra. Director of Instruction shoulders the responsibility of leading the education of the University.'}
                 </p>
                 <p>
@@ -347,32 +356,41 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
 
         {/* 4. Stats Counter Grid */}
         <section aria-labelledby="education-stats-heading">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
             {statsCounters.map((stat, idx) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={idx}
-                  className="relative group bg-white rounded-2xl border border-stone-200 p-6 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden"
+                  className="relative group bg-white rounded-2xl border border-stone-200 p-5 sm:p-5.5 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden h-full flex flex-col justify-between"
                 >
                   <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${stat.color}`} />
-                  <div className="flex items-start justify-between gap-3 mb-3">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
-                      {stat.value}
-                    </span>
-                    <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 group-hover:scale-110 transition-transform">
-                      <Icon className="w-5 h-5" />
+                  <div className="mb-4">
+                    <div className="flex items-start justify-between gap-2.5 mb-3">
+                      <div className="flex flex-wrap items-baseline gap-1.5">
+                        <span className="text-2xl xl:text-[26px] 2xl:text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
+                          {stat.value}
+                        </span>
+                        {'valueSub' in stat && stat.valueSub && (
+                          <span className="text-xs sm:text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg">
+                            {stat.valueSub}
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-800 group-hover:scale-110 transition-transform shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
                     </div>
+                    <h3 className="text-base font-bold text-stone-900">
+                      {getBilingual(stat.label)}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-sm text-stone-500 leading-relaxed">
+                      {getBilingual(stat.sub)}
+                    </p>
                   </div>
-                  <h3 className="text-base font-bold text-stone-900">
-                    {getBilingual(stat.label)}
-                  </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-stone-500 leading-relaxed">
-                    {getBilingual(stat.sub)}
-                  </p>
-                  <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-emerald-800">
+                  <div className="mt-auto pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-emerald-800">
                     <span>{stat.badge}</span>
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   </div>
                 </div>
               );
@@ -545,8 +563,8 @@ export const EducationAtAGlanceView: React.FC<EducationAtAGlanceViewProps> = ({ 
               </div>
               <h2 id="nep-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
                 {language === 'mr'
-                  ? 'राष्ट्रीय शैक्षणिक धोरण (NEP-2020) ची प्रभावी अंमलबजावणी'
-                  : 'NEP-2020 Implementation & VI Deans Committee Reforms'}
+                  ? 'राष्ट्रीय शैक्षणिक धोरण (NEP-2020) व अभ्यासक्रम सुधारणा'
+                  : 'NEP-2020 Implementation & Curriculum Revision'}
               </h2>
             </div>
             <span className="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg bg-emerald-100/70 text-emerald-900 border border-emerald-200 shrink-0">

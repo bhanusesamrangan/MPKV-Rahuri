@@ -19,33 +19,27 @@ interface CardTheme {
   titleHover: string;
 }
 
+const EMERALD_CARD_THEME: Omit<CardTheme, 'imgClass'> = {
+  card: 'bg-gradient-to-br from-[#ECF9F1] via-[#DEF4E7] to-[#C8ECD7]/80 border-emerald-200/90 hover:border-emerald-400',
+  frame: 'bg-white border-emerald-200/80 shadow-md',
+  badge: 'bg-white/85 text-emerald-950 border-emerald-300/80',
+  cta: 'bg-white/85 group-hover:bg-emerald-100 border-emerald-300/80 text-emerald-950',
+  ctaIcon: 'text-emerald-700',
+  titleHover: 'group-hover:text-emerald-900',
+};
+
 const CARD_THEMES: Record<string, CardTheme> = {
   auth_1: {
-    card: 'bg-gradient-to-br from-[#FFF7E6] via-[#FEF0D4] to-[#FCE5B8]/80 border-amber-200/90 hover:border-amber-400',
-    frame: 'bg-white border-amber-200/80 shadow-md',
+    ...EMERALD_CARD_THEME,
     imgClass: 'object-[50%_12%] scale-[1.10] origin-[50%_85%] group-hover:scale-[1.15]',
-    badge: 'bg-white/85 text-amber-950 border-amber-300/80',
-    cta: 'bg-white/85 group-hover:bg-amber-100 border-amber-300/80 text-amber-950',
-    ctaIcon: 'text-amber-700',
-    titleHover: 'group-hover:text-amber-900',
   },
   auth_2: {
-    card: 'bg-gradient-to-br from-[#EEF6FF] via-[#E2EFFD] to-[#CFE5FC]/80 border-sky-200/90 hover:border-sky-400',
-    frame: 'bg-white border-sky-200/80 shadow-md',
+    ...EMERALD_CARD_THEME,
     imgClass: 'object-top scale-[1.06] origin-[50%_90%] group-hover:scale-[1.11]',
-    badge: 'bg-white/85 text-sky-950 border-sky-300/80',
-    cta: 'bg-white/85 group-hover:bg-sky-100 border-sky-300/80 text-sky-950',
-    ctaIcon: 'text-sky-700',
-    titleHover: 'group-hover:text-sky-900',
   },
   auth_3: {
-    card: 'bg-gradient-to-br from-[#ECF9F1] via-[#DEF4E7] to-[#C8ECD7]/80 border-emerald-200/90 hover:border-emerald-400',
-    frame: 'bg-white border-emerald-200/80 shadow-md',
+    ...EMERALD_CARD_THEME,
     imgClass: 'object-top scale-[1.14] origin-[50%_92%] group-hover:scale-[1.19]',
-    badge: 'bg-white/85 text-emerald-950 border-emerald-300/80',
-    cta: 'bg-white/85 group-hover:bg-emerald-100 border-emerald-300/80 text-emerald-950',
-    ctaIcon: 'text-emerald-700',
-    titleHover: 'group-hover:text-emerald-900',
   },
 };
 
@@ -76,11 +70,6 @@ export const LeadershipShowcase: React.FC<LeadershipShowcaseProps> = ({ authorit
               </h2>
             </div>
           </div>
-          <span className="text-xs sm:text-sm text-stone-500 font-medium hidden sm:inline">
-            {language === 'mr'
-              ? 'राज्यपाल तथा कुलपती • कृषि मंत्री तथा प्रति-कुलपती • कुलगुरू'
-              : 'Hon’ble Chancellor • Pro-Chancellor • Vice Chancellor'}
-          </span>
         </div>
 
         {/* Dignitaries Grid - Proportionally Compact Pastel Cards */}

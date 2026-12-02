@@ -44,8 +44,8 @@
       "mr": "विद्यापीठ गीते व थेट रेडिओ प्रक्षेपण"
     },
     "subtitle": {
-      "en": "Maharashtra Rajya Geet, MPKV University Song, ICAR Theme Song & 24/7 Community Radio Stream from Rahuri",
-      "mr": "महाराष्ट्र राज्यगीत, मफुकृवि विद्यापीठ गीत, आयसीएआर गीत व राहुरी स्टुडिओतून थेट एफएम प्रक्षेपण"
+      "en": "National Anthem of India, Maharashtra Rajya Geet, MPKV University Song, ICAR Theme Song & 24/7 Community Radio Stream from Rahuri",
+      "mr": "भारताचे राष्ट्रगीत, महाराष्ट्र राज्यगीत, मफुकृवि विद्यापीठ गीत, आयसीएआर गीत व राहुरी स्टुडिओतून थेट एफएम प्रक्षेपण"
     },
     "badge": {
       "en": "High-Fidelity Audio Tracks",
@@ -53,6 +53,16 @@
     }
   },
   "audioTracks": [
+    {
+      "id": "national_anthem",
+      "title": {
+        "en": "National Anthem of India (Jana Gana Mana)",
+        "mr": "भारताचे राष्ट्रगीत (जन गण मन)"
+      },
+      "localPath": "/media/audio/NationalAnthem.mp3",
+      "author": "Rabindranath Tagore",
+      "duration": "00:57"
+    },
     {
       "id": "rajya_geet",
       "title": {
@@ -95,9 +105,9 @@
     "coverageRadius": "25 km around Rahuri headquarters"
   },
   "stats": {
-    "trackCount": 3,
+    "trackCount": 4,
     "streamCount": 1,
-    "totalRecords": 4
+    "totalRecords": 5
   },
   "menuId": "menu_extension",
   "parentMenu": {

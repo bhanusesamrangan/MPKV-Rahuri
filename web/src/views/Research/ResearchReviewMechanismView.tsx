@@ -36,8 +36,12 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
       titleMr: 'गटनिहाय संशोधन पुनरावलोकन समिती (RRC)',
       authorityEn: 'Chairman: Hon. Vice-Chancellor | Co-Chairman: Director of Research | Convener: Respective HOD',
       authorityMr: 'अध्यक्ष: मा. कुलगुरू | सह-अध्यक्ष: संचालक संशोधन | समन्वयक: संबंधित विभाग प्रमुख',
-      color: 'border-purple-300 bg-purple-50/50',
-      tagColor: 'bg-purple-100 text-purple-900 border-purple-300',
+      color: 'border-teal-200 bg-gradient-to-r from-teal-50/70 via-white to-white',
+      numBg: 'bg-teal-800 text-amber-200',
+      tagColor: 'bg-teal-100 text-teal-900 border-teal-300',
+      authorityColor: 'text-teal-800',
+      pillColor: 'bg-teal-100/80 text-teal-900 border-teal-200',
+      pillIcon: 'text-teal-700',
       descEn: 'The Groupwise Research Review Committee meets annually every January. Ongoing and completed research trials across all 27 stations and 45 AICRPs are rigorously examined. Successful experiments with consistent multi-location data are recommended for release.',
       descMr: 'दरवर्षी जानेवारी महिन्यात गटनिहाय संशोधन पुनरावलोकन समितीची बैठक आयोजित केली जाते. चालू व पूर्ण झालेल्या संशोधन प्रयोगांचे सखोल परीक्षण केले जाते आणि समाधानकारक निष्कर्ष आढळल्यास ते तंत्रज्ञान पुढील मंजुरीसाठी शिफारशीत केले जाते.'
     },
@@ -48,8 +52,12 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
       titleMr: 'गटनिहाय संशोधन कार्यक्रम नियोजन बैठक',
       authorityEn: 'Chairman: Hon. Vice-Chancellor | Co-Chairman: Director of Research | Convener: Respective HOD',
       authorityMr: 'अध्यक्ष: मा. कुलगुरू | सह-अध्यक्ष: संचालक संशोधन | समन्वयक: संबंधित विभाग प्रमुख',
-      color: 'border-blue-300 bg-blue-50/50',
-      tagColor: 'bg-blue-100 text-blue-900 border-blue-300',
+      color: 'border-orange-200 bg-gradient-to-r from-orange-50/70 via-white to-white',
+      numBg: 'bg-orange-100 text-orange-950 border border-orange-300',
+      tagColor: 'bg-amber-100 text-amber-950 border-amber-300',
+      authorityColor: 'text-orange-800',
+      pillColor: 'bg-orange-100/80 text-orange-950 border-orange-200',
+      pillIcon: 'text-orange-700',
       descEn: 'Organized in February–March to plan technical programs for the upcoming agricultural year. Integrating ground-level feedback from farmers, state line departments, and emerging pest/weather challenges, each scientist’s research program is finalized.',
       descMr: 'आगामी वर्षाच्या नवीन संशोधन कार्यक्रमांचे नियोजन करण्यासाठी फेब्रुवारी-मार्चमध्ये ही बैठक होते. शेतकरी, कृषी विभाग व शासनाकडून आलेल्या गरजांचा विचार करून प्रत्येक शास्त्रज्ञाचा तांत्रिक कार्यक्रम तपासून निश्चित केला जातो.'
     },
@@ -60,8 +68,12 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
       titleMr: 'कृषी संशोधन परिषद (वैधानिक सल्लागार मंडळ)',
       authorityEn: 'Statute 14(I), Section 29, MAU 1990 | Chairman: Vice-Chancellor | Member Secretary: Director of Research',
       authorityMr: 'परिनियम १४(१), कलम २९, म.कृ.वि. १९९० | अध्यक्ष: कुलगुरू | सदस्य सचिव: संचालक संशोधन',
-      color: 'border-amber-300 bg-amber-50/50',
+      color: 'border-amber-200 bg-gradient-to-r from-amber-50/70 via-white to-white',
+      numBg: 'bg-amber-700 text-amber-50',
       tagColor: 'bg-amber-100 text-amber-950 border-amber-300',
+      authorityColor: 'text-amber-800',
+      pillColor: 'bg-amber-100/80 text-amber-950 border-amber-200',
+      pillIcon: 'text-amber-700',
       descEn: 'Constituted under Clause (V) of Section 29 of Statute No. 14 (I) of MAU Act 1990. Functions as the apex advisory body on all research matters. Formulates long-term research policies, advises the Executive Council, and recommends research infrastructure provisions.',
       descMr: 'महाराष्ट्र कृषी विद्यापीठे परिनियम १९९० मधील नियम १४(१) च्या कलम २९ नुसार ही वैधानिक परिषद स्थापन करण्यात आली आहे. विद्यापीठाच्या सर्व संशोधन धोरणांचा आढावा घेणे, कार्यकारी परिषदेस सल्ला देणे व संशोधन सुविधांची तरतूद करणे हे परिषदेचे कार्य आहे.'
     },
@@ -72,8 +84,12 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
       titleMr: 'संयुक्त अग्रेस्को — राज्यस्तरीय सर्वोच्च मंच',
       authorityEn: 'Chairman: Hon. Pro-Chancellor (Minister of Agriculture, MS) | Co-Chairmen: Vice-Chancellors of all 4 SAUs',
       authorityMr: 'अध्यक्ष: मा. प्रति-कुलपती (कृषी मंत्री, महाराष्ट्र शासन) | सह-अध्यक्ष: चारही कृषी विद्यापीठांचे कुलगुरू',
-      color: 'border-emerald-300 bg-emerald-50/50',
+      color: 'border-emerald-200 bg-gradient-to-r from-emerald-50/70 via-white to-white',
+      numBg: 'bg-emerald-800 text-amber-200',
       tagColor: 'bg-emerald-100 text-emerald-950 border-emerald-300',
+      authorityColor: 'text-emerald-800',
+      pillColor: 'bg-emerald-100/80 text-emerald-950 border-emerald-200',
+      pillIcon: 'text-emerald-700',
       descEn: 'Jointly organized by the 4 State Agricultural Universities (MPKV, PDKV, VNMKV, BSKKV) and MCAER on a rotational basis every May. New crop varieties, farm implements, and package of practices recommended by the Research Review Committees receive final state-wide release approval.',
       descMr: 'महाराष्ट्रातील चारही कृषी विद्यापीठे आणि महाराष्ट्र कृषी शिक्षण व संशोधन परिषद (MCAER) यांच्या संयुक्त विद्यमाने दरवर्षी मे महिन्यात चक्रीय पद्धतीने संयुक्त अग्रेस्कोचे आयोजन केले जाते. येथे मंजूर झालेले वाण व शिफारसी संपूर्ण महाराष्ट्रातील शेतकऱ्यांसाठी अधिकृतरीत्या प्रसारित केल्या जातात.'
     }
@@ -116,8 +132,8 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
         {/* 1. Visual 4-Stage Sequential Stepper */}
         <section className="space-y-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-100 text-purple-950 border border-purple-300 text-xs font-bold uppercase tracking-wider mb-1">
-              <Clock className="w-3.5 h-3.5 text-purple-700" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-teal-100 text-teal-950 border border-teal-300 text-xs font-bold uppercase tracking-wider mb-1">
+              <Clock className="w-3.5 h-3.5 text-teal-700" />
               <span>{language === 'mr' ? 'वार्षिक मूल्यमापन क्रम' : 'Annual Scrutiny Cycle'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -129,11 +145,11 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
             {stages.map((s, idx) => (
               <div
                 key={idx}
-                className={`p-6 rounded-3xl border ${s.color} bg-white shadow-2xs hover:shadow-md transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-6`}
+                className={`p-6 rounded-3xl border ${s.color} shadow-2xs hover:shadow-md transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-6`}
               >
                 {/* Stage Indicator & Title */}
                 <div className="flex items-start gap-4 min-w-0">
-                  <div className="w-12 h-12 rounded-2xl bg-purple-950 text-amber-300 font-extrabold text-base flex items-center justify-center font-serif shrink-0 shadow-xs">
+                  <div className={`w-12 h-12 rounded-2xl ${s.numBg} font-extrabold text-base flex items-center justify-center font-serif shrink-0 shadow-xs`}>
                     {s.num}
                   </div>
 
@@ -151,7 +167,7 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
                       {language === 'mr' ? s.titleMr : s.titleEn}
                     </h3>
 
-                    <p className="text-xs font-bold text-purple-800">
+                    <p className={`text-xs font-bold ${s.authorityColor}`}>
                       {language === 'mr' ? s.authorityMr : s.authorityEn}
                     </p>
 
@@ -163,8 +179,8 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
 
                 {/* Right Side Status Pill */}
                 <div className="shrink-0 self-end lg:self-center">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-100 text-purple-950 font-bold text-xs border border-purple-200">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-700" />
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs border ${s.pillColor}`}>
+                    <CheckCircle2 className={`w-3.5 h-3.5 ${s.pillIcon}`} />
                     <span>{language === 'mr' ? 'वैधानिक मंजुरी' : 'Statutory Cleared'}</span>
                   </span>
                 </div>
@@ -174,7 +190,7 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
         </section>
 
         {/* 2. Agricultural Research Council Statutory Composition Table */}
-        <section className="p-6 sm:p-8 lg:p-10 rounded-3xl bg-white border border-stone-200/90 shadow-xs space-y-6">
+        <section className="p-6 sm:p-8 lg:p-10 rounded-3xl bg-gradient-to-br from-white via-[#fcfaf5] to-amber-50/40 border border-stone-200/90 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
@@ -200,8 +216,8 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
               </thead>
               <tbody className="divide-y divide-stone-200 font-medium text-stone-800">
                 {councilComposition.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-purple-50/30 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-purple-950 whitespace-nowrap">
+                  <tr key={idx} className="hover:bg-teal-50/40 transition-colors">
+                    <td className="py-3.5 px-4 font-bold text-teal-900 whitespace-nowrap">
                       {language === 'mr' ? row.roleMr : row.roleEn}
                     </td>
                     <td className="py-3.5 px-4 leading-relaxed">
@@ -215,33 +231,33 @@ export const ResearchReviewMechanismView: React.FC<ResearchReviewMechanismViewPr
         </section>
 
         {/* 3. Joint AGRESCO & Recommendations Vault Navigation Link */}
-        <section className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-purple-950 via-slate-900 to-emerald-950 text-white flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
+        <section className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50 via-[#f2faf5] to-teal-100/75 text-slate-900 border border-emerald-200/90 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold uppercase">
-              <Award className="w-3.5 h-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/90 text-emerald-900 border border-emerald-200 text-xs font-bold uppercase">
+              <Award className="w-3.5 h-3.5 text-amber-600" />
               <span>{language === 'mr' ? 'संयुक्त अग्रेस्को कृषी शिफारसी' : 'Joint AGRESCO Outcomes'}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white font-serif">
+            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-serif">
               {language === 'mr' ? 'वर्षनिहाय व पीकनिहाय मंजूर कृषी शिफारसी' : 'Browse All Validated Agro Recommendations (2022–2026)'}
             </h3>
-            <p className="text-xs sm:text-sm text-purple-100/90 leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
               {language === 'mr'
-                ? 'संयुक्त अग्रेस्कोने मंजूर केलेल्या १,५७७+ अधिकृत कृषी शिफारसींचे वर्षनिहाय मराठी व इंग्रजी राजपत्र उपलब्ध.'
-                : 'Access 1,577+ official agro recommendations, package of practices, and crop advisories cleared by Joint AGRESCO.'}
+                ? 'संयुक्त अग्रेस्कोने मंजूर केलेल्या १,९०७+ अधिकृत कृषी शिफारसींचे वर्षनिहाय मराठी व इंग्रजी राजपत्र उपलब्ध.'
+                : 'Access 1,907+ official agro recommendations, package of practices, and crop advisories cleared by Joint AGRESCO.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/research/recommendations"
-              className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md hover:scale-105 inline-flex items-center gap-2"
+              className="px-5 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm transition-all shadow-sm hover:scale-[1.02] inline-flex items-center gap-2"
             >
               <span>{language === 'mr' ? 'कृषी शिफारसी पहा' : 'View Recommendations'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/research/varieties"
-              className="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-all border border-white/20 inline-flex items-center gap-2"
+              className="px-5 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm transition-all border border-emerald-300 shadow-2xs inline-flex items-center gap-2"
             >
               <span>{language === 'mr' ? 'पीक वाण यादी' : 'Released Varieties'}</span>
               <ArrowRight className="w-4 h-4" />

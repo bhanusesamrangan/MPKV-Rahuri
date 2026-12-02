@@ -198,8 +198,8 @@ export const ResearchPatentsView: React.FC<ResearchPatentsViewProps> = ({ pageDa
       categoryEn: 'Farm Machinery & Paddy Mechanization',
       categoryMr: 'शेती अवजारे व भातशेती यांत्रिकीकरण',
       icon: Award,
-      color: 'bg-blue-50/70 border-blue-300 text-blue-950',
-      badgeColor: 'bg-blue-100 text-blue-950 border-blue-300',
+      color: 'bg-orange-50/70 border-orange-300 text-orange-950',
+      badgeColor: 'bg-amber-100 text-amber-950 border-amber-300',
       descEn: 'Lightweight manually operated PVC grid marker creating uniform square geometry for SRI (System of Rice Intensification) transplanting.',
       descMr: 'भात खाचरांमध्ये चारसूत्री व एसआरआय पद्धतीनुसार अचूक अंतरावर ओळी आखणारे वजनाने हलके व टिकाऊ पीव्हीसी मार्कर यंत्र.'
     },
@@ -347,16 +347,16 @@ export const ResearchPatentsView: React.FC<ResearchPatentsViewProps> = ({ pageDa
           </div>
 
           <div className="p-5 sm:p-6 rounded-3xl bg-white border border-stone-200/90 shadow-2xs">
-            <div className="flex items-center justify-between text-blue-800">
+            <div className="flex items-center justify-between text-orange-800">
               <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-stone-500">
                 IPR Ecosystem
               </span>
-              <ShieldCheck className="w-5 h-5 text-blue-700" />
+              <ShieldCheck className="w-5 h-5 text-orange-700" />
             </div>
             <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-serif">
               35+
             </div>
-            <div className="text-xs sm:text-sm font-bold text-blue-950 mt-1">
+            <div className="text-xs sm:text-sm font-bold text-orange-950 mt-1">
               {language === 'mr' ? 'कॉपीराइट्स व डिझाइन पेटंट्स' : 'Copyrights & Design Patents'}
             </div>
             <p className="text-[11px] text-stone-600 mt-0.5">
@@ -579,31 +579,31 @@ export const ResearchPatentsView: React.FC<ResearchPatentsViewProps> = ({ pageDa
         {/* ================================================================= */}
         {/* 6. EXPLORE OTHER RESEARCH SECTIONS                                */}
         {/* ================================================================= */}
-        <section className="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-md">
+        <section className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-stone-50 via-emerald-50/70 to-amber-50/70 text-slate-900 border border-emerald-200 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1.5">
-            <h3 className="text-xl sm:text-2xl font-bold font-serif text-white">
+            <h3 className="text-xl sm:text-2xl font-bold font-serif text-slate-900">
               {language === 'mr' ? 'शेती अवजारे व विकसित पीक वाण पहा' : 'Explore University Farm Implements & Released Varieties'}
             </h3>
-            <p className="text-xs sm:text-sm text-stone-300 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-700 max-w-2xl leading-relaxed font-medium">
               {language === 'mr'
-                ? '३५ पेटंट तंत्रज्ञानयुक्त शेती अवजारे व २७०+ अधिकृत विकसित पीक वाणांची संपूर्ण यादी.'
-                : 'Browse our catalog of 35 engineered agricultural implements and 270+ released crop varieties with official brochures.'}
+                ? '३५ पेटंट तंत्रज्ञानयुक्त शेती अवजारे व ३४२+ अधिकृत विकसित पीक वाणांची संपूर्ण यादी.'
+                : 'Browse our catalog of 35 engineered agricultural implements and 342+ released crop varieties with official brochures.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/farm-implements"
-              className="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-md inline-flex items-center gap-2"
+              className="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-xs inline-flex items-center gap-2"
             >
               <span>{language === 'mr' ? 'शेती अवजारे (३५)' : 'Farm Implements (35)'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/research/varieties"
-              className="px-5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-all border border-white/20 inline-flex items-center gap-2"
+              className="px-5 py-2.5 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm transition-all border border-emerald-300 shadow-2xs inline-flex items-center gap-2"
             >
-              <span>{language === 'mr' ? 'पीक वाण (२७०+)' : 'Crop Varieties (270+)'}</span>
+              <span>{language === 'mr' ? 'पीक वाण (३४२+)' : 'Crop Varieties (342+)'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

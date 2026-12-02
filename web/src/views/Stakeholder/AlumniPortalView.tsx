@@ -32,7 +32,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
   const alumniAssociations = [
     {
       id: 'pune',
-      college: { en: 'College of Agriculture, Pune Alumni Association', mr: 'कृषि महाविद्यालय, पुणे माजी विद्यार्थी संघ' },
+      college: { en: 'Government College of Agriculture, Pune Alumni Association', mr: 'शासकीय कृषि महाविद्यालय, पुणे माजी विद्यार्थी संघ' },
       campus: { en: 'Shivajinagar, Pune', mr: 'शिवाजीनगर, पुणे' },
       established: '1907',
       legacy: {
@@ -45,7 +45,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
     },
     {
       id: 'dhule',
-      college: { en: 'College of Agriculture, Dhule Alumni Association', mr: 'कृषि महाविद्यालय, धुळे माजी विद्यार्थी संघ' },
+      college: { en: 'Government College of Agriculture, Dhule Alumni Association', mr: 'शासकीय कृषि महाविद्यालय, धुळे माजी विद्यार्थी संघ' },
       campus: { en: 'Dhule Campus (Khandesh Region)', mr: 'धुळे कॅम्पस (खान्देश विभाग)' },
       established: '1960',
       legacy: {
@@ -58,7 +58,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
     },
     {
       id: 'kolhapur',
-      college: { en: 'R. C. S. M. College of Agriculture, Kolhapur Alumni', mr: 'रा.छ.शा.म. कृषि महाविद्यालय, कोल्हापूर माजी विद्यार्थी संघ' },
+      college: { en: 'Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur Alumni', mr: 'राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर माजी विद्यार्थी संघ' },
       campus: { en: 'Kasaba Bawada, Kolhapur', mr: 'कसबा बावडा, कोल्हापूर' },
       established: '1963',
       legacy: {
@@ -71,7 +71,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
     },
     {
       id: 'caet',
-      college: { en: 'Dr. A.S. College of Agril. Engg. & Tech. Alumni (Agroneers)', mr: 'डॉ. अ.शि. कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय माजी विद्यार्थी संघ' },
+      college: { en: 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri Alumni (Agroneers)', mr: 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी माजी विद्यार्थी संघ' },
       campus: { en: 'Rahuri Central Campus', mr: 'राहुरी मध्यवर्ती कॅम्पस' },
       established: '1969',
       legacy: {
@@ -84,7 +84,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
     },
     {
       id: 'pgi',
-      college: { en: 'Post Graduate Institute (PGI), Rahuri Alumni Association', mr: 'पदव्युत्तर महाविद्यालय (PGI), राहुरी माजी विद्यार्थी संघ' },
+      college: { en: 'Government Post Graduate Institute, Rahuri Alumni Association', mr: 'शासकीय पदव्युत्तर संस्था, राहुरी माजी विद्यार्थी संघ' },
       campus: { en: 'PGI Campus, Rahuri', mr: 'पीजीआय परिसर, राहुरी' },
       established: '1972',
       legacy: {
@@ -124,7 +124,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-4xl">
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-[1.45]">
                 {language === 'mr'
                   ? '५०,०००+ कृषी पदवीधर, शास्त्रज्ञ व उद्योजकांचा जागतिक मंच'
                   : 'A Century of Agricultural Leadership Across the Globe'}

@@ -5,59 +5,107 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { exportTableToExcel, printTable } from '@/lib/tableExport';
 
+const escapeHtml = (value: string): string =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const resolveLocalizedDocumentTitle = (language: 'en' | 'mr'): string | null => {
+  const raw = document.title?.split('|')[0]?.trim();
+  if (!raw) return null;
+
+  // Metadata titles often use "English Title (मराठी शीर्षक)"; return only the active language segment.
+  const dualMatch = raw.match(/^(.+?)\s*\(([^()]+)\)$/);
+  if (dualMatch) {
+    const [, first, second] = dualMatch;
+    if (/[\u0900-\u097F]/.test(second)) {
+      return (language === 'mr' ? second : first).trim();
+    }
+  }
+
+  if (language === 'mr' && !/[\u0900-\u097F]/.test(raw)) {
+    const heroHeading = document.querySelector('h1')?.textContent?.split('—')[0]?.trim();
+    if (heroHeading) return heroHeading;
+  }
+
+  return raw;
+};
+
 export const GlobalTablePrintExcelEnhancer: React.FC = () => {
   const pathname = usePathname();
   const { language } = useLanguage();
 
   useEffect(() => {
     const enhanceTables = () => {
-      // Find all tables on the page
       const tables = Array.from(document.querySelectorAll('table'));
 
       tables.forEach((table, index) => {
-        // Skip if already enhanced or explicitly opted-out
         if (
-          table.getAttribute('data-table-enhanced') === 'true' ||
           table.closest('[data-no-table-toolbar="true"]') ||
-          table.closest('.no-print-toolbar')
+          table.closest('.no-print-toolbar') ||
+          table.getAttribute('data-manual-toolbar') === 'true'
         ) {
           return;
         }
 
-        // Check if there is already a manual toolbar nearby
         const parentCard = table.closest('.bg-white, .rounded-3xl, .rounded-2xl, section, .overflow-hidden');
         if (parentCard && parentCard.querySelector('.table-action-toolbar, [data-manual-toolbar="true"]')) {
-          table.setAttribute('data-table-enhanced', 'true');
           return;
         }
 
-        // Determine table title
         const tableCaption =
-          table.getAttribute('data-table-title') ||
+          table.getAttribute('data-table-title')?.trim() ||
           table.querySelector('caption')?.innerText?.trim() ||
           parentCard?.querySelector('h2, h3, h4')?.textContent?.trim() ||
-          document.title?.split('|')[0]?.trim() ||
+          resolveLocalizedDocumentTitle(language) ||
           (language === 'mr' ? `तक्ता ${index + 1}` : `Table ${index + 1}`);
 
-        // Find insertion anchor: prefer inserting directly before the overflow wrapper or before the table
         const overflowWrapper = table.closest('.overflow-x-auto, .overflow-auto');
         const insertTarget = overflowWrapper || table;
         const container = insertTarget.parentElement;
         if (!container) return;
 
-        // Create the toolbar element
-        const toolbar = document.createElement('div');
-        toolbar.className =
-          'table-auto-toolbar flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-2 border-b border-stone-200/80 text-xs';
+        const rowsCount = table.querySelectorAll('tbody tr').length;
+        const prevLang = table.getAttribute('data-enhanced-lang');
+        const prevRows = table.getAttribute('data-enhanced-rows');
+        const prevCaption = table.getAttribute('data-enhanced-caption');
+
+        const existingToolbar =
+          insertTarget.previousElementSibling?.getAttribute('data-table-enhanced-toolbar') === 'true'
+            ? (insertTarget.previousElementSibling as HTMLElement)
+            : null;
+
+        if (
+          existingToolbar &&
+          prevLang === language &&
+          prevRows === String(rowsCount) &&
+          prevCaption === tableCaption
+        ) {
+          return;
+        }
+
+        const containerPaddingLeft = parseFloat(window.getComputedStyle(container).paddingLeft || '0');
+        const hasOuterPadding = containerPaddingLeft >= 12;
+
+        const toolbar = existingToolbar || document.createElement('div');
+        toolbar.className = hasOuterPadding
+          ? 'table-auto-toolbar flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-stone-200/80 text-xs'
+          : 'table-auto-toolbar flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-stone-50/90 border-b border-stone-200 text-xs';
         toolbar.setAttribute('data-table-enhanced-toolbar', 'true');
 
-        // Left info chip: Records counter or Table Label
-        const rowsCount = table.querySelectorAll('tbody tr').length;
+        const safeCaption = escapeHtml(tableCaption);
+        const countText =
+          rowsCount > 0 ? `(${rowsCount} ${language === 'mr' ? 'नोंदी' : 'records'})` : '';
+
+        toolbar.innerHTML = '';
+
         const leftInfo = document.createElement('div');
-        leftInfo.className = 'flex items-center gap-2 text-slate-600 font-medium';
+        leftInfo.className = 'flex flex-wrap items-center gap-2.5 text-slate-600 font-medium min-w-0';
         leftInfo.innerHTML = `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-stone-100 text-slate-700 font-semibold text-[11px]">
-            <svg class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-stone-200/90 text-slate-800 font-semibold text-xs leading-normal shadow-2xs max-w-full">
+            <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="8" y1="6" x2="21" y2="6"></line>
               <line x1="8" y1="12" x2="21" y2="12"></line>
               <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -65,23 +113,21 @@ export const GlobalTablePrintExcelEnhancer: React.FC = () => {
               <line x1="3" y1="12" x2="3.01" y2="12"></line>
               <line x1="3" y1="18" x2="3.01" y2="18"></line>
             </svg>
-            <span>${tableCaption}</span>
+            <span class="leading-normal">${safeCaption}</span>
           </span>
-          ${rowsCount > 0 ? `<span class="text-[11px] text-slate-400">(${rowsCount} ${language === 'mr' ? 'नोंदी' : 'records'})</span>` : ''}
+          ${countText ? `<span class="text-xs text-slate-500 font-medium whitespace-nowrap leading-normal">${countText}</span>` : ''}
         `;
 
-        // Right button group: Print and Export to Excel
         const rightButtons = document.createElement('div');
-        rightButtons.className = 'inline-flex items-center gap-2';
+        rightButtons.className = 'inline-flex items-center gap-2 shrink-0';
 
-        // 1. Print Button
         const printBtn = document.createElement('button');
         printBtn.type = 'button';
         printBtn.className =
-          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-slate-700 font-semibold shadow-2xs hover:bg-stone-50 hover:text-slate-900 transition-all text-xs cursor-pointer';
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-slate-700 font-semibold shadow-2xs hover:bg-stone-50 hover:text-slate-900 transition-all text-xs leading-normal whitespace-nowrap cursor-pointer';
         printBtn.title = language === 'mr' ? 'हा तक्ता मुद्रित करा' : 'Print this table';
         printBtn.innerHTML = `
-          <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
@@ -92,14 +138,13 @@ export const GlobalTablePrintExcelEnhancer: React.FC = () => {
           printTable(table, tableCaption);
         });
 
-        // 2. Export Excel Button
         const excelBtn = document.createElement('button');
         excelBtn.type = 'button';
         excelBtn.className =
-          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-950 font-semibold shadow-2xs hover:bg-emerald-100 hover:border-emerald-400 transition-all text-xs cursor-pointer';
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-950 font-semibold shadow-2xs hover:bg-emerald-100 hover:border-emerald-400 transition-all text-xs leading-normal whitespace-nowrap cursor-pointer';
         excelBtn.title = language === 'mr' ? 'हा तक्ता एक्सेलमध्ये डाउनलोड करा (.xlsx)' : 'Export this table to Excel (.xlsx)';
         excelBtn.innerHTML = `
-          <svg class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
             <line x1="8" y1="13" x2="16" y2="13"></line>
@@ -118,16 +163,19 @@ export const GlobalTablePrintExcelEnhancer: React.FC = () => {
         toolbar.appendChild(leftInfo);
         toolbar.appendChild(rightButtons);
 
-        // Insert toolbar before table
-        container.insertBefore(toolbar, insertTarget);
+        if (!existingToolbar) {
+          container.insertBefore(toolbar, insertTarget);
+        }
+
         table.setAttribute('data-table-enhanced', 'true');
+        table.setAttribute('data-enhanced-lang', language);
+        table.setAttribute('data-enhanced-rows', String(rowsCount));
+        table.setAttribute('data-enhanced-caption', tableCaption);
       });
     };
 
-    // Run enhancement after DOM finishes rendering
-    const timer = setTimeout(enhanceTables, 200);
+    const timer = setTimeout(enhanceTables, 60);
 
-    // Watch for dynamically added tables or tab switches
     const observer = new MutationObserver(() => {
       enhanceTables();
     });

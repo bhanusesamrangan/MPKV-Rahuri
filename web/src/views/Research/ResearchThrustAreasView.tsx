@@ -115,15 +115,15 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       tagsMr: ['स्वयंचलित कापणी यंत्रे', 'रोबोटिक खुरपणी व पेरणी', 'शेतकरी-स्नेही अवजारे'],
       targetMetricEn: 'Target: 40% Reduction in Labor Dependency',
       targetMetricMr: 'ध्येय: मजुरी अवलंबित्वात ४०% घट',
-      leadUnitsEn: 'College of Agricultural Engineering & Technology (CAET), Rahuri',
-      leadUnitsMr: 'कृषी अभियांत्रिकी व तंत्रज्ञान महाविद्यालय (CAET), राहुरी',
-      badgeGradient: 'from-blue-600 to-indigo-700',
-      bgLight: 'bg-blue-50/70',
-      borderAccent: 'border-blue-200 hover:border-blue-400',
-      iconBg: 'bg-blue-100 text-blue-800 border-blue-200',
-      bulletColor: 'bg-[#2f6fb3]',
-      rowBg: 'bg-[#edf4fb]',
-      textColor: 'text-[#1e40af]'
+      leadUnitsEn: 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri',
+      leadUnitsMr: 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी',
+      badgeGradient: 'from-orange-500 to-amber-600',
+      bgLight: 'bg-orange-50/70',
+      borderAccent: 'border-orange-200 hover:border-orange-400',
+      iconBg: 'bg-orange-100 text-orange-900 border-orange-200',
+      bulletColor: 'bg-[#ea580c]',
+      rowBg: 'bg-[#fff7ed]',
+      textColor: 'text-[#c2410c]'
     },
     {
       num: 4,
@@ -189,13 +189,13 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       targetMetricMr: 'उत्पादकता: प्रति क्षेत्र ३००% पर्यंत वाढ',
       leadUnitsEn: 'Precision Farming Development Centre (PFDC), Rahuri',
       leadUnitsMr: 'काटेकोर शेती विकास केंद्र (PFDC), राहुरी',
-      badgeGradient: 'from-rose-600 to-orange-700',
-      bgLight: 'bg-rose-50/70',
-      borderAccent: 'border-rose-200 hover:border-rose-400',
-      iconBg: 'bg-rose-100 text-rose-800 border-rose-200',
-      bulletColor: 'bg-[#b55845]',
-      rowBg: 'bg-[#fdf2ef]',
-      textColor: 'text-[#9a3412]'
+      badgeGradient: 'from-emerald-600 to-teal-700',
+      bgLight: 'bg-emerald-50/70',
+      borderAccent: 'border-emerald-200 hover:border-emerald-400',
+      iconBg: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+      bulletColor: 'bg-[#15803d]',
+      rowBg: 'bg-[#f0fdf4]',
+      textColor: 'text-[#166534]'
     },
     {
       num: 7,
@@ -261,13 +261,13 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       targetMetricMr: 'खत कार्यक्षमता: +४०% अचूक पोषण',
       leadUnitsEn: 'Agronomy Research Farm, Central Campus Rahuri',
       leadUnitsMr: 'कृषिविज्ञान संशोधन प्रक्षेत्र, मध्यवर्ती आवार राहुरी',
-      badgeGradient: 'from-blue-700 to-sky-800',
-      bgLight: 'bg-blue-50/70',
-      borderAccent: 'border-blue-200 hover:border-blue-400',
-      iconBg: 'bg-blue-100 text-blue-800 border-blue-200',
-      bulletColor: 'bg-[#2f6fb3]',
-      rowBg: 'bg-[#edf4fb]',
-      textColor: 'text-[#1e40af]'
+      badgeGradient: 'from-amber-500 to-yellow-600',
+      bgLight: 'bg-yellow-50/70',
+      borderAccent: 'border-amber-200 hover:border-amber-400',
+      iconBg: 'bg-amber-100 text-amber-900 border-amber-200',
+      bulletColor: 'bg-[#d97706]',
+      rowBg: 'bg-[#fefce8]',
+      textColor: 'text-[#b45309]'
     },
     {
       num: 10,
@@ -327,19 +327,19 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       icon: Globe2,
       descEn: 'Preserving wild landraces, traditional heirloom seeds, and pure livestock breeds (Khillar, Osmanabadi, Deccani).',
       descMr: 'स्थानिक दुर्मीळ बियाणे, रानभाज्या आणि शुद्ध देशी पशुधनाच्या जातींचे (खिल्लार, उस्मानाबादी, दख्खनी) संवर्धन.',
-      tagsEn: ['270+ Varieties Genetic Vault', 'Indigenous Breeds (Khillar, Osmanabadi)', 'Wild Landraces & Traditional Seeds'],
-      tagsMr: ['२७०+ वाणांचे जनुक बँक संरक्षण', 'देशी पशुधन (खिल्लार, उस्मानाबादी)', 'रानभाज्या व पारंपरिक बियाणे संवर्धन'],
+      tagsEn: ['342+ Varieties Genetic Vault', 'Indigenous Breeds (Khillar, Osmanabadi)', 'Wild Landraces & Traditional Seeds'],
+      tagsMr: ['३४२+ वाणांचे जनुक बँक संरक्षण', 'देशी पशुधन (खिल्लार, उस्मानाबादी)', 'रानभाज्या व पारंपरिक बियाणे संवर्धन'],
       targetMetricEn: 'Registry: 1,500+ Landrace Accessions Conserved',
       targetMetricMr: 'नोंदणी: १,५००+ स्थानिक वाण व जनुकीय नमुने',
       leadUnitsEn: 'Botany Section & Livestock Research Station',
       leadUnitsMr: 'वनस्पतीशास्त्र विभाग व पशुधन संशोधन केंद्र',
-      badgeGradient: 'from-rose-700 to-red-800',
-      bgLight: 'bg-rose-50/70',
-      borderAccent: 'border-rose-200 hover:border-rose-400',
-      iconBg: 'bg-rose-100 text-rose-800 border-rose-200',
-      bulletColor: 'bg-[#b55845]',
-      rowBg: 'bg-[#fdf2ef]',
-      textColor: 'text-[#9a3412]'
+      badgeGradient: 'from-yellow-500 to-amber-500',
+      bgLight: 'bg-yellow-50/70',
+      borderAccent: 'border-yellow-200 hover:border-amber-400',
+      iconBg: 'bg-yellow-100 text-amber-900 border-yellow-300',
+      bulletColor: 'bg-[#eab308]',
+      rowBg: 'bg-[#fefce8]',
+      textColor: 'text-[#854d0e]'
     }
   ];
 
@@ -350,8 +350,11 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       titleEn: '1. Genetic Frontier, Speed Breeding & Climate Resilience',
       titleMr: '१. आनुवंशिक पैदास, स्पीड ब्रीडिंग व हवामान अनुकूलन',
       icon: Sprout,
-      color: 'from-emerald-950 via-emerald-900 to-teal-950 text-white',
-      accent: 'border-emerald-400 text-emerald-300',
+      color: 'from-emerald-50 via-[#f2fbf7] to-teal-100/70 border-emerald-200/90 hover:border-emerald-400 text-slate-900',
+      accent: 'border-emerald-300 bg-white/85 text-emerald-900',
+      iconWrap: 'bg-emerald-100/90 border border-emerald-200/80 text-emerald-700',
+      milestoneWrap: 'bg-white/85 border-emerald-200/80 text-emerald-900',
+      milestoneIcon: 'text-emerald-600',
       prioritiesCount: '3 Priorities (P1, P2, P4)',
       summaryEn: 'Accelerating generation turnover with speed breeding chambers and engineering climate-hardy germplasm across cereals, pulses, and oilseeds.',
       summaryMr: 'स्पीड ब्रीडिंग कक्षांद्वारे वाण निर्मिती गतीमान करणे आणि तृणधान्ये व कडधान्यांमध्ये हवामान-सहनशील वाण विकसित करणे.',
@@ -363,8 +366,11 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       titleEn: '2. Farm Mechanization, Robotics & Precision Digital Agriculture',
       titleMr: '२. कृषी यांत्रिकीकरण, रोबोटिक्स व डिजिटल शेती',
       icon: Cpu,
-      color: 'from-blue-950 via-indigo-900 to-slate-950 text-white',
-      accent: 'border-blue-400 text-blue-300',
+      color: 'from-orange-50 via-[#fff7ed] to-amber-100/70 border-orange-200/90 hover:border-orange-400 text-slate-900',
+      accent: 'border-orange-300 bg-white/85 text-orange-950',
+      iconWrap: 'bg-orange-100/90 border border-orange-200/80 text-orange-700',
+      milestoneWrap: 'bg-white/85 border-orange-200/80 text-orange-950',
+      milestoneIcon: 'text-orange-600',
       prioritiesCount: '3 Priorities (P3, P5, P6)',
       summaryEn: 'Custom robotics for smallholders, drone-based aerial sensing, automated fertigation, and high-tech controlled polyhouse cultivation.',
       summaryMr: 'अल्पभूधारकांसाठी रोबोटिक्स अवजारे, कृषी ड्रोनद्वारे फवारणी, स्वयंचलित सिंचन आणि नियंत्रित पॉलीहाऊस तंत्रज्ञान.',
@@ -376,8 +382,11 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       titleEn: '3. Soil Hydrology, Saline Land Reclamation & Natural Resources',
       titleMr: '३. मृदा जलविज्ञान, खारवट जमीन सुधारणा व साधनसंपत्ती',
       icon: Droplets,
-      color: 'from-amber-950 via-stone-900 to-amber-900 text-white',
-      accent: 'border-amber-400 text-amber-300',
+      color: 'from-amber-50 via-[#fffaf0] to-orange-100/70 border-amber-200/90 hover:border-amber-400 text-slate-900',
+      accent: 'border-amber-300 bg-white/85 text-amber-900',
+      iconWrap: 'bg-amber-100/90 border border-amber-200/80 text-amber-700',
+      milestoneWrap: 'bg-white/85 border-amber-200/80 text-amber-950',
+      milestoneIcon: 'text-amber-600',
       prioritiesCount: '3 Priorities (P7, P8, P9)',
       summaryEn: 'Sub-surface drainage for saline-sodic command tracts, precision water governance, and in-situ rainwater conservation.',
       summaryMr: 'क्षारपड जमिनींचा भूमिगत निचरा, काटेकोर जल व्यवस्थापन आणि शेतात पाण्याचे सूक्ष्म संवर्धन.',
@@ -389,8 +398,11 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       titleEn: '4. Sustainable Agro-Ecology, Natural Farming & Biodiversity',
       titleMr: '४. शाश्वत कृषी परिसंस्था, नैसर्गिक शेती व जैवविविधता',
       icon: Leaf,
-      color: 'from-purple-950 via-slate-900 to-purple-900 text-white',
-      accent: 'border-purple-400 text-purple-300',
+      color: 'from-purple-50 via-[#faf6ff] to-violet-100/70 border-purple-200/90 hover:border-purple-400 text-slate-900',
+      accent: 'border-purple-300 bg-white/85 text-purple-900',
+      iconWrap: 'bg-purple-100/90 border border-purple-200/80 text-purple-700',
+      milestoneWrap: 'bg-white/85 border-purple-200/80 text-purple-950',
+      milestoneIcon: 'text-purple-600',
       prioritiesCount: '3 Priorities (P10, P11, P12)',
       summaryEn: 'Scientific validation of cow-based organic practices, integrated 1-hectare circular farming systems, and native breed preservation.',
       summaryMr: 'सेंद्रिय व नैसर्गिक शेतीचे शास्त्रीय प्रमाणीकरण, चक्रीय एकात्मिक शेती पद्धती आणि देशी पशुधन संवर्धन.',
@@ -441,12 +453,12 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       pointsEn: [
         'Carbon-neutral Integrated Farming System (IFS) models adopted across 10 Western Maharashtra districts.',
         '100% digital trace of breeder seed multiplications with FPOs and seed cooperatives.',
-        'Comprehensive genetic registry and digital gene bank for all 270+ released varieties.'
+        'Comprehensive genetic registry and digital gene bank for all 342+ released varieties.'
       ],
       pointsMr: [
         'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत कार्बन-तटस्थ एकात्मिक शेती पद्धती मॉडेल्सचा अवलंब.',
         'शेतकरी उत्पादक कंपन्यांसोबत (FPOs) मूलभूत बियाणे वितरणाचे १००% डिजिटल ट्रॅकिंग.',
-        'विद्यापीठाच्या सर्व २७०+ अधिक वाणांचे डिजिटल जनुक बँक व बौद्धिक संपदा संरक्षण.'
+        'विद्यापीठाच्या सर्व ३४२+ अधिक वाणांचे डिजिटल जनुक बँक व बौद्धिक संपदा संरक्षण.'
       ]
     }
   ];
@@ -524,16 +536,16 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
           </div>
 
           <div className="p-5 sm:p-6 rounded-3xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md transition-all">
-            <div className="flex items-center justify-between text-blue-800">
+            <div className="flex items-center justify-between text-orange-800">
               <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-stone-500">
                 Strategic Clusters
               </span>
-              <Boxes className="w-5 h-5 text-blue-700" />
+              <Boxes className="w-5 h-5 text-orange-700" />
             </div>
             <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-serif">
               4
             </div>
-            <div className="text-xs sm:text-sm font-bold text-blue-950 mt-1">
+            <div className="text-xs sm:text-sm font-bold text-orange-950 mt-1">
               {language === 'mr' ? 'धोरणात्मक संशोधन स्तंभ' : 'Scientific Domains'}
             </div>
             <p className="text-[11px] text-stone-600 mt-1">
@@ -583,24 +595,24 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
         {/* ================================================================= */}
         <section className="space-y-6">
 
-          {/* Section Header Banner with Decadal Plaque Styling */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#0c3823] via-[#14532d] to-[#062c19] text-white border border-emerald-700/50 shadow-md relative overflow-hidden">
+          {/* Section Header Banner with Light Pastel Executive Styling */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50/85 via-[#f4faf6] to-amber-50/65 text-slate-900 border border-emerald-200 shadow-xs relative overflow-hidden">
             {/* Ambient Background Decorative Accents */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-amber-200/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-2.5 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold tracking-wide uppercase">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold tracking-wide uppercase">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                   <span>{language === 'mr' ? 'संशोधन संचालनालय • १० वर्षांचा प्राधान्यक्रम' : 'Directorate of Research • Decadal Mandate 2025–2035'}</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-serif tracking-tight leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-serif tracking-tight leading-tight">
                   {language === 'mr' ? 'आगामी दहा वर्षांसाठी संशोधन प्राधान्यक्रम' : 'Research Priorities for the Next Ten Years'}
                 </h2>
 
-                <p className="text-xs sm:text-sm md:text-[14px] text-emerald-100/90 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm md:text-[14px] text-stone-700 leading-relaxed font-medium">
                   {language === 'mr'
                     ? 'महाराष्ट्र शासनाच्या कृषी धोरण व आयसीएआर (ICAR) मार्गदर्शक तत्त्वांनुसार पश्चिम महाराष्ट्रातील १० जिल्ह्यांतील शेतीसाठी १२ प्रमुख मिशन-मोड संशोधन उद्दिष्टे.'
                     : 'Twelve transformative decadal research priorities guiding MPKV across climate adaptation, genomic speed breeding, automated robotics, precision hydrology, and farmer income.'}
@@ -609,14 +621,14 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
 
               {/* View Switcher Controls */}
               <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-center shrink-0">
-                <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/30 border border-white/15 backdrop-blur-md">
+                <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/90 border border-emerald-200 shadow-2xs">
                   <button
                     type="button"
                     onClick={() => setViewMode('bento')}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
                       viewMode === 'bento'
-                        ? 'bg-amber-400 text-slate-950 shadow-xs'
-                        : 'text-emerald-100 hover:text-white hover:bg-white/10'
+                        ? 'bg-emerald-800 text-white shadow-xs'
+                        : 'text-stone-600 hover:text-slate-900 hover:bg-emerald-50'
                     }`}
                   >
                     <LayoutGrid className="w-4 h-4" />
@@ -628,8 +640,8 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
                     onClick={() => setViewMode('board')}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
                       viewMode === 'board'
-                        ? 'bg-amber-400 text-slate-950 shadow-xs'
-                        : 'text-emerald-100 hover:text-white hover:bg-white/10'
+                        ? 'bg-emerald-800 text-white shadow-xs'
+                        : 'text-stone-600 hover:text-slate-900 hover:bg-emerald-50'
                     }`}
                   >
                     <ListOrdered className="w-4 h-4" />
@@ -640,11 +652,11 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
             </div>
 
             {/* Live Filter Bar: Domain Chips & Fast Search */}
-            <div className="relative z-10 pt-6 mt-6 border-t border-emerald-700/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="relative z-10 pt-6 mt-6 border-t border-emerald-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
               
               {/* Domain Filter Pills */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-emerald-200/70 uppercase tracking-wider mr-1 hidden sm:inline-block">
+                <span className="text-xs font-bold text-stone-600 uppercase tracking-wider mr-1 hidden sm:inline-block">
                   {language === 'mr' ? 'स्तंभ निवडा:' : 'Filter Domain:'}
                 </span>
 
@@ -663,13 +675,13 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
                       onClick={() => setActiveCluster(chip.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
                         isActive
-                          ? 'bg-white text-emerald-950 shadow-xs font-bold scale-[1.02]'
-                          : 'bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/10'
+                          ? 'bg-emerald-800 text-white shadow-xs font-bold scale-[1.02]'
+                          : 'bg-white text-stone-700 hover:bg-emerald-50 border border-stone-200'
                       }`}
                     >
                       <span>{language === 'mr' ? chip.labelMr : chip.labelEn}</span>
                       <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                        isActive ? 'bg-emerald-900 text-white' : 'bg-black/30 text-emerald-200'
+                        isActive ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-700'
                       }`}>
                         {chip.count}
                       </span>
@@ -680,19 +692,19 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
 
               {/* Fast Search Input */}
               <div className="relative w-full md:w-64">
-                <Search className="w-4 h-4 text-emerald-300 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={language === 'mr' ? 'शोध (उदा. ड्रोन, ब्रीडिंग, जल)...' : 'Search priorities (e.g. drone, water)...'}
-                  className="w-full pl-9 pr-8 py-1.5 rounded-xl bg-black/30 border border-emerald-500/40 text-xs text-white placeholder-emerald-200/50 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                  className="w-full pl-9 pr-8 py-1.5 rounded-xl bg-white border border-stone-300 text-xs text-slate-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-emerald-300 hover:text-white"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-slate-800"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1000,8 +1012,8 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
         {/* ================================================================= */}
         <section className="space-y-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-100 text-blue-950 border border-blue-300 text-xs font-bold uppercase tracking-wider mb-1">
-              <Boxes className="w-3.5 h-3.5 text-blue-700" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+              <Boxes className="w-3.5 h-3.5 text-orange-700" />
               <span>{language === 'mr' ? '४ धोरणात्मक संशोधन स्तंभ' : '4 Strategic Scientific Clusters'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-serif">
@@ -1015,30 +1027,30 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
               return (
                 <div
                   key={cluster.id}
-                  className={`p-7 rounded-3xl bg-gradient-to-br ${cluster.color} shadow-md flex flex-col justify-between space-y-5`}
+                  className={`p-7 rounded-3xl bg-gradient-to-br ${cluster.color} border shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-5`}
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between">
-                      <span className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-md border ${cluster.accent} bg-white/10`}>
+                      <span className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-md border ${cluster.accent}`}>
                         {cluster.prioritiesCount}
                       </span>
-                      <div className="p-2 rounded-xl bg-white/10 text-white">
-                        <Icon className="w-5 h-5 text-amber-300" />
+                      <div className={`p-2 rounded-xl ${cluster.iconWrap}`}>
+                        <Icon className="w-5 h-5" />
                       </div>
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-bold text-white font-serif leading-snug">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-serif leading-snug">
                       {language === 'mr' ? cluster.titleMr : cluster.titleEn}
                     </h3>
 
-                    <p className="text-xs sm:text-[13px] text-emerald-100/90 leading-relaxed font-medium">
+                    <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
                       {language === 'mr' ? cluster.summaryMr : cluster.summaryEn}
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10 flex items-center justify-between text-xs font-semibold text-amber-200">
+                  <div className={`p-3.5 rounded-2xl border flex items-center justify-between text-xs font-semibold ${cluster.milestoneWrap}`}>
                     <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                      <Sparkles className={`w-4 h-4 shrink-0 ${cluster.milestoneIcon}`} />
                       <span>{language === 'mr' ? cluster.milestoneMr : cluster.milestoneEn}</span>
                     </span>
                   </div>

@@ -247,8 +247,8 @@
       "id": "nursery-03",
       "srNo": 3,
       "centerName": {
-        "mr": "मोदी बाग रोपवाटिका, उद्यानविद्या विभाग, कृषी महाविद्यालय, पुणे",
-        "en": "Modibag Nursery, Dept. of Horticulture, College of Agriculture, Pune"
+        "mr": "मोदी बाग रोपवाटिका, उद्यानविद्या विभाग, शासकीय कृषि महाविद्यालय, पुणे",
+        "en": "Modibag Nursery, Dept. of Horticulture, Government College of Agriculture, Pune"
       },
       "shortName": {
         "mr": "पुणे (मोदी बाग)",
@@ -507,8 +507,8 @@
       "id": "nursery-05",
       "srNo": 5,
       "centerName": {
-        "mr": "उद्यानविद्या रोपवाटिका, रा.छ.शा.म. कृषी महाविद्यालय, कोल्हापूर",
-        "en": "Horticulture Nursery, RCSM College of Agriculture, Kolhapur"
+        "mr": "उद्यानविद्या रोपवाटिका, राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर",
+        "en": "Horticulture Nursery, Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur"
       },
       "shortName": {
         "mr": "कोल्हापूर (कृषी महा.)",
@@ -794,8 +794,8 @@
       "id": "nursery-10",
       "srNo": 10,
       "centerName": {
-        "mr": "कृषी महाविद्यालय, धुळे",
-        "en": "College of Agriculture, Dhule"
+        "mr": "शासकीय कृषि महाविद्यालय, धुळे",
+        "en": "Government College of Agriculture, Dhule"
       },
       "shortName": {
         "mr": "धुळे (कृषी महा.)",

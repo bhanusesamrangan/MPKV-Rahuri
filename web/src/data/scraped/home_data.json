@@ -20,6 +20,13 @@
     "address": "Mahatma Phule Krishi Vidyapeeth, Rahuri, Dist. Ahilyanagar (Ahmednagar) - 413722, Maharashtra, India"
   },
   "audio_tracks": {
+    "national_anthem": {
+      "title": {
+        "en": "National Anthem of India (Jana Gana Mana)",
+        "mr": "भारताचे राष्ट्रगीत (जन गण मन)"
+      },
+      "file_path": "/media/audio/NationalAnthem.mp3"
+    },
     "rajya_geet": {
       "title": {
         "en": "Rajya Geet (Maharashtra State Song)",
@@ -176,15 +183,15 @@
       "id": "slide_16",
       "image": "/media/images/3_20200108022721.jpg",
       "title": {
-        "en": "Post Graduate Institute (PGI), Rahuri",
-        "mr": "पदव्युत्तर शिक्षण संस्था (PGI), राहुरी"
+        "en": "Government Post Graduate Institute, Rahuri",
+        "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
       }
     },
     {
       "id": "slide_17",
       "image": "/media/images/4_20200108022714.jpg",
       "title": {
-        "en": "Dr. Annasaheb Shinde College Of Agricultural Engineering & Technology",
+        "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
         "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय"
       }
     },
@@ -258,7 +265,7 @@
         "mr": "श्री. दत्तात्रय विठोबा भरणे"
       },
       "designation": {
-        "en": "Hon’ble Minister for Agriculture & Pro-Chancellor",
+        "en": "Hon’ble Minister of Agriculture of Maharashtra & Pro-Chancellor",
         "mr": "मा. कृषि मंत्री, महाराष्ट्र राज्य तथा प्रति-कुलपती"
       },
       "image": "/media/images/Dattatray_Vithoba_Bharne_20250801052913.png",
@@ -440,8 +447,8 @@
       "number": "57",
       "suffix": "Years",
       "label": {
-        "en": "Years Legacy (Est. 1968)",
-        "mr": "वर्षांचा वारसा (स्थापना १९६८)"
+        "en": "Years Legacy (Est. 1969)",
+        "mr": "वर्षांचा वारसा (स्थापना १९६९)"
       }
     },
     {
@@ -704,7 +711,7 @@
       "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी हे महाराष्ट्रातील एक अग्रणी कृषि विद्यापीठ आहे जे शिक्षण , संशोधन आणि विस्तार शिक्षणाद्वारे शेतकऱ्यांना सेवा देते. महाराष्ट्र कृषि विद्यापीठ (कृषि विद्यापीठ) अधिनियम , 1967 अन्वये सुरुवातीला संपुर्ण महराष्ट्र राज्यासाठी महाराष्ट्र कृषि विद्यापीठाची स्थापना केली गेली आणि मार्च, 1968 मध्ये मुंबई येथे त्याचे कार्यालय सुरु झाले."
     },
     "p2": {
-      "en": "The office was shifted to College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahilyanagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer 'Mahatma Jyotiba Phule'.",
+      "en": "The office was shifted to Government College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahilyanagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer 'Mahatma Jyotiba Phule'.",
       "mr": "सन्न 1969 मध्ये पुणे येथील कृषि महाविद्यालयात हे कार्यालय हलविण्यात आले. नंतर , सन 1972 मध्ये महाराष्ट्रात चार कृषि विद्यापीठे स्थापन झाली. सन 1969 मध्ये स्थापन झालेले महात्मा फुले कृषि विद्यापीठ, राहुरी हे त्यापौकी एक आहे. या विद्यापीठाचे कार्यक्षेत्र जळगाव, नंदुरबार , धुळे, नाशिक , अहिल्यानगर , पुणे, सोलापूर, सातारा, सांगली आणि कोल्हापूर या 10 जिल्हयामध्ये पसरलेले आहे. महान समाज सुधारक 'महात्मा ज्योतिबा फुले' यांचे नाव या विद्यापीठास देण्यात आले."
     }
   }

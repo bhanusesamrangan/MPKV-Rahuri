@@ -183,7 +183,7 @@ export const EmployeeCornerView: React.FC<EmployeeCornerViewProps> = ({ pageData
             </div>
 
             <div className="space-y-2">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-[1.45]">
                 {getBilingual(heroData?.title) || (language === 'mr' ? 'विद्यापीठ कर्मचारी दालन व सेवानिवृत्ती मंच' : 'Employee Corner & Staff Services Portal')}
               </h1>
               <p className="text-sm sm:text-base text-emerald-100/90 font-medium leading-relaxed max-w-3xl">

@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 
 interface PillarCard {
   id: string;
-  category: 'education' | 'research' | 'extension';
   kicker: string;
   image: string;
   imageAlt: string;
@@ -25,20 +24,18 @@ interface PillarCard {
 
 export const UniversityBentoGrid: React.FC = () => {
   const { language } = useLanguage();
-  const [activeFilter, setActiveFilter] = useState<'all' | 'education' | 'research' | 'extension'>('all');
 
   const bentoCards: PillarCard[] = [
     {
       id: 'education',
-      category: 'education',
       kicker: language === 'mr' ? 'शिक्षण • ७,५००+ विद्यार्थी' : 'Education • 7,500+ Students',
       image: '/media/images/3_20200108022721.jpg',
-      imageAlt: 'Post Graduate Institute (PGI) Campus Building at MPKV Rahuri',
+      imageAlt: 'Government Post Graduate Institute, Rahuri Campus Building at MPKV Rahuri',
       imageClass: 'object-center',
-      title: language === 'mr' ? 'पदव्युत्तर महाविद्यालय व अभियांत्रिकी संकुल' : 'PG Institute & Engineering Colleges',
+      title: language === 'mr' ? 'शासकीय पदव्युत्तर संस्था व अभियांत्रिकी संकुल' : 'Government Post Graduate Institute & Engineering Colleges',
       desc: language === 'mr'
-        ? 'PGI राहुरी येथे १० विषयांत M.Sc. व Ph.D. अध्यापन. डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी (CAET) व घटक महाविद्यालये.'
-        : 'PGI Rahuri across 10 PG departments, Dr. A.S. CAET Engineering, and constituent colleges at Pune, Dhule & Kolhapur.',
+        ? 'शासकीय पदव्युत्तर संस्था (PGI), राहुरी येथे १० विषयांत M.Sc. व Ph.D. अध्यापन. डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी व घटक महाविद्यालये.'
+        : 'Government Post Graduate Institute, Rahuri across 10 PG departments, Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri, and constituent colleges at Pune, Dhule & Kolhapur.',
       link: '/education/constituent-colleges',
       linkText: language === 'mr' ? 'महाविद्यालये पहा' : 'Explore Colleges',
       styles: {
@@ -49,7 +46,6 @@ export const UniversityBentoGrid: React.FC = () => {
     },
     {
       id: 'research',
-      category: 'research',
       kicker: language === 'mr' ? 'संशोधन • २७०+ वाण व १३+ पेटंट्स' : 'Research • 270+ Varieties & Patents',
       image: '/media/images/crop_breeding_mpkv.jpg',
       imageAlt: 'Phule Revati Sorghum Panicles — MPKV Rahuri Crop Breeding & Seed Heritage',
@@ -68,7 +64,6 @@ export const UniversityBentoGrid: React.FC = () => {
     },
     {
       id: 'precision',
-      category: 'research',
       kicker: language === 'mr' ? 'NAHEP · CAAST-CSAWM' : 'World Bank · NAHEP',
       image: '/media/images/WhatsApp_Image_2026-06-10_at_2.33.12_PM__2__20260612124946.jpeg',
       imageAlt: 'Agricultural Drone Pilot Training and Precision Farming at MPKV Rahuri',
@@ -87,7 +82,6 @@ export const UniversityBentoGrid: React.FC = () => {
     },
     {
       id: 'extension',
-      category: 'extension',
       kicker: language === 'mr' ? 'विस्तार · १० जिल्हे' : 'Extension • 10 Districts',
       image: '/media/images/Aticc_20200109041808.jpg',
       imageAlt: 'Agricultural Technology Information Centre (ATIC) at MPKV Rahuri',
@@ -106,7 +100,6 @@ export const UniversityBentoGrid: React.FC = () => {
     },
     {
       id: 'livestock',
-      category: 'research',
       kicker: language === 'mr' ? 'RKVY उत्कृष्टता केंद्र · पुणे' : 'RKVY Centre • Pune',
       image: '/media/images/icrtc_indigenous_cattle.jpg',
       imageAlt: 'Indigenous Gir and Sahiwal Cattle at ICRTC MPKV Pune',
@@ -125,7 +118,6 @@ export const UniversityBentoGrid: React.FC = () => {
     },
     {
       id: 'library',
-      category: 'education',
       kicker: language === 'mr' ? 'ज्ञानभांडार · १.५ लाख+ ग्रंथ' : 'Knowledge Hub • 1.5L+ Volumes',
       image: '/media/images/library/05_A.jpg',
       imageAlt: 'University Library Building, MPKV, Rahuri',
@@ -144,18 +136,12 @@ export const UniversityBentoGrid: React.FC = () => {
     },
   ];
 
-  const filteredCards = bentoCards.filter((card) => {
-    if (activeFilter === 'all') return true;
-    return card.category === activeFilter;
-  });
-
-  const splitIndex = Math.ceil(filteredCards.length / 2);
-  const leftCards = filteredCards.slice(0, splitIndex);
-  const rightCards = filteredCards.slice(splitIndex);
+  const leftCards = bentoCards.slice(0, 3);
+  const rightCards = bentoCards.slice(3);
 
   const atAGlanceFacts = [
     {
-      value: language === 'mr' ? '१९६८' : '1968',
+      value: language === 'mr' ? '१९६९' : '1969',
       label: language === 'mr' ? 'स्थापना वर्ष (ICAR ‘अ’ श्रेणी)' : 'Est. Year (ICAR “A” Grade)',
     },
     {
@@ -184,7 +170,7 @@ export const UniversityBentoGrid: React.FC = () => {
         className={`flex-1 bg-white rounded-2xl overflow-hidden border ${card.styles.border} transition-all duration-300 hover:-translate-y-0.5 shadow-xs hover:shadow-md flex flex-col sm:flex-row items-stretch group cursor-pointer no-underline`}
       >
         {/* Flush Left Image with Uniform Proportion */}
-        <div className="relative w-full h-32 sm:w-36 xl:w-40 sm:h-auto sm:min-h-[132px] overflow-hidden bg-stone-100 shrink-0">
+        <div className="relative w-full h-32 sm:w-32 xl:w-36 sm:h-auto sm:min-h-[132px] overflow-hidden bg-stone-100 shrink-0">
           <img
             src={card.image}
             alt={card.imageAlt}
@@ -194,7 +180,7 @@ export const UniversityBentoGrid: React.FC = () => {
         </div>
 
         {/* Right Editorial Content */}
-        <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-1.5 min-w-0">
+        <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2 min-w-0">
           <div>
             <span
               className={`block text-[10px] font-bold uppercase tracking-wider mb-0.5 ${card.styles.kicker}`}
@@ -204,7 +190,7 @@ export const UniversityBentoGrid: React.FC = () => {
             <h3 className="text-[13.5px] sm:text-sm font-bold text-slate-900 leading-snug group-hover:text-slate-950 transition-colors">
               {card.title}
             </h3>
-            <p className="text-[11.5px] text-slate-600 mt-1 leading-snug font-medium line-clamp-2">
+            <p className="text-[11.5px] text-slate-600 mt-1 leading-relaxed font-medium">
               {card.desc}
             </p>
           </div>
@@ -229,60 +215,14 @@ export const UniversityBentoGrid: React.FC = () => {
   return (
     <section className="w-full py-8 sm:py-9 bg-[#edf3ed] relative overflow-hidden border-t border-stone-300">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] relative z-10 space-y-5">
-        {/* Clean Section Header with Pillar Filter Tabs */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-stone-300">
-          <div>
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
-              {language === 'mr' ? 'मफुकृवि राहुरी: एक दृष्टिक्षेप' : 'MPKV Rahuri at a Glance'}
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              {language === 'mr' ? 'प्रमुख शक्तिस्थळे व कार्यक्षेत्र' : 'Core Institutional Pillars'}
-            </h2>
-          </div>
-
-          {/* Clean View Filter Tabs */}
-          <div className="flex flex-wrap gap-1 bg-stone-200/90 p-1 rounded-xl border border-stone-300 select-none text-xs">
-            <button
-              onClick={() => setActiveFilter('all')}
-              className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
-                activeFilter === 'all'
-                  ? 'bg-emerald-900 text-white shadow-xs'
-                  : 'text-stone-700 hover:text-stone-950'
-              }`}
-            >
-              {language === 'mr' ? 'सर्व (६)' : 'All (6)'}
-            </button>
-            <button
-              onClick={() => setActiveFilter('education')}
-              className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
-                activeFilter === 'education'
-                  ? 'bg-emerald-800 text-white shadow-xs'
-                  : 'text-stone-700 hover:text-stone-950'
-              }`}
-            >
-              {language === 'mr' ? 'शिक्षण' : 'Education'}
-            </button>
-            <button
-              onClick={() => setActiveFilter('research')}
-              className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
-                activeFilter === 'research'
-                  ? 'bg-amber-700 text-white shadow-xs'
-                  : 'text-stone-700 hover:text-stone-950'
-              }`}
-            >
-              {language === 'mr' ? 'संशोधन' : 'Research'}
-            </button>
-            <button
-              onClick={() => setActiveFilter('extension')}
-              className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
-                activeFilter === 'extension'
-                  ? 'bg-rose-700 text-white shadow-xs'
-                  : 'text-stone-700 hover:text-stone-950'
-              }`}
-            >
-              {language === 'mr' ? 'विस्तार' : 'Extension'}
-            </button>
-          </div>
+        {/* Clean Section Header */}
+        <div className="pb-3 border-b border-stone-300">
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-1">
+            {language === 'mr' ? 'मफुकृवि राहुरी: एक दृष्टिक्षेप' : 'MPKV Rahuri at a Glance'}
+          </span>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            {language === 'mr' ? 'प्रमुख शक्तिस्थळे व कार्यक्षेत्र' : 'Core Institutional Pillars'}
+          </h2>
         </div>
 
         {/* Symmetrical 3-Column Hub: Left Cards | Center "MPKV Rahuri at a Glance" | Right Cards */}
@@ -293,11 +233,7 @@ export const UniversityBentoGrid: React.FC = () => {
           </div>
 
           {/* CENTER SHOWCASE: MPKV Rahuri at a Glance */}
-          <div
-            className={`${
-              rightCards.length > 0 ? 'lg:col-span-4' : 'lg:col-span-8'
-            } flex flex-col rounded-2xl overflow-hidden bg-gradient-to-br from-[#042f1e] via-[#064e3b] to-[#0a5c44] text-white border border-emerald-700/80 shadow-md`}
-          >
+          <div className="lg:col-span-4 flex flex-col rounded-2xl overflow-hidden bg-gradient-to-br from-[#042f1e] via-[#064e3b] to-[#0a5c44] text-white border border-emerald-700/80 shadow-md">
             {/* Campus Administrative Landmark Photo */}
             <div className="relative w-full h-36 sm:h-40 overflow-hidden bg-emerald-950 shrink-0">
               <img
@@ -321,8 +257,8 @@ export const UniversityBentoGrid: React.FC = () => {
                 </h3>
                 <p className="text-xs sm:text-[13px] text-emerald-100/90 leading-relaxed">
                   {language === 'mr'
-                    ? '१९६८ मध्ये स्थापित मफुकृवि राहुरी हे राज्याच्या ३८% भौगोलिक क्षेत्रात (१० जिल्हे, ५ हवामान विभाग) शिक्षण, पीक संशोधन व शेतकरी विस्तार सेवा देणारे ‘अ’ श्रेणीचे अग्रगण्य विद्यापीठ आहे.'
-                    : 'Established in 1968 and accredited ICAR “A” Grade, MPKV Rahuri serves 38% of Maharashtra across 10 districts and 5 agro-climatic zones through integrated education, research, and extension.'}
+                    ? '१९६९ मध्ये स्थापित मफुकृवि राहुरी हे राज्याच्या ३८% भौगोलिक क्षेत्रात (१० जिल्हे, ५ हवामान विभाग) शिक्षण, पीक संशोधन व शेतकरी विस्तार सेवा देणारे ‘अ’ श्रेणीचे अग्रगण्य विद्यापीठ आहे.'
+                    : 'Established in 1969 and accredited ICAR “A” Grade, MPKV Rahuri serves 38% of Maharashtra across 10 districts and 5 agro-climatic zones through integrated education, research, and extension.'}
                 </p>
               </div>
 
@@ -363,11 +299,9 @@ export const UniversityBentoGrid: React.FC = () => {
           </div>
 
           {/* RIGHT COLUMN: Balanced Pillar Cards */}
-          {rightCards.length > 0 && (
-            <div className="lg:col-span-4 flex flex-col gap-3.5">
-              {rightCards.map(renderPillarCard)}
-            </div>
-          )}
+          <div className="lg:col-span-4 flex flex-col gap-3.5">
+            {rightCards.map(renderPillarCard)}
+          </div>
         </div>
       </div>
     </section>

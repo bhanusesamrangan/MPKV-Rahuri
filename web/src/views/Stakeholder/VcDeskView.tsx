@@ -118,7 +118,7 @@ export const VcDeskView: React.FC<VcDeskViewProps> = ({ pageData, defaultTab = '
               </div>
 
               <div className="space-y-2.5">
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-[1.45]">
                   {getBilingual(pageData?.hero?.title)}
                 </h1>
                 <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-3xl">

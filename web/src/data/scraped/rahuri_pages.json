@@ -29,8 +29,8 @@
         "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी"
       },
       "subheadline": {
-        "en": "The Premier Agricultural University in Western Maharashtra (Established 1968)",
-        "mr": "पश्चिम महाराष्ट्रातील अग्रगण्य राज्य कृषि विद्यापीठ (स्थापना १९६८)"
+        "en": "The Premier Agricultural University in Western Maharashtra (Established 1969)",
+        "mr": "पश्चिम महाराष्ट्रातील अग्रगण्य राज्य कृषि विद्यापीठ (स्थापना १९६९)"
       },
       "badge": {
         "en": "ICAR 'A' Grade Accredited",
@@ -43,7 +43,7 @@
         "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी हे महाराष्ट्रातील एक अग्रणी कृषि विद्यापीठ आहे जे शिक्षण , संशोधन आणि विस्तार शिक्षणाद्वारे शेतकऱ्यांना सेवा देते. महाराष्ट्र कृषि विद्यापीठ (कृषि विद्यापीठ) अधिनियम , 1967 अन्वये सुरुवातीला संपुर्ण महराष्ट्र राज्यासाठी महाराष्ट्र कृषि विद्यापीठाची स्थापना केली गेली आणि मार्च, 1968 मध्ये मुंबई येथे त्याचे कार्यालय सुरु झाले."
       },
       "p2": {
-        "en": "The office was shifted to College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahilyanagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer 'Mahatma Jyotiba Phule'.",
+        "en": "The office was shifted to Government College of Agriculture, Pune in 1969. Later on in 1972, four agricultural universities were established in Maharashtra. Mahatma Phule Krishi Vidyapeeth, Rahuri is one of them established in 1969 for the western Maharashtra having jurisdiction spread over 10 districts viz. Jalgaon, Nandurbar, Dhule, Nashik, Ahilyanagar,Pune, Solapur, Satara, Sangli and Kolhapur. The University is named after the great social reformer 'Mahatma Jyotiba Phule'.",
         "mr": "सन्न 1969 मध्ये पुणे येथील कृषि महाविद्यालयात हे कार्यालय हलविण्यात आले. नंतर , सन 1972 मध्ये महाराष्ट्रात चार कृषि विद्यापीठे स्थापन झाली. सन 1969 मध्ये स्थापन झालेले महात्मा फुले कृषि विद्यापीठ, राहुरी हे त्यापौकी एक आहे. या विद्यापीठाचे कार्यक्षेत्र जळगाव, नंदुरबार , धुळे, नाशिक , अहिल्यानगर , पुणे, सोलापूर, सातारा, सांगली आणि कोल्हापूर या 10 जिल्हयामध्ये पसरलेले आहे. महान समाज सुधारक 'महात्मा ज्योतिबा फुले' यांचे नाव या विद्यापीठास देण्यात आले."
       },
       "mandate": {
@@ -113,7 +113,7 @@
     },
     "content": {
       "address": {
-        "en": "Welcome to Mahatma Phule Krishi Vidyapeeth, Rahuri. Our central campus at Rahuri is committed to driving agricultural excellence through cutting-edge education, climate-resilient research, and proactive extension services. With our dedicated Post Graduate Institute (PGI) and Dr. Annasaheb Shinde College of Agricultural Engineering and Technology, we prepare students to lead the second Green Revolution with digital technologies, drone applications, and sustainable farming systems.",
+        "en": "Welcome to Mahatma Phule Krishi Vidyapeeth, Rahuri. Our central campus at Rahuri is committed to driving agricultural excellence through cutting-edge education, climate-resilient research, and proactive extension services. With our dedicated Post Graduate Institute (PGI) and Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri, we prepare students to lead the second Green Revolution with digital technologies, drone applications, and sustainable farming systems.",
         "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरीच्या अधिकृत संकेतस्थळावर आपले सहर्ष स्वागत. राहुरी येथील मध्यवर्ती परिसर आधुनिक शिक्षण, हवामान अनुकूल संशोधन आणि तंत्रज्ञान विस्ताराद्वारे शेतकऱ्यांची आर्थिक समृद्धी साधण्यासाठी निरंतर कार्यरत आहे. पदव्युत्तर महाविद्यालय (PGI) आणि डॉ. अ.शि. कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालयाच्या माध्यमातून आम्ही विद्यार्थ्यांना कृषी तंत्रज्ञानातील अत्याधुनिक संशोधनासाठी सक्षम बनवत आहोत."
       }
     }
@@ -123,12 +123,12 @@
     "templateKey": "HeroFeaturesTimelineLayout",
     "isPrimary": false,
     "title": {
-      "en": "Dr. Annasaheb Shinde College of Agricultural Engineering & Technology, Rahuri",
+      "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
       "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी"
     },
     "hero": {
       "headline": {
-        "en": "Dr. A.S. College of Agricultural Engineering & Technology",
+        "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
         "mr": "डॉ. अ. शि. कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय"
       },
       "subheadline": {
@@ -174,13 +174,13 @@
     "templateKey": "ContentWithTabs",
     "isPrimary": false,
     "title": {
-      "en": "Post Graduate Institute (PGI), Rahuri",
+      "en": "Government Post Graduate Institute, Rahuri",
       "mr": "पदव्युत्तर महाविद्यालय, मफुकृवि, राहुरी"
     },
     "hero": {
       "headline": {
-        "en": "Post Graduate Institute (PGI), Central Campus, Rahuri",
-        "mr": "पदव्युत्तर महाविद्यालय, मध्यवर्ती परिसर, राहुरी"
+        "en": "Government Post Graduate Institute, Rahuri",
+        "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
       },
       "subheadline": {
         "en": "Centre of Advanced Master's and Doctoral Studies in Agriculture",

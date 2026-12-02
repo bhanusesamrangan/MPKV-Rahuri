@@ -246,7 +246,7 @@ export const EducationHero: React.FC<EducationHeroProps> = ({
 
       <div className="w-full max-w-[1720px] mx-auto relative z-10 space-y-2">
         {/* Main Title */}
-        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white max-w-4xl leading-tight">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white max-w-4xl leading-[1.45]">
           {titleText}
         </h1>
 

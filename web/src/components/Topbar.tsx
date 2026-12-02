@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAccessibility, ContrastMode } from '@/context/AccessibilityContext';
-import { AudioCenterModal } from './AudioCenterModal';
+import { AudioCenterModal, AudioTab } from './AudioCenterModal';
 import { SearchAutocomplete } from './SearchAutocomplete';
 
 export const Topbar: React.FC = () => {
@@ -38,7 +38,7 @@ export const Topbar: React.FC = () => {
   const [panelOpen, setPanelOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [isAudioModalOpen, setIsAudioModalOpen] = useState(false);
-  const [activeAudioTab, setActiveAudioTab] = useState<'rajya' | 'uni' | 'icar' | 'radio'>('rajya');
+  const [activeAudioTab, setActiveAudioTab] = useState<AudioTab>('anthem');
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -70,7 +70,7 @@ export const Topbar: React.FC = () => {
     };
   }, [panelOpen]);
 
-  const openAudioModal = (tab: 'rajya' | 'uni' | 'icar' | 'radio') => {
+  const openAudioModal = (tab: AudioTab) => {
     setActiveAudioTab(tab);
     setIsAudioModalOpen(true);
   };
@@ -114,6 +114,16 @@ export const Topbar: React.FC = () => {
                 <ExternalLink className="w-3 h-3 text-amber-600" />
                 <span>{language === 'mr' ? 'प्राध्यापक माहिती पोर्टल' : 'Faculty (IRINS)'}</span>
               </a>
+              <span className="text-slate-300">|</span>
+
+              <button
+                onClick={() => openAudioModal('anthem')}
+                className="hover:text-slate-900 text-slate-600 transition-colors inline-flex items-center gap-1 font-medium text-[11px]"
+                title="National Anthem of India"
+              >
+                <Music className="w-3 h-3 text-orange-600" />
+                <span>{language === 'mr' ? 'राष्ट्रगीत' : 'National Anthem'}</span>
+              </button>
               <span className="text-slate-300">|</span>
 
               <button

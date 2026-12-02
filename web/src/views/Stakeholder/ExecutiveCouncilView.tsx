@@ -109,7 +109,7 @@ export const ExecutiveCouncilView: React.FC<ExecutiveCouncilViewProps> = ({ page
             </div>
 
             <div className="space-y-2">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-serif leading-[1.45]">
                 {getBilingual(heroData?.title)}
               </h1>
               <p className="text-sm sm:text-base text-emerald-100/90 font-medium leading-relaxed max-w-3xl">

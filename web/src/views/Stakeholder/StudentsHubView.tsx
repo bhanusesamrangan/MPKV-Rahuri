@@ -180,7 +180,7 @@ export const StudentsHubView: React.FC<StudentsHubViewProps> = ({ pageData }) =>
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-4xl">
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-[1.45]">
                 {language === 'mr'
                   ? 'विद्यार्थी कक्ष: शिक्षण, वसतिगृह, शिष्यवृत्ती व क्रीडा सुविधा'
                   : 'Empowering Student Success, Campus Life & Welfare'}

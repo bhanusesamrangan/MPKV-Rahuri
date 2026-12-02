@@ -290,11 +290,11 @@ export const ExtensionAtAGlanceView: React.FC<ExtensionAtAGlanceViewProps> = () 
                 </h4>
                 <p className="text-xs text-stone-900 leading-relaxed font-medium">
                   {language === 'mr'
-                    ? 'पीक समस्या, हवामान सल्ला, बियाणे उपलब्धता व रोग नियंत्रणासाठी टोल-फ्री क्रमांकावर थेट संपर्क साधा.'
-                    : 'Call toll-free for immediate agricultural guidance on crop pest management, seeds, weather, and technology.'}
+                    ? 'पीक समस्या, हवामान सल्ला, बियाणे उपलब्धता व रोग नियंत्रणासाठी अ‍ॅटिक हेल्पलाइनवर थेट संपर्क साधा.'
+                    : 'Call ATIC helpline for immediate agricultural guidance on crop pest management, seeds, weather, and technology.'}
                 </p>
                 <div className="text-xl sm:text-2xl font-black font-serif tracking-tight pt-1">
-                  1800 233 3235 / 02426-243861
+                  02426-243861
                 </div>
               </div>
 

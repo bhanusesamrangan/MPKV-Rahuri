@@ -180,7 +180,7 @@ export const FarmerServicesRibbon: React.FC<FarmerServicesRibbonProps> = ({ cale
     {
       id: 'implements',
       title: language === 'mr' ? 'शेतीची औजारे व यंत्रे' : 'Farm Implements & Machinery',
-      subtitle: language === 'mr' ? 'ट्रॅक्टर व बैलचलित अवजारे साठा' : 'Tractor, bullock & power implements',
+      subtitle: language === 'mr' ? 'ट्रॅक्टर, बैलचलित, पॉवर आणि हस्तचलित अवजारे' : 'Tractor, Bullock, Power and Manually Operated tools',
       image: '/media/images/farmer-cards/implements.jpg',
       imageAlt: 'Tractor-operated MPKV sugarcane shredder implement in Western Maharashtra black soil field',
       imagePosition: 'object-center',
@@ -194,7 +194,7 @@ export const FarmerServicesRibbon: React.FC<FarmerServicesRibbonProps> = ({ cale
     },
     {
       id: 'seeds',
-      title: language === 'mr' ? 'प्रमाणित बियाणे साठा' : 'Certified Seed Stock',
+      title: language === 'mr' ? 'बियाणे साठा' : 'Seed Stock',
       subtitle: language === 'mr' ? 'तृणधान्ये, कडधान्ये व गळीत धान्ये' : 'Cereal, pulse & oilseed varieties',
       image: '/media/images/farmer-cards/seeds.jpg',
       imageAlt: 'Certified MPKV Rahuri wheat, sorghum and chickpea breeder seed sacks by research plots',
@@ -209,7 +209,7 @@ export const FarmerServicesRibbon: React.FC<FarmerServicesRibbonProps> = ({ cale
     },
     {
       id: 'nursery',
-      title: language === 'mr' ? 'रोपे व कलमे उपलब्धता' : 'Fruit Grafts & Nursery Stock',
+      title: language === 'mr' ? 'रोपे व कलमे उपलब्धता' : 'Fruit Grafts & Nurseries',
       subtitle: language === 'mr' ? 'मध्यवर्ती रोपवाटिका कलमे' : 'Certified saplings & fruit crops',
       image: '/media/images/farmer-cards/nursery.jpg',
       imageAlt: 'MPKV Rahuri shade-net nursery with Phule Bhagwa pomegranate and Kesar mango saplings',
@@ -413,9 +413,9 @@ export const FarmerServicesRibbon: React.FC<FarmerServicesRibbonProps> = ({ cale
             {/* Farmer Image Container - Flexes cleanly to match right cards section height */}
             <div className="relative w-full h-[220px] sm:h-[250px] lg:h-auto lg:flex-1 lg:min-h-[160px] overflow-hidden bg-stone-100">
               <img
-                src="/media/images/indian_farmer_digital_mobile.jpg"
-                alt="Indian farmer standing in his lush farm using MPKV mobile digital facilities"
-                className="w-full h-full lg:absolute lg:inset-0 object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                src="/media/images/mpkv_farmer_digital_mobile.jpg"
+                alt="Maharashtrian farmer standing in his lush green farm with agricultural drone using MPKV mobile digital facilities"
+                className="w-full h-full lg:absolute lg:inset-0 object-cover object-[50%_25%] group-hover:scale-105 transition-transform duration-700"
               />
             </div>
 

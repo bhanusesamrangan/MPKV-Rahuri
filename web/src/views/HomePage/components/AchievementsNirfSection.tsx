@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import {
   Award,
@@ -690,9 +691,18 @@ export const AchievementsNirfSection: React.FC = () => {
                     ? 'अधिकृत राष्ट्रीय सन्मान व अधिस्वीकृती · भा.कृ.अनु.प. (ICAR) व पीपीव्ही-एफआरए (भारत सरकार)'
                     : 'Official Accreditations & Honours · ICAR & PPV-FRA, Govt. of India'}
                 </span>
-                <span className="text-[11px] text-amber-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
-                  {language === 'mr' ? 'तपशील पाहण्यासाठी कार्डवर क्लिक करा' : 'Click any card to view full details'}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] text-amber-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+                    {language === 'mr' ? 'तपशील पाहण्यासाठी कार्डवर क्लिक करा' : 'Click any card to view full details'}
+                  </span>
+                  <Link
+                    href="/national-honours-awards"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3 py-1 rounded-full shadow-xs transition-colors"
+                  >
+                    <span>{language === 'mr' ? 'राष्ट्रीय सन्मान पान पहा' : 'View National Honours Page'}</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
 
             </div>
@@ -819,6 +829,21 @@ export const AchievementsNirfSection: React.FC = () => {
                 </div>
               );
             })}
+          </div>
+
+          <div className="pt-2 flex justify-center">
+            <Link
+              href={activeCategory === 'all' ? '/national-honours-awards' : `/national-honours-awards?category=${activeCategory}`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all group"
+            >
+              <Trophy className="w-4 h-4 text-amber-300" />
+              <span>
+                {language === 'mr'
+                  ? 'संपूर्ण राष्ट्रीय सन्मान व पुरस्कार पान पहा'
+                  : 'Explore Full National Honours & Awards Page'}
+              </span>
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
           </div>
         </div>
 

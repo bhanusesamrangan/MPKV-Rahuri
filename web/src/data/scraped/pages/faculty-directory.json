@@ -125,8 +125,8 @@
           },
           {
             "text": {
-              "en": "Post Graduate Institute (PGI), Rahuri",
-              "mr": "पदव्युत्तर संस्था (PGI), राहुरी"
+              "en": "Government Post Graduate Institute, Rahuri",
+              "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
             }
           },
           {
@@ -157,7 +157,7 @@
           },
           {
             "text": {
-              "en": "College of Agriculture, Pune",
+              "en": "Government College of Agriculture, Pune",
               "mr": "कृषि महाविद्यालय, पुणे"
             }
           },
@@ -189,7 +189,7 @@
           },
           {
             "text": {
-              "en": "Dr. Annasaheb Shinde CAET, Rahuri",
+              "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
               "mr": "डॉ. अ.शि. कृषि अभियांत्रिकी महाविद्यालय, राहुरी"
             }
           },
@@ -221,7 +221,7 @@
           },
           {
             "text": {
-              "en": "R.C.S.M. College of Agriculture, Kolhapur",
+              "en": "Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur",
               "mr": "रा.छ.शा.म. कृषि महाविद्यालय, कोल्हापूर"
             }
           },
@@ -253,7 +253,7 @@
           },
           {
             "text": {
-              "en": "College of Agriculture, Dhule",
+              "en": "Government College of Agriculture, Dhule",
               "mr": "कृषि महाविद्यालय, धुळे"
             }
           },
@@ -831,7 +831,7 @@
   ],
   "totalFacultyCount": 22,
   "collegeInfo": {
-    "en": "Dr. Annasaheb Shinde College of Agricultural Engineering & Technology (AICTE Accredited)",
+    "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri (AICTE Accredited)",
     "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय (एआयसीटीई मान्यताप्राप्त)"
   }
 }

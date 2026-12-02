@@ -48,7 +48,7 @@ export const ResearchRecommendationsView: React.FC<ResearchRecommendationsViewPr
 
       <ResearchHero
         theme="recommendations"
-        badge={{ en: '1,577+ Joint AGRESCO Recommendations', mr: '१,५७७+ संयुक्त अग्रेस्को शिफारसी' }}
+        badge={{ en: '1,907+ Joint AGRESCO Recommendations', mr: '१,९०७+ संयुक्त अग्रेस्को शिफारसी' }}
         title={{
           en: 'Agro Recommendations — Joint AGRESCO Package of Practices',
           mr: 'कृषी शिफारसी — संयुक्त अग्रेस्को अधिकृत तंत्रज्ञान शिफारसी'
@@ -58,7 +58,7 @@ export const ResearchRecommendationsView: React.FC<ResearchRecommendationsViewPr
           mr: 'संयुक्त अग्रेस्को बैठकीत शास्त्रोक्त चाचण्यांनंतर मंजूर केलेल्या पीक लागवड, खत-पाणी व्यवस्थापन, कीड नियंत्रण व कृषी अवजारांविषयी अधिकृत शिफारसी.'
         }}
         quickChips={[
-          { label: language === 'mr' ? '१,५७७+ एकूण शिफारसी' : '1,577+ Recommendations', icon: CheckCircle2 },
+          { label: language === 'mr' ? '१,९०७+ एकूण शिफारसी' : '1,907+ Recommendations', icon: CheckCircle2 },
           { label: language === 'mr' ? '२०२२ ते २०२६ वार्षिक संग्रह' : '2022–2026 Annual Archives', icon: Calendar },
           { label: language === 'mr' ? '३४ अधिकृत PDF पुस्तिका' : '34 Official PDF Manuals', icon: Sprout }
         ]}
@@ -221,7 +221,6 @@ export const ResearchRecommendationsView: React.FC<ResearchRecommendationsViewPr
                 >
                   <thead>
                     <tr className="border-b-2 border-stone-300 bg-stone-100/90 text-stone-900">
-                      <th className="py-3.5 px-4 font-bold uppercase w-16 text-center">{language === 'mr' ? 'अ.क्र.' : 'Sr.'}</th>
                       <th className="py-3.5 px-4 font-bold uppercase">{language === 'mr' ? 'पीक / विषय' : 'Crop / Discipline'}</th>
                       <th className="py-3.5 px-4 font-bold uppercase text-center w-44">{language === 'mr' ? 'मराठी आवृत्ती' : 'Marathi File'}</th>
                       <th className="py-3.5 px-4 font-bold uppercase text-center w-44">{language === 'mr' ? 'इंग्रजी आवृत्ती' : 'English File'}</th>
@@ -230,11 +229,11 @@ export const ResearchRecommendationsView: React.FC<ResearchRecommendationsViewPr
                   <tbody className="divide-y divide-stone-200 font-medium text-stone-800">
                     {filteredCrops.map((c) => (
                       <tr key={c.sr} className="hover:bg-cyan-50/30 transition-colors">
-                        <td className="py-3.5 px-4 font-bold text-stone-600 text-center whitespace-nowrap">
-                          {c.sr}
-                        </td>
                         <td className="py-3.5 px-4 font-semibold text-slate-900">
-                          {language === 'mr' ? c.titleMr : c.titleEn}
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
+                            <span>{language === 'mr' ? c.titleMr : c.titleEn}</span>
+                          </div>
                         </td>
                         <td className="py-3.5 px-4 text-center whitespace-nowrap">
                           {c.mrPdf ? (

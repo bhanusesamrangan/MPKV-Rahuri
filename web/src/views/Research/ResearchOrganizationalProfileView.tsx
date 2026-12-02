@@ -65,7 +65,7 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
       titleEn: '2. Natural Resource Management & Water Technology',
       titleMr: '२. नैसर्गिक साधनसंपत्ती व जल तंत्रज्ञान विभाग',
       icon: Compass,
-      color: 'bg-blue-50 text-blue-950 border-blue-300',
+      color: 'bg-orange-50 text-orange-950 border-orange-300',
       descEn: 'Dryland farming technology, watershed management, soil health conservation, micro-irrigation scheduling, and agro-meteorological advisories.',
       descMr: 'कोरडवाहू शेती तंत्रज्ञान, पाणलोट क्षेत्र विकास, मृदा आरोग्य संवर्धन, ठिबक व तुषार सिंचन व्यवस्थापन आणि हवामान सल्ला.'
     },
@@ -159,8 +159,8 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-100 text-blue-950 border border-blue-300 text-xs font-bold uppercase tracking-wider mb-1">
-                <FolderTree className="w-3.5 h-3.5 text-blue-700" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+                <FolderTree className="w-3.5 h-3.5 text-orange-700" />
                 <span>{language === 'mr' ? 'प्रशासकीय उतरंड व ट्री व्ह्यू' : 'Administrative Flow & Tree View'}</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -175,7 +175,7 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
                 onClick={() => setTreeViewMode('visual')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                   treeViewMode === 'visual'
-                    ? 'bg-blue-900 text-white shadow-xs'
+                    ? 'bg-orange-600 text-white shadow-xs'
                     : 'text-stone-600 hover:text-slate-900'
                 }`}
               >
@@ -188,7 +188,7 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
                 onClick={() => setTreeViewMode('tiers')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                   treeViewMode === 'tiers'
-                    ? 'bg-blue-900 text-white shadow-xs'
+                    ? 'bg-orange-600 text-white shadow-xs'
                     : 'text-stone-600 hover:text-slate-900'
                 }`}
               >
@@ -206,14 +206,14 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
               {hierarchyLevels.map((lvl, idx) => (
                 <div
                   key={idx}
-                  className="p-4 sm:p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-blue-300 transition-colors"
+                  className="p-4 sm:p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-amber-300 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-blue-900 text-amber-300 font-bold flex items-center justify-center shrink-0 text-sm">
+                    <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-950 border border-orange-300 font-bold flex items-center justify-center shrink-0 text-sm">
                       {idx + 1}
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700">
                         {language === 'mr' ? lvl.levelMr : lvl.levelEn}
                       </span>
                       <h3 className="text-base sm:text-lg font-bold text-slate-900 font-serif">
@@ -254,7 +254,7 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
               </div>
 
               <div>
-                <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-950 border border-blue-300">
+                <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300">
                   {language === 'mr' ? leadership.role.mr : leadership.role.en}
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5 font-serif">
@@ -267,17 +267,17 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
 
               <div className="space-y-2 text-xs text-stone-700 font-medium w-full pt-1">
                 <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-orange-700 shrink-0" />
                   <span>{leadership.phone}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-blue-700 shrink-0" />
-                  <a href={`mailto:${leadership.email}`} className="text-blue-800 hover:underline">
+                  <Mail className="w-3.5 h-3.5 text-orange-700 shrink-0" />
+                  <a href={`mailto:${leadership.email}`} className="text-orange-800 hover:underline">
                     {leadership.email}
                   </a>
                 </div>
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-blue-700 shrink-0 mt-0.5" />
+                  <MapPin className="w-3.5 h-3.5 text-orange-700 shrink-0 mt-0.5" />
                   <span className="text-stone-600">
                     {language === 'mr' ? leadership.address.mr : leadership.address.en}
                   </span>
@@ -292,14 +292,14 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
                 <span>{language === 'mr' ? 'संशोधन संचालकांचे मनोगत' : 'Director’s Desk & Strategic Mandate'}</span>
               </div>
 
-              <blockquote className="text-sm sm:text-base text-slate-800 leading-relaxed font-serif italic border-l-4 border-blue-700 pl-4 bg-stone-50/60 py-3 rounded-r-2xl">
+              <blockquote className="text-sm sm:text-base text-slate-800 leading-relaxed font-serif italic border-l-4 border-orange-500 pl-4 bg-amber-50/40 py-3 rounded-r-2xl">
                 “{language === 'mr' ? leadership.messageMr : leadership.messageEn}”
               </blockquote>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200">
-                  <div className="text-xs font-bold text-blue-950 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-700" />
+                <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                  <div className="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-orange-700" />
                     <span>{language === 'mr' ? 'वैधानिक जबाबदारी' : 'Statutory Jurisdiction'}</span>
                   </div>
                   <p className="text-xs text-stone-600 mt-1 leading-relaxed">

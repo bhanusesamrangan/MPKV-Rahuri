@@ -842,14 +842,14 @@ export const ExtensionPublicationsView: React.FC<ExtensionPublicationsViewProps>
 
   return (
     <div className="w-full bg-[#fbfbfa] min-h-screen text-slate-800">
-      <ExtensionBreadcrumb currentPageTitle={{ en: 'Publications & Krishidarshani', mr: 'विस्तार प्रकाशने व कृषिदर्शनी' }} />
+      <ExtensionBreadcrumb currentPageTitle={{ en: 'Publications', mr: 'प्रकाशने' }} />
 
       <ExtensionHero
         theme="publications"
         badge={{ en: 'Official University Publications', mr: 'विद्यापीठ अधिकृत कृषी प्रकाशने' }}
         title={{
-          en: 'Extension Publications & Krishidarshani',
-          mr: 'विस्तार प्रकाशने व कृषिदर्शनी'
+          en: 'Publications',
+          mr: 'प्रकाशने'
         }}
         subtitle={{
           en: 'Authentic agricultural knowledge bank featuring quarterly Shree Sugi, annual Krishidarshani diaries, research bulletins, monthly E-Varta, and university reports.',
@@ -964,7 +964,7 @@ export const ExtensionPublicationsView: React.FC<ExtensionPublicationsViewProps>
                 { id: 'all', labelEn: 'All Documents', labelMr: 'सर्व प्रकाशने' },
                 { id: 'krishidarshani', labelEn: 'Krishidarshani', labelMr: 'कृषिदर्शनी' },
                 { id: 'sugi', labelEn: 'Shree Sugi', labelMr: 'श्री सुगी' },
-                { id: 'bulletins', labelEn: 'Crop Guides', labelMr: 'विस्तार पुस्तिका' },
+                { id: 'bulletins', labelEn: 'Publication', labelMr: 'विस्तार पुस्तिका' },
                 { id: 'evarta', labelEn: 'E-Varta', labelMr: 'मफुकृवि ई-वार्ता' },
                 { id: 'annual', labelEn: 'Annual Reports', labelMr: 'वार्षिक अहवाल' }
               ].map((cat) => (

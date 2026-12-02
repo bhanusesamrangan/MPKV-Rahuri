@@ -154,14 +154,14 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
                 {isEngg
-                  ? (language === 'mr' ? 'डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी' : 'Dr. Annasaheb Shinde College of Agril. Engineering & Technology')
+                  ? (language === 'mr' ? 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी' : 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri')
                   : (language === 'mr' ? 'कृषि विज्ञान विद्याशाखेची ११ प्रमुख शैक्षणिक दालने' : '11 Foundational Academic Departments in Agriculture')}
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                 {isEngg
                   ? (language === 'mr'
                       ? 'महाराष्ट्रातील पहिल्या कृषि अभियांत्रिकी महाविद्यालयाची स्थापना १९६९ मध्ये राहुरी येथे झाली. येथे बी.टेक., एम.टेक. व पीएच.डी. चे उच्च शिक्षण, राष्ट्रीय ट्रॅक्टर चाचणी केंद्र आणि जीआयएस लॅब कार्यरत आहे.'
-                      : 'Established in 1969, Dr. ASCAET Rahuri is the pioneer agricultural engineering institution in Western India, featuring tractor testing accreditation, precision hydraulics, and solar energy research.')
+                      : 'Established in 1969, Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri is the pioneer agricultural engineering institution in Western India, featuring tractor testing accreditation, precision hydraulics, and solar energy research.')
                   : (language === 'mr'
                       ? 'मफुकृवि च्या कृषि विज्ञान शाखेत ११ मूलभूत विभाग कार्यरत असून ते पदवी, पदव्युत्तर व आचार्य पदवी स्तरावर उच्च दर्जाचे अध्यापन आणि प्रायोगिक संशोधन करतात.'
                       : 'The Faculty of Agricultural Science coordinates 11 major teaching and research departments delivering ICAR VI Deans Committee aligned UG, PG, and Doctoral degrees.')}

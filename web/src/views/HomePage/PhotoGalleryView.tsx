@@ -234,7 +234,7 @@ export const PhotoGalleryView: React.FC<PhotoGalleryViewProps> = ({ pageData }) 
               <Camera className="w-3.5 h-3.5" />
               <span>{isMr ? 'अधिकृत छायाचित्र संग्रहालय' : 'Official Visual Chronicle'}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-[1.45]">
               {isMr
                 ? 'विद्यापीठ कार्यक्रम व परिसर छायाचित्र दालन'
                 : 'MPKV Rahuri Event & Campus Photo Gallery'}

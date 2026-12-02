@@ -64,7 +64,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ pageData }
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
                 <span>{language === 'mr' ? 'GIGW ३.० व डिजिटल इंडिया प्रमाणित' : 'GIGW 3.0 & Digital India Compliant'}</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight font-serif">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight font-serif leading-[1.45]">
                 {language === 'mr' ? 'वेबसाइट वापर नियमावली, गोपनीयता धोरण व नागरिकांची सनद' : 'Website Policies, Terms of Use & Citizens Charter'}
               </h1>
               <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">

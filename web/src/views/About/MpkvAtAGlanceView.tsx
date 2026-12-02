@@ -124,7 +124,7 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
       climate: { en: 'Moderate rainfall (750-1000 mm), assured irrigation through canals, dams and wells', mr: 'मध्यम पाऊस (७५०-१००० मिमी), कालवे, धरणे व विहिरींद्वारे खात्रीशीर सिंचन सुविधा' },
       soils: { en: 'Medium to deep fertile alluvial black soils along major river basins', mr: 'नद्यांच्या खोऱ्यातील गाळाची मध्यम ते खोल अतिशय सुपीक काळी जमीन' },
       crops: { en: 'Sugarcane, Wheat, Soybean, Vegetables, Grapes, Pomegranate, Banana, Floriculture', mr: 'ऊस, गहू, सोयाबीन, भाजीपाला पिके, द्राक्षे, डाळिंब, केळी, फूलशेती' },
-      keyStation: { en: 'Central Campus Rahuri & College of Agriculture, Pune', mr: 'मध्यवर्ती परिसर राहुरी व कृषी महाविद्यालय, पुणे' },
+      keyStation: { en: 'Central Campus Rahuri & Government College of Agriculture, Pune', mr: 'मध्यवर्ती परिसर राहुरी व शासकीय कृषि महाविद्यालय, पुणे' },
       badgeColor: 'bg-emerald-100 text-emerald-950 border-emerald-300'
     },
     {
@@ -178,8 +178,8 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
           mr: '७ घटक कृषी विज्ञान महाविद्यालये (पुणे, कोल्हापूर, धुळे, नंदुरबार, कराड, मुक्ताईनगर, हळगाव).'
         },
         {
-          en: 'AICTE Accredited Dr. Annasaheb Shinde College of Agricultural Engineering & Technology, Rahuri and College of Horticulture, Pune.',
-          mr: 'एआयसीटीई (AICTE) मान्यताप्राप्त डॉ. अण्णासाहेब शिंदे कृषी अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी आणि उद्यानविद्या महाविद्यालय, पुणे.'
+          en: 'AICTE Accredited Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri and Government College of Horticulture, Pune.',
+          mr: 'एआयसीटीई (AICTE) मान्यताप्राप्त डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी आणि शासकीय उद्यानविद्या महाविद्यालय, पुणे.'
         },
         {
           en: '63 Affiliated Colleges governed academically across agriculture, engineering, food technology, biotechnology, and agri-business management.',
@@ -190,8 +190,8 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
           mr: 'पदवी स्तरावर सर्व विद्याशाखा मिळून एकूण ५,५७४ विद्यार्थ्यांची वार्षिक प्रवेश क्षमता.'
         },
         {
-          en: 'Post Graduate Institute (PGI) at Central Campus Rahuri with PG & Ph.D. wings at Pune, Kolhapur, and Dhule (Combined Intake: 375).',
-          mr: 'राहुरी मुख्य संकुलातील पदव्युत्तर संस्था (PGI) तसेच पुणे, कोल्हापूर व धुळे येथील पदव्युत्तर केंद्रे (एकूण प्रवेश क्षमता: ३७५).'
+          en: 'Government Post Graduate Institute, Rahuri at Central Campus with PG & Ph.D. wings at Pune, Kolhapur, and Dhule (Combined Intake: 375).',
+          mr: 'राहुरी मुख्य संकुलातील शासकीय पदव्युत्तर संस्था, राहुरी तसेच पुणे, कोल्हापूर व धुळे येथील पदव्युत्तर केंद्रे (एकूण प्रवेश क्षमता: ३७५).'
         },
         {
           en: 'World Bank-ICAR sponsored CAAST-CSAWM Centre of Excellence for Climate Smart Agriculture & Water Management.',
@@ -481,8 +481,8 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
       title: { en: 'AICRP on Mushroom - Best Centre in India Award', mr: 'अखिल भारतीय अळंबी संशोधन प्रकल्प - देशातील सर्वोत्तम केंद्र' },
       by: { en: 'ICAR - Directorate of Mushroom Research', mr: 'आयसीएआर - अळंबी संशोधन संचालनालय' },
       desc: {
-        en: 'Conferred upon the Mushroom Project at College of Agriculture, Pune for oyster and button mushroom spawn innovations.',
-        mr: 'कृषी महाविद्यालय, पुणे येथील अळंबी संशोधन प्रकल्पास उत्कृष्ट स्पॉन उत्पादन व शेतकरी प्रशिक्षणासाठी देशात प्रथम क्रमांक.'
+        en: 'Conferred upon the Mushroom Project at Government College of Agriculture, Pune for oyster and button mushroom spawn innovations.',
+        mr: 'शासकीय कृषि महाविद्यालय, पुणे येथील अळंबी संशोधन प्रकल्पास उत्कृष्ट स्पॉन उत्पादन व शेतकरी प्रशिक्षणासाठी देशात प्रथम क्रमांक.'
       },
       tag: 'Mushroom Technology'
     },
@@ -560,7 +560,7 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold tracking-wide uppercase">
                   <Sparkles className="w-3.5 h-3.5" />
-                  {language === 'mr' ? 'स्थापना : २९ मार्च १९६८ / १९६९' : 'Established 1969 · Krishi Vidyapeeth Act'}
+                  {language === 'mr' ? 'स्थापना : १९६९ · कृषी विद्यापीठ अधिनियम' : 'Established 1969 · Krishi Vidyapeeth Act'}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-xs font-semibold">
                   <Trophy className="w-3.5 h-3.5 text-amber-300" />
@@ -572,7 +572,7 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.45]">
                 {language === 'mr'
                   ? 'महात्मा फुले कृषि विद्यापीठ : एका दृष्टीक्षेपात'
                   : 'Mahatma Phule Krishi Vidyapeeth At a Glance'}
@@ -809,8 +809,8 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
                 </p>
                 <p>
                   {language === 'mr'
-                    ? 'महाराष्ट्र कृषी विद्यापीठ कायदा १९६७ अन्वये संपूर्ण महाराष्ट्र राज्यासाठी सुरुवातीला एकच महाराष्ट्र कृषी विद्यापीठ स्थापन करण्यात आले आणि २९ मार्च १९६८ रोजी मुंबई येथून त्याचे कामकाज सुरू झाले. सन १९६९ मध्ये हे कार्यालय कृषी महाविद्यालय, पुणे येथे हलविण्यात आले. त्यानंतर त्याच वर्षी दोन आणि १९७२ मध्ये आणखी दोन कृषी विद्यापीठे स्थापन करण्यात आली.'
-                    : 'In pursuance of the Maharashtra Agricultural University (Krishi Vidyapeeth) Act 1967, initially the Maharashtra Agricultural University was established for the entire state and started functioning from 29 March 1968 with its office at Mumbai. The office was shifted to College of Agriculture, Pune in 1969. Subsequently, specialized agricultural universities were established across different regions.'}
+                    ? 'महाराष्ट्र कृषी विद्यापीठ कायदा १९६७ अन्वये संपूर्ण महाराष्ट्र राज्यासाठी सुरुवातीला एकच महाराष्ट्र कृषी विद्यापीठ स्थापन करण्यात आले आणि २९ मार्च १९६८ रोजी मुंबई येथून त्याचे कामकाज सुरू झाले. सन १९६९ मध्ये हे कार्यालय शासकीय कृषि महाविद्यालय, पुणे येथे हलविण्यात आले. त्यानंतर त्याच वर्षी दोन आणि १९७२ मध्ये आणखी दोन कृषी विद्यापीठे स्थापन करण्यात आली.'
+                    : 'In pursuance of the Maharashtra Agricultural University (Krishi Vidyapeeth) Act 1967, initially the Maharashtra Agricultural University was established for the entire state and started functioning from 29 March 1968 with its office at Mumbai. The office was shifted to Government College of Agriculture, Pune in 1969. Subsequently, specialized agricultural universities were established across different regions.'}
                 </p>
                 <p>
                   {language === 'mr'

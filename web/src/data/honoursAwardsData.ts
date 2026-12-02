@@ -1,0 +1,450 @@
+export type HonourCategory = 'icar' | 'ppvfra' | 'aicrp' | 'history';
+
+export type HonourIconKey =
+  | 'shield'
+  | 'flame'
+  | 'award'
+  | 'sprout'
+  | 'medal'
+  | 'droplets'
+  | 'sparkles'
+  | 'trophy';
+
+export interface RecognitionItem {
+  id: string;
+  year: { en: string; mr: string };
+  category: HonourCategory;
+  title: { en: string; mr: string };
+  authority: { en: string; mr: string };
+  tag: { en: string; mr: string };
+  description: { en: string; mr: string };
+  details: { en: string; mr: string };
+  highlights: Array<{ en: string; mr: string }>;
+  iconKey: HonourIconKey;
+  styles: {
+    yearBg: string;
+    tagBg: string;
+    iconBg: string;
+    cardBg: string;
+    border: string;
+    titleHover: string;
+    glow: string;
+  };
+}
+
+export const NATIONAL_RECOGNITIONS: RecognitionItem[] = [
+  {
+    id: 'icar_accreditation',
+    year: { en: 'Current', mr: 'अद्ययावत' },
+    category: 'icar',
+    title: {
+      en: 'ICAR National Grade "A" Institutional Accreditation (NAEAB Certified)',
+      mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR) राष्ट्रीय शिक्षण मान्यता मंडळाकडून "अ" श्रेणी मान्यता',
+    },
+    authority: {
+      en: 'National Agricultural Education Accreditation Board (ICAR, New Delhi)',
+      mr: 'राष्ट्रीय कृषि शिक्षण अधिस्वीकृती मंडळ (आयसीएआर, नवी दिल्ली)',
+    },
+    tag: { en: 'Apex Standing', mr: 'सर्वोच्च मान्यता' },
+    description: {
+      en: 'Conferred Grade "A" accreditation for high academic standards, ICAR-compliant curricula, advanced research infrastructure, and strong student outcomes.',
+      mr: 'दर्जेदार कृषि शिक्षण, आधुनिक प्रयोगशाळा, राष्ट्रीय मानकांनुसार अभ्यासक्रम व संशोधन कार्यासाठी आयसीएआर कडून "अ" श्रेणी सन्मान.',
+    },
+    details: {
+      en: 'The National Agricultural Education Accreditation Board (NAEAB) of the Indian Council of Agricultural Research, New Delhi, awarded MPKV Rahuri Grade "A" accreditation following an extensive institutional inspection. This certification affirms exemplary faculty caliber, state-of-the-art laboratory infrastructure, smart classroom facilities, and robust student placement credentials.',
+      mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR), नवी दिल्लीच्या राष्ट्रीय कृषि शिक्षण मान्यता मंडळाने विद्यापीठातील १४ घटक महाविद्यालये, शासकीय पदव्युत्तर संस्था, राहुरी आणि संशोधन केंद्रांची सखोल तपासणी करून "अ" श्रेणी प्रदान केली आहे. यामुळे विद्यापीठातील पदव्यांना राष्ट्रीय व आंतरराष्ट्रीय स्तरावर सर्वोच्च अधिमान्यता प्राप्त झाली आहे.',
+    },
+    highlights: [
+      {
+        en: 'Accredits 14 constituent colleges, 4 zonal research stations, and Government Post Graduate Institute, Rahuri.',
+        mr: 'विद्यापीठाची १४ घटक महाविद्यालये, ४ विभागीय संशोधन केंद्रे व शासकीय पदव्युत्तर संस्था, राहुरी प्रमाणित.',
+      },
+      {
+        en: 'Adheres to ICAR 5th Deans Committee recommendations for modern agricultural curricula.',
+        mr: 'भा.कृ.अनु.प. च्या ५ व्या अधिष्ठाता समितीच्या शिफारशींनुसार आधुनिक अभ्यासक्रमांचे संचलन.',
+      },
+      {
+        en: 'Ensures national eligibility for ICAR fellowships, scholarships, and civil services.',
+        mr: 'विद्यार्थ्यांना राष्ट्रीय शिष्यवृत्ती, फेलोशिप व स्पर्धा परीक्षांमध्ये विशेष पात्रता सुनिश्चित.',
+      },
+    ],
+    iconKey: 'shield',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold',
+      tagBg: 'bg-emerald-100 text-emerald-950 border-emerald-300',
+      iconBg: 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-emerald-50/50',
+      border: 'border-emerald-200/90 hover:border-emerald-400',
+      titleHover: 'group-hover:text-emerald-950',
+      glow: 'hover:shadow-emerald-500/10',
+    },
+  },
+  {
+    id: 'state_awards',
+    year: { en: '2023', mr: '२०२३' },
+    category: 'history',
+    title: {
+      en: 'Government of Maharashtra Vasantrao Naik State Awards for Farm Innovation',
+      mr: 'महाराष्ट्र शासन वसंतराव नाईक स्मृती राज्य कृषी संशोधन व विस्तार पुरस्कार',
+    },
+    authority: {
+      en: 'Govt. of Maharashtra & Vasantrao Naik Prathisthan',
+      mr: 'महाराष्ट्र शासन व वसंतराव नाईक स्मृती प्रतिष्ठान',
+    },
+    tag: { en: 'State Honour', mr: 'राज्य पुरस्कार' },
+    description: {
+      en: 'Bestowed upon university scientists and extension units for transformative contribution to drought mitigation and sugarcane drip automation.',
+      mr: 'उसाचे सूक्ष्म सिंचन, डाळिंब तेलकट डाग रोग नियंत्रण व कोरडवाहू तंत्रज्ञानातील संशोधनासाठी राज्यस्तरीय गौरव.',
+    },
+    details: {
+      en: 'Instituted by the Government of Maharashtra and the Vasantrao Naik Memorial Foundation, this prestigious state honour has been awarded to MPKV scientists for path-breaking research in drought mitigation, sugarcane wide-row mechanization, and biological management of bacterial blight in pomegranate orchards.',
+      mr: 'महाराष्ट्र शासन व वसंतराव नाईक स्मृती प्रतिष्ठान द्वारे शेतीतील उल्लेखनीय संशोधन व तंत्रज्ञानासाठी मफुकृविच्या शास्त्रज्ञांना हा राज्य पुरस्कार प्रदान करण्यात आला आहे. उसाची पट्टा पद्धत, ठिबक सिंचन, डाळिंबावरील तेलकट डाग रोगाचे एकात्मिक नियंत्रण व कोरडवाहू शेती तंत्रज्ञानासाठी हा बहुमान प्राप्त झाला.',
+    },
+    highlights: [
+      {
+        en: 'State-level apex recognition instituted in memory of late Chief Minister Vasantrao Naik.',
+        mr: 'माजी मुख्यमंत्री कै. वसंतराव नाईक यांच्या स्मृतीप्रीत्यर्थ दिला जाणारा राज्यस्तरीय सर्वोच्च पुरस्कार.',
+      },
+      {
+        en: 'Celebrates breakthrough agronomic solutions mitigating agricultural drought in Western Maharashtra.',
+        mr: 'पश्चिम महाराष्ट्रातील कोरडवाहू व दुष्काळी भागातील शेतीसाठी क्रांतिकारी उपायांची दखल.',
+      },
+      {
+        en: 'Direct contribution to boosting state productivity in sugarcane, pomegranate, and pulses.',
+        mr: 'ऊस, डाळिंब व कडधान्य पिकांच्या राज्यस्तरीय उत्पादकतेत भरीव वाढ करण्यात मोठे योगदान.',
+      },
+    ],
+    iconKey: 'flame',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-emerald-600 to-amber-600 text-white font-bold',
+      tagBg: 'bg-emerald-100 text-emerald-950 border-emerald-300',
+      iconBg: 'bg-gradient-to-br from-emerald-500 to-amber-600 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-emerald-50/50',
+      border: 'border-emerald-200/90 hover:border-emerald-400',
+      titleHover: 'group-hover:text-emerald-950',
+      glow: 'hover:shadow-emerald-500/10',
+    },
+  },
+  {
+    id: 'aicrp_pearlmillet',
+    year: { en: '2021', mr: '२०२१' },
+    category: 'aicrp',
+    title: {
+      en: 'National Commendation for Climate-Resilient Bajra & Forage Crops Breeding',
+      mr: 'अखिल भारतीय बाजरी व चारा पिके समन्वित संशोधन प्रकल्पाचे उत्कृष्ट राष्ट्रीय कार्य',
+    },
+    authority: {
+      en: 'ICAR AICRP National Review Panel',
+      mr: 'आयसीएआर राष्ट्रीय पुनरावलोकन समिती',
+    },
+    tag: { en: 'National Citation', mr: 'राष्ट्रीय प्रशंसा' },
+    description: {
+      en: 'Recognized for releasing iron and zinc-rich biofortified pearl millet hybrids and multi-cut sweet fodder sorghum varieties.',
+      mr: 'लोह व जस्तयुक्त पोषणसमृद्ध बाजरी संकरित वाण आणि पौष्टिक चारा पिकांच्या संशोधनासाठी राष्ट्रीय प्रशंसा.',
+    },
+    details: {
+      en: 'The ICAR National Review Panel commended MPKV’s multi-location breeding trials in pearl millet and forage sorghum. The university released pioneering biofortified hybrids rich in micronutrients like iron and zinc to combat malnutrition, alongside multi-cut high-biomass fodder crops supporting the state’s thriving dairy industry.',
+      mr: 'भा.कृ.अनु.प. च्या राष्ट्रीय परीक्षण समितीने मफुकृविच्या बाजरी व चारा पिके प्रकल्पाच्या उल्लेखनीय कार्याची प्रशंसा केली. कुपोषणावर मात करण्यासाठी लोह व जस्तयुक्त पोषणसमृद्ध बाजरी आणि दुग्ध व्यवसायाला बळ देणाऱ्या बहुवार्षिक गोड ज्वारी चारा वाणांची निर्मिती करण्यात आली.',
+    },
+    highlights: [
+      {
+        en: 'Bred high-iron and high-zinc biofortified pearl millet varieties combating rural malnutrition.',
+        mr: 'ग्रामीण भागातील कुपोषणावर मात करण्यासाठी लोह व जस्तयुक्त संकरित बाजरी वाण विकसित.',
+      },
+      {
+        en: 'Released high-yield forage crops (Phule Jaywant, Phule Gunvant) providing round-the-year green fodder.',
+        mr: 'फुले जयवंत व फुले गुणवंत या बहुवार्षिक चारा वाणांमुळे पशुपालकांना वर्षभर हिरवा चारा उपलब्ध.',
+      },
+      {
+        en: 'High digestibility and palatability enhancing milk productivity across Maharashtra dairy farms.',
+        mr: 'उत्कृष्ट पचनक्षमता व पौष्टिक घटकांमुळे जनावरांच्या दूध उत्पादनात भरीव वाढ.',
+      },
+    ],
+    iconKey: 'award',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-teal-600 to-emerald-700 text-white font-bold',
+      tagBg: 'bg-teal-100 text-teal-950 border-teal-300',
+      iconBg: 'bg-gradient-to-br from-teal-500 to-emerald-700 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-teal-50/50',
+      border: 'border-teal-200/90 hover:border-teal-400',
+      titleHover: 'group-hover:text-teal-950',
+      glow: 'hover:shadow-teal-500/10',
+    },
+  },
+  {
+    id: 'ppvfra_community',
+    year: { en: '2017', mr: '२०१७' },
+    category: 'ppvfra',
+    title: {
+      en: 'Plant Genome Saviour Community Recognitions & Tribal Germplasm Protection',
+      mr: 'वनस्पती जनुक संरक्षक समुदाय पुरस्कार व स्थानिक शेतकरी वाण संरक्षण',
+    },
+    authority: {
+      en: 'PPV & FRA, Ministry of Agriculture & Farmers Welfare, Govt. of India',
+      mr: 'पीपीव्ही व एफआरए, भारत सरकार',
+    },
+    tag: { en: 'Farmers’ Rights', mr: 'शेतकरी हक्क संरक्षण' },
+    description: {
+      en: 'Facilitated local farming communities and tribal growers in Western Ghats to gain national recognition and financial rewards for agro-biodiversity conservation.',
+      mr: 'पश्चिम घाटातील पारंपारिक देशी बियाणे व जैवविविधता संवर्धनासाठी स्थानिक शेतकरी समुदायांना राष्ट्रीय सन्मान मिळवून देण्यात योगदान.',
+    },
+    details: {
+      en: 'MPKV’s Department of Agricultural Botany systematically surveyed, documented, and registered landraces and heritage crop varieties preserved by indigenous farming communities in the Sahyadri Western Ghats. Through MPKV’s legal and scientific facilitation, tribal farmer groups won the prestigious Plant Genome Saviour Community Awards with ₹10 lakh cash felicitations.',
+      mr: 'सह्याद्रीच्या पश्चिम घाट व आदिवासी पट्ट्यात शेतकऱ्यांनी शतकानुशतके जतन केलेल्या स्थानिक देशी वाणांचे विद्यापीठाच्या कृषी वनस्पतीशास्त्र विभागाने वैज्ञानिक परीक्षण व नोंदणी केली. विद्यापीठाच्या प्रयत्नांमुळे आदिवासी शेतकरी गटांना प्रत्येकी १० लाख रुपयांचा "वनस्पती जनुक संरक्षक समुदाय पुरस्कार" भारत सरकारकडून प्राप्त झाला.',
+    },
+    highlights: [
+      {
+        en: 'Empowered tribal and grassroots farming communities with legal sovereignty over indigenous seeds.',
+        mr: 'आदिवासी व पारंपरिक शेतकऱ्यांना त्यांच्या पारंपरिक बियाण्यांवर कायदेशीर स्वामित्त्व मिळवून दिले.',
+      },
+      {
+        en: 'Conserved heritage cultivars of scented rice, finger millet (Ragi), and medicinal crops.',
+        mr: 'सुवासिक भात, नाचणी, वरई व दुर्मीळ औषधी वनस्पतींच्या पारंपरिक वाणांचे संवर्धन.',
+      },
+      {
+        en: 'Direct institutional support for establishing local community seed banks in tribal talukas.',
+        mr: 'आदिवासी तालुक्यांमध्ये स्थानिक शेतकरी बियाणे बँका स्थापन करण्यासाठी विद्यापीठाचे मार्गदर्शन.',
+      },
+    ],
+    iconKey: 'sprout',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-amber-600 to-yellow-600 text-white font-bold',
+      tagBg: 'bg-amber-100 text-amber-950 border-amber-300',
+      iconBg: 'bg-gradient-to-br from-amber-500 to-yellow-600 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-amber-50/50',
+      border: 'border-amber-200/90 hover:border-amber-400',
+      titleHover: 'group-hover:text-amber-950',
+      glow: 'hover:shadow-amber-500/10',
+    },
+  },
+  {
+    id: 'ppvfra_record',
+    year: { en: '2016', mr: '२०१६' },
+    category: 'ppvfra',
+    title: {
+      en: 'National Record for Maximum Extant Notified Varieties (36 Crop Varieties Registered with PPV & FRA)',
+      mr: 'पीपीव्ही व एफआरए नवी दिल्ली अंतर्गत सर्वाधिक ३६ अधिसूचित पीक वाणांची राष्ट्रीय विक्रमी नोंदणी',
+    },
+    authority: {
+      en: 'Protection of Plant Varieties & Farmers’ Rights Authority, Govt. of India',
+      mr: 'पीपीव्ही व एफआरए, कृषि व शेतकरी कल्याण मंत्रालय, भारत सरकार',
+    },
+    tag: { en: 'National Record', mr: 'राष्ट्रीय विक्रम' },
+    description: {
+      en: 'MPKV holds the all-India national record among all agricultural universities for legal registration and protection of 36 farmer-centric extant varieties under the PPV & FRA Act 2001.',
+      mr: 'शेतकरी केंद्रित ३६ अधिसूचित वाणांची कायदेशीर नोंदणी व हक्क संरक्षण मिळवणारे महात्मा फुले कृषि विद्यापीठ हे देशातील सर्वोच्च विद्यापीठ ठरले.',
+    },
+    details: {
+      en: "Under the statutory provisions of the Protection of Plant Varieties & Farmers' Rights Act, MPKV completed rigorous DUS (Distinctiveness, Uniformity and Stability) testing for 36 notified crop varieties. This landmark achievement safeguards indigenous germplasm, ensures royalty protection, and secures farmers’ legal rights across Maharashtra and India.",
+      mr: 'वनस्पती वाण संरक्षण व शेतकरी हक्क कायदा २००१ च्या वैधानिक तरतुदींनुसार, मफुकृविने ३६ अधिसूचित पीक वाणांची DUS (वैशिष्ट्य, एकसारखेपणा व स्थिरता) चाचणी यशस्वीरीत्या पूर्ण केली. या ऐतिहासिक विक्रमामुळे महाराष्ट्रातील शेतकरी वाणांचे हक्क आणि जनुकीय संपदा सुरक्षित झाली आहे.',
+    },
+    highlights: [
+      {
+        en: 'All-India National Record with 36 extant notified crop varieties registered.',
+        mr: '३६ अधिसूचित पीक वाणांची नोंदणी करून संपूर्ण भारतात सर्वोच्च राष्ट्रीय विक्रम प्रस्थापित.',
+      },
+      {
+        en: 'Covers staple crops: Sorghum (Phule Yashoda), Chickpea (Phule Digvijay), Sugarcane, and Pomegranate (Phule Bhagwa).',
+        mr: 'ज्वारी (फुले यशोदा), हरभरा (फुले दिग्विजय), ऊस व डाळिंब (फुले भगवा) अशा प्रमुख पिकांचा समावेश.',
+      },
+      {
+        en: 'Ensures seed purity, legal intellectual property protection, and benefits to local growers.',
+        mr: 'वाणांची शुद्धता, बौद्धिक संपदा हक्क आणि शेतकरी बंधूंना थेट लाभ मिळवून देण्याची हमी.',
+      },
+    ],
+    iconKey: 'medal',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black',
+      tagBg: 'bg-amber-100 text-amber-950 border-amber-300',
+      iconBg: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-amber-50/50',
+      border: 'border-amber-200/90 hover:border-amber-400',
+      titleHover: 'group-hover:text-amber-950',
+      glow: 'hover:shadow-amber-500/10',
+    },
+  },
+  {
+    id: 'seed_research',
+    year: { en: '2015', mr: '२०१५' },
+    category: 'icar',
+    title: {
+      en: 'Centre of Excellence in Seed Research in India by ICAR, New Delhi',
+      mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR) द्वारे बियाणे संशोधनासाठी देशातील "सेंटर ऑफ एक्सलन्स" सन्मान',
+    },
+    authority: {
+      en: 'Indian Council of Agricultural Research, New Delhi',
+      mr: 'भारतीय कृषि अनुसंधान परिषद, नवी दिल्ली',
+    },
+    tag: { en: 'Centre of Excellence', mr: 'उत्कृष्टता केंद्र' },
+    description: {
+      en: 'National benchmark for Breeder, Foundation and Certified Seed production, supplying high-purity seed to thousands of farmers annually.',
+      mr: 'मूलभूत व प्रमाणित बियाणे निर्मिती, गुणवत्ता नियंत्रण व संवर्धन प्रक्रियेत देशातील अग्रगण्य संशोधन केंद्र म्हणून मान्यता.',
+    },
+    details: {
+      en: "ICAR New Delhi recognized MPKV Rahuri as the \"Centre of Excellence in Seed Research\" in India in 2015. The university operates one of the country's largest centralized seed production units, maintaining state-of-the-art seed conditioning lines, cold storage facilities, and certified DNA-fingerprinting purity testing laboratories.",
+      mr: 'भा.कृ.अनु.प. नवी दिल्ली द्वारे २०१५ मध्ये मफुकृवि राहुरीस बियाणे संशोधनातील देशातील "सेंटर ऑफ एक्सलन्स" म्हणून घोषित करण्यात आले. राहुरी मध्यवर्ती प्रक्षेत्रात वर्षाकाठी ३० हजार क्विंटलहून अधिक उच्च शुद्धतेचे मूलभूत व प्रमाणित बियाणे तयार करून शेतकऱ्यांना थेट वितरित केले जाते.',
+    },
+    highlights: [
+      {
+        en: 'Supplies over 30,000+ quintals of Breeder, Foundation, and Certified seeds every year.',
+        mr: 'दरवर्षी ३०,००० क्विंटलहून अधिक मूलभूत, पायाभूत व प्रमाणित बियाण्याचे दर्जेदार उत्पादन.',
+      },
+      {
+        en: 'Equipped with computerized seed processing plants, gravity separators, and moisture labs.',
+        mr: 'संगणकीकृत बियाणे प्रक्रिया संयंत्रे, ग्रॅव्हिटी सेपरेटर व अत्याधुनिक आर्द्रता प्रयोगशाळा.',
+      },
+      {
+        en: 'Single-window seed distribution desk catering directly to farmers at Rahuri headquarters.',
+        mr: 'राहुरी मुख्यालयात शेतकऱ्यांसाठी थेट बियाणे विक्री कक्षाची (संपर्क: ०२४२६-२४३३३८) सुविधा.',
+      },
+    ],
+    iconKey: 'sprout',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-green-600 to-emerald-700 text-white font-bold',
+      tagBg: 'bg-green-100 text-green-950 border-green-300',
+      iconBg: 'bg-gradient-to-br from-green-500 to-emerald-700 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-green-50/50',
+      border: 'border-green-200/90 hover:border-green-400',
+      titleHover: 'group-hover:text-green-950',
+      glow: 'hover:shadow-green-500/10',
+    },
+  },
+  {
+    id: 'water_management',
+    year: { en: '2014', mr: '२०१४' },
+    category: 'icar',
+    title: {
+      en: 'Centre of Excellence in Irrigation Water Management in India',
+      mr: 'सिंचन व जलव्यवस्थापनात उत्कृष्ट कामगिरीसाठी राष्ट्रीय "सेंटर ऑफ एक्सलन्स" बहुमान',
+    },
+    authority: {
+      en: 'ICAR & Ministry of Agriculture & Farmers Welfare, New Delhi',
+      mr: 'आयसीएआर व कृषि मंत्रालय, नवी दिल्ली',
+    },
+    tag: { en: 'National Water Honour', mr: 'जलव्यवस्थापन बहुमान' },
+    description: {
+      en: 'Pioneered micro-irrigation, automated drip fertigation systems, subsurface drainage for salt-affected soils, and canal automation protocols.',
+      mr: 'ठिबक व तुषार सिंचन, खत-पाणी एकात्मिक व्यवस्थापन आणि पाणथळ जमिनींच्या पुनरुद्धारासाठी राष्ट्रीय स्तरावर मार्गदर्शक कार्य.',
+    },
+    details: {
+      en: "Conferred in 2014 by ICAR and the Ministry of Agriculture, this Centre of Excellence celebrates MPKV's leadership in tackling agricultural water scarcity. The university pioneered pressurized drip and sprinkler irrigation technologies, automated irrigation scheduling, and subsurface drainage systems that have reclaimed thousands of hectares of saline-sodic lands in Western Maharashtra.",
+      mr: '२०१४ मध्ये मिळालेला हा राष्ट्रीय सन्मान विद्यापीठाच्या जलव्यवस्थापन क्षेत्रातील क्रांतीची साक्ष देतो. पश्चिम महाराष्ट्रातील उसाचे सूक्ष्म सिंचन, स्वयंचलित खत-पाणी तंत्रज्ञान, भूगर्भीय निचरा प्रणाली आणि कालवा स्वयंचलन प्रकल्पांद्वारे हजारो हेक्टर क्षारपड जमिनींचे यशस्वी पुनरुत्थान करण्यात आले.',
+    },
+    highlights: [
+      {
+        en: 'Pioneered drip irrigation and fertigation schedules saving 40-60% water in sugarcane and orchards.',
+        mr: 'ऊस व फळबागांमध्ये ४० ते ६० टक्के पाण्याची बचत करणारी ठिबक व फर्टीगेशन तंत्रे विकसित.',
+      },
+      {
+        en: 'Reclaimed extensive waterlogged and saline lands across Kolhapur, Sangli, and Pune belts.',
+        mr: 'कोल्हापूर, सांगली व पुणे पट्ट्यातील हजारो हेक्टर क्षारपड व पाणथळ जमिनींचा यशस्वी निचरा.',
+      },
+      {
+        en: 'Home to the World Bank funded CAAST-CSAWM precision climate-smart water research facility.',
+        mr: 'जागतिक बँक अर्थसहाय्यित CAAST-CSAWM हवामान अनुकूल जलसंशोधन प्रकल्पाचे मध्यवर्ती केंद्र.',
+      },
+    ],
+    iconKey: 'droplets',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-cyan-600 to-blue-700 text-white font-bold',
+      tagBg: 'bg-cyan-100 text-cyan-950 border-cyan-300',
+      iconBg: 'bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-cyan-50/50',
+      border: 'border-cyan-200/90 hover:border-cyan-400',
+      titleHover: 'group-hover:text-cyan-950',
+      glow: 'hover:shadow-cyan-500/10',
+    },
+  },
+  {
+    id: 'safflower_aicrp',
+    year: { en: '2013', mr: '२०१३' },
+    category: 'aicrp',
+    title: {
+      en: 'ICAR Award for Excellence in Safflower Research by ICAR, New Delhi',
+      mr: 'करडई पीक संशोधन व कोरडवाहू उत्पादकतेत उल्लेखनीय योगदानासाठी आयसीएआर विशेष गौरव',
+    },
+    authority: {
+      en: 'Indian Council of Agricultural Research, New Delhi',
+      mr: 'आयसीएआर, नवी दिल्ली',
+    },
+    tag: { en: 'Excellence Award', mr: 'विशेष गौरव' },
+    description: {
+      en: 'Conferred to AICRP Safflower (Solapur Centre / MPKV) for breakthrough spiny and non-spiny high-oil varieties suitable for drought-prone regions.',
+      mr: 'सोलापूर संशोधन केंद्राने कोरडवाहू भागासाठी तेलयुक्त व रोगप्रतिकारक करडई वाण विकसित केल्याबद्दल विशेष गौरव.',
+    },
+    details: {
+      en: 'ICAR recognized the Zonal Agricultural Research Station (ZARS), Solapur under MPKV for excellence in dryland oilseeds. The station bred breakthrough spineless varieties (such as NARI-6, SSF-708) and high-oil spiny cultivars (Phule Kusuma) that made safflower harvesting easier and significantly raised farm profitability under scarce rainfall conditions.',
+      mr: 'मफुकृवि अंतर्गत कार्यरत विभागीय कृषी संशोधन केंद्र, सोलापूर केंद्रास कोरडवाहू तेलबिया संशोधनातील भरीव कामगिरीबद्दल आयसीएआर नवी दिल्ली द्वारे गौरवण्यात आले. शेतकऱ्यांना काढणीस सोप्या जाणाऱ्या बिनकाटेरी व उच्च तेलयुक्त करडई वाणांच्या निर्मितीमुळे दुष्काळी भागातील शेतकऱ्यांचे उत्पन्न वाढले.',
+    },
+    highlights: [
+      {
+        en: 'Bred farmer-friendly spineless and high-oil varieties including Phule Kusuma and SSF-708.',
+        mr: 'काढणीस सुलभ व उच्च तेलयुक्त फुले कुसुमा आणि एसएसएफ-७०८ या प्रसिद्ध वाणांची निर्मिती.',
+      },
+      {
+        en: 'Thrives in scarcity and rabi drought conditions across Solapur, Ahilyanagar and Marathwada.',
+        mr: 'सोलापूर, अहिल्यानगर व मराठवाड्यातील अवर्षणप्रवण कोरडवाहू भागात उत्कृष्ट उत्पादन.',
+      },
+      {
+        en: 'Formulated integrated pest management strategies against safflower aphid outbreaks.',
+        mr: 'करडईवरील मावा किडीच्या नियंत्रणासाठी प्रभावी एकात्मिक कीड व्यवस्थापन पद्धती.',
+      },
+    ],
+    iconKey: 'sparkles',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-purple-600 to-indigo-700 text-white font-bold',
+      tagBg: 'bg-purple-100 text-purple-950 border-purple-300',
+      iconBg: 'bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-purple-50/50',
+      border: 'border-purple-200/90 hover:border-purple-400',
+      titleHover: 'group-hover:text-purple-950',
+      glow: 'hover:shadow-purple-500/10',
+    },
+  },
+  {
+    id: 'vegetable_aicrp',
+    year: { en: '2013', mr: '२०१३' },
+    category: 'aicrp',
+    title: {
+      en: 'Late Amit Singh Memorial Award for Best AICRP Centre of Vegetables in India',
+      mr: 'अखिल भारतीय भाजीपाला समन्वित संशोधन प्रकल्पास देशातील "सर्वोत्कृष्ट केंद्र" पुरस्कार',
+    },
+    authority: {
+      en: 'ICAR All India Coordinated Research Project (AICRP)',
+      mr: 'आयसीएआर अखिल भारतीय समन्वित प्रकल्प',
+    },
+    tag: { en: 'Rank 1 in India', mr: 'देशात प्रथम' },
+    description: {
+      en: 'Ranked 1st in India for outstanding varietal development, disease-resistant vegetables, and greenhouse cultivation technologies.',
+      mr: 'भाजीपाला पिकांचे उच्च उत्पादनक्षम व रोगप्रतिकारक वाण विकसित करण्यात संपूर्ण देशात प्रथम क्रमांकाचा मान.',
+    },
+    details: {
+      en: 'The All India Coordinated Research Project (AICRP) on Vegetable Crops at MPKV Rahuri was awarded the Late Amit Singh Memorial Award as the #1 Best Centre in India. The Rahuri vegetable scientists released iconic varieties including Phule Samarth and Phule Suvarna in Onion, Phule Pragati in Brinjal, and high-yield disease-resistant chillies.',
+      mr: 'भाजीपाला पिकांच्या अखिल भारतीय समन्वित संशोधन प्रकल्पात देशातील सर्व विद्यापीठांना मागे टाकत मफुकृवि राहुरी केंद्राने देशात प्रथम क्रमांक मिळवून कै. अमित सिंग स्मृती पुरस्कार जिंकला. कांदा (फुले समर्थ, फुले सुवर्णा), वांगी, मिरची व टोमॅटो पिकांमधील दर्जेदार वाण निर्मितीचे राष्ट्रीय स्तरावर कौतुक झाले.',
+    },
+    highlights: [
+      {
+        en: 'Adjudged Rank 1 among all vegetable research centres across Indian agricultural universities.',
+        mr: 'देशातील सर्व कृषी विद्यापीठांच्या भाजीपाला केंद्रांमध्ये प्रथम क्रमांकाचा राष्ट्रीय पुरस्कार.',
+      },
+      {
+        en: 'Pioneered world-renowned red and white onion varieties suitable for export and dehydration.',
+        mr: 'निर्यात व डिहायड्रेशनसाठी उपयुक्त लाल व पांढऱ्या कांद्याचे जगप्रसिद्ध वाण विकसित.',
+      },
+      {
+        en: 'Introduced low-cost naturally ventilated polyhouses for year-round off-season vegetable farming.',
+        mr: 'हंगामबाह्य भाजीपाला उत्पादनासाठी कमी खर्चाच्या पॉलिहाउस तंत्रज्ञानाचा प्रसार.',
+      },
+    ],
+    iconKey: 'trophy',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-rose-600 to-pink-700 text-white font-bold',
+      tagBg: 'bg-rose-100 text-rose-950 border-rose-300',
+      iconBg: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-rose-50/50',
+      border: 'border-rose-200/90 hover:border-rose-400',
+      titleHover: 'group-hover:text-rose-950',
+      glow: 'hover:shadow-rose-500/10',
+    },
+  },
+];

@@ -478,7 +478,7 @@ export const ConstituentCollegesView: React.FC<ConstituentCollegesViewProps> = (
               </h3>
               <p className="text-xs text-stone-500">
                 {language === 'mr'
-                  ? 'सर्व १४ शासकीय महाविद्यालयांमधील पदवी व पदव्युत्तर अभ्यासक्रम प्रवेश क्षमता.'
+                  ? 'सर्व १५ शासकीय महाविद्यालयांमधील पदवी व पदव्युत्तर अभ्यासक्रम प्रवेश क्षमता.'
                   : 'Official annual seat allotment approved by MCAER & Academic Council.'}
               </p>
             </div>
@@ -499,7 +499,7 @@ export const ConstituentCollegesView: React.FC<ConstituentCollegesViewProps> = (
                   <th className="py-3 px-4">{language === 'mr' ? 'अ.क्र.' : 'Sr.'}</th>
                   <th className="py-3 px-4">{language === 'mr' ? 'महाविद्यालयाचे नाव' : 'College Name'}</th>
                   <th className="py-3 px-4">{language === 'mr' ? 'जिल्हा' : 'District'}</th>
-                  <th className="py-3 px-4">{language === 'mr' ? 'पदवी अभ्यासक्रम' : 'UG Course'}</th>
+                  <th className="py-3 px-4">{language === 'mr' ? 'अभ्यासक्रम' : 'UG / PG Course'}</th>
                   <th className="py-3 px-4 text-right">{language === 'mr' ? 'प्रवेश क्षमता' : 'Intake'}</th>
                 </tr>
               </thead>
@@ -509,7 +509,11 @@ export const ConstituentCollegesView: React.FC<ConstituentCollegesViewProps> = (
                     <td className="py-3 px-4 font-semibold text-stone-500">{idx + 1}</td>
                     <td className="py-3 px-4 font-bold text-stone-900">{getBilingual(c.name)}</td>
                     <td className="py-3 px-4 text-stone-600">{getBilingual(c.district)}</td>
-                    <td className="py-3 px-4 text-stone-700 font-medium">{c.degrees?.[0] || 'B.Sc. Agriculture'}</td>
+                    <td className="py-3 px-4 text-stone-700 font-medium">
+                      {c.id === 'pgi-rahuri' || c.discipline === 'PGInstitute'
+                        ? 'M.Sc. (Agri) and Ph.D. (Agri.)'
+                        : c.degrees?.[0] || 'B.Sc. Agriculture'}
+                    </td>
                     <td className="py-3 px-4 text-right font-bold text-emerald-900">{c.intake}</td>
                   </tr>
                 ))}

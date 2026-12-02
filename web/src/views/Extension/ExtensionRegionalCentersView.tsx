@@ -7,15 +7,8 @@ import {
   Building2,
   Phone,
   Mail,
-  Truck,
   TestTube2,
-  Users,
-  Calendar,
-  CheckCircle2,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Compass
+  Users
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { ExtensionBreadcrumb } from './components/ExtensionBreadcrumb';
@@ -31,10 +24,10 @@ export const ExtensionRegionalCentersView: React.FC<ExtensionRegionalCentersView
   const regionalCenters = [
     {
       id: 'rec-dhule',
-      designationEn: 'Extension Agronomist, Regional Extension Centre, College of Agriculture, Dhule',
-      designationMr: 'विस्तार कृषीविद्यावेत्ता, विभागीय विस्तार केंद्र, कृषी महाविद्यालय, धुळे',
-      campusEn: 'College of Agriculture, Dhule',
-      campusMr: 'कृषी महाविद्यालय, धुळे',
+      designationEn: 'Extension Agronomist, Regional Extension Centre, Government College of Agriculture, Dhule',
+      designationMr: 'विस्तार कृषीविद्यावेत्ता, विभागीय विस्तार केंद्र, शासकीय कृषि महाविद्यालय, धुळे',
+      campusEn: 'Government College of Agriculture, Dhule',
+      campusMr: 'शासकीय कृषि महाविद्यालय, धुळे',
       jurisdictionEn: 'Dhule and Nandurbar Districts (Khandesh Hill & Tribal Belt)',
       jurisdictionMr: 'धुळे व नंदुरबार जिल्हे (खान्देश डोंगरी व आदिवासी पट्टा)',
       phone: '02562-230050',
@@ -43,10 +36,10 @@ export const ExtensionRegionalCentersView: React.FC<ExtensionRegionalCentersView
     },
     {
       id: 'rec-pune',
-      designationEn: 'Extension Agronomist, Regional Extension Centre, Near Sancheti Hospital, Shivajinagar, Pune',
-      designationMr: 'विस्तार कृषीविद्यावेत्ता, विभागीय विस्तार केंद्र, संचेती हॉस्पिटलजवळ, शिवाजीनगर, पुणे',
-      campusEn: 'College of Agriculture, Pune',
-      campusMr: 'कृषी महाविद्यालय, पुणे',
+      designationEn: 'Extension Agronomist, Regional Extension Centre, Government College of Agriculture, Pune',
+      designationMr: 'विस्तार कृषीविद्यावेत्ता, विभागीय विस्तार केंद्र, शासकीय कृषि महाविद्यालय, पुणे',
+      campusEn: 'Government College of Agriculture, Pune',
+      campusMr: 'शासकीय कृषि महाविद्यालय, पुणे',
       jurisdictionEn: 'Pune District Plains, Western Ghats & Peri-Urban Agro Zone',
       jurisdictionMr: 'पुणे जिल्हा मैदानी भाग, सह्याद्री पट्टा व उपनगरीय शेती',
       phone: '9766253316',
@@ -55,10 +48,10 @@ export const ExtensionRegionalCentersView: React.FC<ExtensionRegionalCentersView
     },
     {
       id: 'rec-kolhapur',
-      designationEn: 'Extension Agronomist, Regional Extension Centre, R.C.S.M. College of Agriculture, Kolhapur',
-      designationMr: 'विस्तार कृषीविद्यावेत्ता, विभागीय विस्तार केंद्र, राजर्षी छत्रपती शाहू महाराज कृषी महाविद्यालय, कोल्हापूर',
-      campusEn: 'RCSM College of Agriculture, Kolhapur',
-      campusMr: 'रा.छ.शा.म. कृषी महाविद्यालय, कोल्हापूर',
+      designationEn: 'Extension Agronomist, Regional Extension Centre, Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur',
+      designationMr: 'विस्तार कृषीविद्यावेत्ता, विभागीय विस्तार केंद्र, राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर',
+      campusEn: 'Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur',
+      campusMr: 'राजर्षी छत्रपती शाहू महाराज शासकीय कृषि महाविद्यालय, कोल्हापूर',
       jurisdictionEn: 'Kolhapur and South Sangli Sub-Montane High Productivity Tract',
       jurisdictionMr: 'कोल्हापूर व दक्षिण सांगली उप-पर्वतीय पट्टा (ऊस व गूळ शेती)',
       phone: '0231-2605851',
@@ -91,12 +84,11 @@ export const ExtensionRegionalCentersView: React.FC<ExtensionRegionalCentersView
           mr: 'विभागीय विस्तार केंद्रे (४ केंद्रे)'
         }}
         subtitle={{
-          en: 'Operating four strategic regional centers at constituent colleges (Pune, Dhule, Kolhapur, and Rahuri) equipped with Mobile Crop Dispensary Vans for instant soil and pest diagnosis.',
-          mr: 'पुणे, धुळे, कोल्हापूर व राहुरी येथील कृषी महाविद्यालयांमध्ये फिरत्या पीक औषधालयांसह कार्यरत ४ विभागीय केंद्रे.'
+          en: 'Operating four strategic regional centers at constituent colleges (Pune, Dhule, Kolhapur, and Rahuri).',
+          mr: 'पुणे, धुळे, कोल्हापूर व राहुरी येथील कृषी महाविद्यालयांमध्ये कार्यरत ४ विभागीय केंद्रे.'
         }}
         quickChips={[
           { label: '४ विभागीय केंद्रे (4 RECs)', icon: Building2 },
-          { label: language === 'mr' ? 'फिरते पीक औषधालय' : 'Mobile Crop Dispensary Van', icon: Truck },
           { label: language === 'mr' ? '४ विषय विशेषज्ञ (SMS)' : '4 Subject Specialists', icon: Users },
           { label: language === 'mr' ? 'माती व पाणी तपासणी' : 'Soil & Water Diagnostics', icon: TestTube2 }
         ]}
@@ -104,56 +96,7 @@ export const ExtensionRegionalCentersView: React.FC<ExtensionRegionalCentersView
 
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-6 sm:py-8 space-y-12">
 
-        {/* 1. Mobile Crop Dispensary Van Feature Callout */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-emerald-950 via-stone-900 to-teal-950 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="space-y-4 max-w-3xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
-              <Truck className="w-3.5 h-3.5" />
-              <span>{language === 'mr' ? 'विशेष फिरते पीक औषधालय' : 'Mobile Diagnostic Clinic'}</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl font-black font-serif leading-tight">
-              {language === 'mr'
-                ? 'फिरते पीक औषधालय व माती-पाणी तपासणी प्रयोगशाळा वाहन'
-                : 'Mobile Crop Dispensary Van: On-the-Spot Field Health Diagnosis'}
-            </h2>
-
-            <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed font-normal">
-              {language === 'mr'
-                ? 'प्रत्येक विभागीय विस्तार केंद्राला सुसज्ज "फिरते पीक औषधालय" वाहन पुरवले आहे. या वाहनामध्ये माती व पाण्याचे नमुने तपासणे, पिकांवरील रोग व किडींचे जागेवरच अचूक निदान करणे आणि तात्काळ तांत्रिक सल्ला देण्याची सोय आहे. या वाहनाचा दौऱ्याचा मार्ग आधीच जाहीर केला जातो जेणेकरून शेतकरी वेळेवर लाभ घेऊ शकतात.'
-                : 'Each Regional Extension Center operates a state-of-the-art Mobile Crop Dispensary Van equipped with laboratory instruments to conduct instant soil and water salinity tests, diagnose plant pathology and insect samples on-the-spot, and issue scientific prescription remedies along pre-announced village routes.'}
-            </p>
-          </div>
-
-          {/* Specialist Team Bento */}
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 space-y-3 shrink-0 relative z-10 min-w-[260px]">
-            <span className="text-xs font-bold uppercase text-amber-300 tracking-wider">
-              {language === 'mr' ? '४ विषय विशेषज्ञ चमू' : '4 Subject Matter Specialists'}
-            </span>
-            <ul className="text-xs text-stone-200 space-y-1.5 font-medium">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Agronomy (कृषीविद्या)</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Horticulture (फलोत्पादन)</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Plant Protection (कीटक व रोगशास्त्र)</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Animal Husbandry (पशुसंवर्धन)</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* 2. Four Regional Extension Centers Cards */}
+        {/* 1. Four Regional Extension Centers Cards */}
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>

@@ -169,7 +169,7 @@ function SearchResultsInner() {
               <span>{isMr ? 'अधिकृत विद्यापीठ शोध' : 'MPKV Rahuri Search'}</span>
             </span>
 
-            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2 leading-tight">
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2 leading-[1.45]">
               {isMr ? 'विद्यापीठ माहिती व सेवा शोध' : 'Search University Portal'}
             </h1>
 

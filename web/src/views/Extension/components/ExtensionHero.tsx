@@ -144,7 +144,7 @@ export const ExtensionHero: React.FC<ExtensionHeroProps> = ({
   badge,
   theme = 'glance',
   quickChips = [],
-  helplinePhone = '1800 233 3235',
+  helplinePhone = '',
   children
 }) => {
   const { language } = useLanguage();
@@ -177,7 +177,7 @@ export const ExtensionHero: React.FC<ExtensionHeroProps> = ({
           {/* Left Column: Headings & Chips */}
           <div className="space-y-2 max-w-4xl">
             {/* Main Title */}
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-black font-serif tracking-tight leading-tight text-white drop-shadow-xs">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-black font-serif tracking-tight leading-[1.45] text-white drop-shadow-xs">
               {titleText}
             </h1>
 

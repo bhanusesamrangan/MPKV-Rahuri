@@ -661,7 +661,7 @@
       "parentMenu": "Education",
       "submenuGroup": "Colleges",
       "title": {
-        "en": "Dr. A.S. College of Agricultural Engineering & Technology",
+        "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
         "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय"
       },
       "route": "/dr-as-caet-rahuri",
@@ -689,7 +689,7 @@
         },
         {
           "title": {
-            "en": "Dr. A.S. College of Agricultural Engineering & Technology",
+            "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
             "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय"
           },
           "href": "/dr-as-caet-rahuri"
@@ -1717,8 +1717,8 @@
       "parentMenu": "Extension",
       "submenuGroup": "Extension Overview & Centers",
       "title": {
-        "en": "Communication Centre & Radio 90.8 FM",
-        "mr": "संप्रेषण केंद्र व ९०.८ एफएम वाहिनी"
+        "en": "Community Radio, Phule Krishi Vahini 90.8 FM",
+        "mr": "सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम"
       },
       "route": "/Extension/ExtensionCC",
       "breadcrumb": [
@@ -1745,8 +1745,8 @@
         },
         {
           "title": {
-            "en": "Communication Centre & Radio 90.8 FM",
-            "mr": "संप्रेषण केंद्र व ९०.८ एफएम वाहिनी"
+            "en": "Community Radio, Phule Krishi Vahini 90.8 FM",
+            "mr": "सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम"
           },
           "href": "/communication-centre"
         }
@@ -1893,8 +1893,8 @@
       "parentMenu": "Extension",
       "submenuGroup": "Extension Overview & Centers",
       "title": {
-        "en": "Extension Publications & Krishidarshani",
-        "mr": "विस्तार प्रकाशने व कृषिदर्शनी"
+        "en": "Publications",
+        "mr": "प्रकाशने"
       },
       "route": "/Extension/ExtensionPublication",
       "breadcrumb": [
@@ -1921,8 +1921,8 @@
         },
         {
           "title": {
-            "en": "Extension Publications & Krishidarshani",
-            "mr": "विस्तार प्रकाशने व कृषिदर्शनी"
+            "en": "Publications",
+            "mr": "प्रकाशने"
           },
           "href": "/extension/publications"
         }
@@ -3285,8 +3285,8 @@
       "parentMenu": "Education",
       "submenuGroup": "Colleges",
       "title": {
-        "en": "Post Graduate Institute (PGI), Rahuri",
-        "mr": "पदव्युत्तर संस्था (PGI), राहुरी"
+        "en": "Government Post Graduate Institute, Rahuri",
+        "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
       },
       "route": "/post-graduate-institute-rahuri",
       "breadcrumb": [
@@ -3313,8 +3313,8 @@
         },
         {
           "title": {
-            "en": "Post Graduate Institute (PGI), Rahuri",
-            "mr": "पदव्युत्तर संस्था (PGI), राहुरी"
+            "en": "Government Post Graduate Institute, Rahuri",
+            "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
           },
           "href": "/post-graduate-institute-rahuri"
         }

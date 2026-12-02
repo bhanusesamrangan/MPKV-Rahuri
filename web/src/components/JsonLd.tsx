@@ -26,7 +26,7 @@ export const JsonLd: React.FC = () => {
         image: 'https://mpkv.ac.in/media/logos/Logo.png',
         description:
           'Mahatma Phule Krishi Vidyapeeth (MPKV), Rahuri is a premier State Agricultural University in Maharashtra, accredited "A" Grade by ICAR. Providing agricultural education across 15 constituent colleges, cutting-edge crop research, certified seed production, and agricultural extension services.',
-        foundingDate: '1968',
+        foundingDate: '1969',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Central University Headquarters, Rahuri',

@@ -57,7 +57,7 @@ export const StudentAdmissionView: React.FC<{ pageData: any }> = ({ pageData }) 
               <GraduationCap className="w-4 h-4 text-amber-300" />
               <span>{getTxt(pageData?.hero?.badge)}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-[1.45]">
               {getTxt(pageData?.hero?.title)}
             </h1>
             <p className="text-sm sm:text-base text-indigo-100/90 leading-relaxed">
@@ -65,15 +65,11 @@ export const StudentAdmissionView: React.FC<{ pageData: any }> = ({ pageData }) 
             </p>
           </div>
 
-          {/* 3-Pathway Summary Cards */}
-          <div className="grid grid-cols-3 gap-3 shrink-0">
+          {/* 2-Pathway Summary Cards */}
+          <div className="grid grid-cols-2 gap-3 shrink-0">
             <div className="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs text-center">
               <p className="text-[10px] uppercase tracking-wider text-amber-200 font-bold">MCAER Level</p>
               <p className="text-base sm:text-lg font-extrabold text-white mt-1">UG • PG • Ph.D</p>
-            </div>
-            <div className="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs text-center">
-              <p className="text-[10px] uppercase tracking-wider text-amber-200 font-bold">University Degree</p>
-              <p className="text-base sm:text-lg font-extrabold text-white mt-1">ABM & AH</p>
             </div>
             <div className="p-4 rounded-2xl bg-amber-400 text-slate-950 text-center">
               <p className="text-[10px] uppercase tracking-wider font-extrabold">Non-Degree</p>
@@ -84,7 +80,7 @@ export const StudentAdmissionView: React.FC<{ pageData: any }> = ({ pageData }) 
       </section>
 
       <section className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-12 space-y-10">
-        {/* INTERACTIVE 3-PATHWAY ADMISSION SELECTOR */}
+        {/* INTERACTIVE 2-PATHWAY ADMISSION SELECTOR */}
         <div className="space-y-6">
           <div
             className="flex flex-wrap items-center gap-2"
@@ -187,7 +183,7 @@ export const StudentAdmissionView: React.FC<{ pageData: any }> = ({ pageData }) 
         {/* PROGRAM ELIGIBILITY PDF VAULT (4 MENU PDFs) + ADMISSION RELATED CIRCULARS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* 4 Official Eligibility PDFs */}
-          <div className="lg:col-span-6 bg-white rounded-3xl border border-indigo-200/80 p-6 sm:p-8 shadow-xs space-y-5">
+          <div className={`${circulars.length > 0 ? 'lg:col-span-6' : 'lg:col-span-12'} bg-white rounded-3xl border border-indigo-200/80 p-6 sm:p-8 shadow-xs space-y-5`}>
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
               <Award className="w-5 h-5 text-indigo-800" />
               <div>
@@ -198,7 +194,7 @@ export const StudentAdmissionView: React.FC<{ pageData: any }> = ({ pageData }) 
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className={`grid grid-cols-1 sm:grid-cols-2 ${circulars.length > 0 ? '' : 'lg:grid-cols-4'} gap-3.5`}>
               {eligibilityDocs.map((doc) => (
                 <a
                   key={doc.srNo}
@@ -220,6 +216,7 @@ export const StudentAdmissionView: React.FC<{ pageData: any }> = ({ pageData }) 
           </div>
 
           {/* Admission Related Circulars Table */}
+          {circulars.length > 0 && (
           <div className="lg:col-span-6 bg-white rounded-3xl border border-indigo-200/80 p-6 sm:p-8 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
               <FileText className="w-5 h-5 text-indigo-800" />
@@ -260,6 +257,7 @@ export const StudentAdmissionView: React.FC<{ pageData: any }> = ({ pageData }) 
               ))}
             </div>
           </div>
+          )}
         </div>
       </section>
     </div>

@@ -200,7 +200,7 @@ export const OfficersDirectoryView: React.FC<{ pageData: any }> = ({ pageData })
               <Building2 className="w-4 h-4 text-amber-300" />
               <span>{getTxt(pageData?.hero?.badge)}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight leading-[1.45]">
               {getTxt(pageData?.hero?.title)}
             </h1>
             <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed">

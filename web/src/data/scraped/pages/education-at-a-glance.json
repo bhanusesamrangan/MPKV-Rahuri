@@ -56,8 +56,8 @@
       "mr": "महात्मा फुले कृषि विद्यापीठातील उच्च कृषि शिक्षण"
     },
     "subtitle": {
-      "en": "Maharashtra's first state agricultural university, pioneering world-class education, ICAR-accredited degree programmes, and hands-on agricultural innovation since 1968.",
-      "mr": "महाराष्ट्रातील पहिले राज्य कृषि विद्यापीठ — १९६८ पासून दर्जेदार शिक्षण, आयसीएआर अधिस्वीकृती आणि प्रयोगशील संशोधनातून कृषिक्षेत्राचे नेतृत्व."
+      "en": "Maharashtra's first state agricultural university, pioneering world-class education, ICAR-accredited degree programmes, and hands-on agricultural innovation since 1969.",
+      "mr": "महाराष्ट्रातील पहिले राज्य कृषि विद्यापीठ — १९६९ पासून दर्जेदार शिक्षण, आयसीएआर अधिस्वीकृती आणि प्रयोगशील संशोधनातून कृषिक्षेत्राचे नेतृत्व."
     },
     "badge": {
       "en": "NAEAB / ICAR Accredited ‘A’ Grade (Score 3.12 / 4.0)",
@@ -78,14 +78,14 @@
       "icon": "GraduationCap"
     },
     {
-      "value": "14",
+      "value": "15",
       "label": {
         "en": "Constituent Colleges",
         "mr": "घटक महाविद्यालये"
       },
       "description": {
-        "en": "Spread across Western Maharashtra",
-        "mr": "पश्चिम महाराष्ट्रातील १० जिल्ह्यांत"
+        "en": "14 UG & 1 PG across Western Maharashtra",
+        "mr": "१४ पदवी व १ पदव्युत्तर (पश्चिम महाराष्ट्र)"
       },
       "icon": "Building2"
     },
@@ -102,16 +102,28 @@
       "icon": "Award"
     },
     {
-      "value": "4,560",
+      "value": "7,164 / 472",
       "label": {
-        "en": "Annual Diploma Intake",
-        "mr": "वार्षिक पदविका प्रवेश क्षमता"
+        "en": "Annual Intake (UG & PG)",
+        "mr": "वार्षिक प्रवेश क्षमता (पदवी व पदव्युत्तर)"
       },
       "description": {
-        "en": "Across 82 polytechnics and tech schools",
-        "mr": "८२ तंत्र विद्यालये व तंत्रनिकेतनांमध्ये"
+        "en": "UG: 7,164 Seats • PG: 472 Seats",
+        "mr": "पदवी (UG): ७,१६४ जागा • पदव्युत्तर (PG): ४७२ जागा"
       },
       "icon": "Users"
+    },
+    {
+      "value": "88 (66 + 22)",
+      "label": {
+        "en": "Tech Schools & Polytechnics",
+        "mr": "कृषि तंत्र विद्यालये व तंत्रनिकेतने"
+      },
+      "description": {
+        "en": "66 Agri. Tech. Schools & 22 Agri. Polytechnics • Annual Intake: 5,040",
+        "mr": "६६ कृषि तंत्र विद्यालये व २२ कृषि तंत्रनिकेतने • वार्षिक प्रवेश क्षमता: ५,०४०"
+      },
+      "icon": "BookOpen"
     }
   ],
   "mandate": {
@@ -250,8 +262,8 @@
       },
       "count": "Ph.D. in 15+ Disciplines",
       "description": {
-        "en": "Advanced research degrees at Post Graduate Institute (PGI) Rahuri, Dr. ASCAET Rahuri, and Ph.D. in Agril. Meteorology at Pune.",
-        "mr": "पदव्युत्तर संस्था राहुरी, डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय आणि पुणे येथे संशोधन पदवी."
+        "en": "Advanced research degrees at Government Post Graduate Institute, Rahuri, Dr. ASCAET Rahuri, and Ph.D. in Agril. Meteorology at Pune.",
+        "mr": "शासकीय पदव्युत्तर संस्था, राहुरी, डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय आणि पुणे येथे संशोधन पदवी."
       },
       "link": "/education/masters-doctoral"
     }
@@ -263,7 +275,7 @@
         "mr": "हाय-टेक पुष्पशेती व संरक्षित शेती प्रकल्प"
       },
       "location": {
-        "en": "College of Agriculture, Pune",
+        "en": "Government College of Agriculture, Pune",
         "mr": "कृषि महाविद्यालय, पुणे"
       },
       "desc": {
@@ -340,7 +352,7 @@
     {
       "text": {
         "en": "Mahatma Phule Krishi Vidyapeeth, Rahuri is the first State Agriculture University in Maharashtra established in 1969 having its jurisdiction in 10 districts of Western Maharashtra. Director of Instruction shoulders the responsibility of leading the education of the University.",
-        "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी हे महाराष्ट्रातील पहिले राज्य कृषि विद्यापीठ असून त्याची स्थापना २९ मार्च १९६८ रोजी झाली. विद्यापीठाचे कार्यक्षेत्र पश्चिम महाराष्ट्रातील १० जिल्ह्यांमध्ये पसरलेले असून शिक्षण संचालक विद्यापीठाच्या शैक्षणिक उपक्रमांचे नेतृत्व करतात."
+        "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी हे महाराष्ट्रातील पहिले राज्य कृषि विद्यापीठ असून त्याची स्थापना १९६९ मध्ये झाली. विद्यापीठाचे कार्यक्षेत्र पश्चिम महाराष्ट्रातील १० जिल्ह्यांमध्ये पसरलेले असून शिक्षण संचालक विद्यापीठाच्या शैक्षणिक उपक्रमांचे नेतृत्व करतात."
       },
       "order": 1
     },

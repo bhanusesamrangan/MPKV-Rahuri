@@ -887,9 +887,9 @@ export const ResearchAgroClimaticZonesView: React.FC<ResearchAgroClimaticZonesVi
 
         {/* 2. Zone Agro-Ecological Profile Bento Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:border-blue-300 transition-all">
+          <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:border-amber-300 transition-all">
             <div className="flex items-center gap-2 text-stone-500 text-xs font-bold uppercase tracking-wider">
-              <CloudRain className="w-4 h-4 text-blue-600" />
+              <CloudRain className="w-4 h-4 text-orange-600" />
               <span>{language === 'mr' ? 'वार्षिक पर्जन्यमान' : 'Annual Rainfall'}</span>
             </div>
             <div className="text-xl sm:text-2xl font-black text-slate-900 mt-2 font-serif">
@@ -1081,9 +1081,9 @@ export const ResearchAgroClimaticZonesView: React.FC<ResearchAgroClimaticZonesVi
                               <a
                                 key={pIdx}
                                 href={`tel:${cleanNum}`}
-                                className="text-blue-700 hover:text-blue-900 hover:underline font-semibold inline-flex items-center gap-1 bg-blue-50/80 px-2 py-0.5 rounded-md border border-blue-200 transition-colors"
+                                className="text-orange-700 hover:text-orange-900 hover:underline font-semibold inline-flex items-center gap-1 bg-amber-50/80 px-2 py-0.5 rounded-md border border-amber-200 transition-colors"
                               >
-                                <Phone className="w-2.5 h-2.5 text-blue-600" />
+                                <Phone className="w-2.5 h-2.5 text-orange-600" />
                                 <span>{trimmed}</span>
                               </a>
                             );

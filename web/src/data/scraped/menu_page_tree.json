@@ -440,8 +440,8 @@
           },
           {
             "title": {
-              "en": "Communication Centre & Radio 90.8 FM",
-              "mr": "संप्रेषण केंद्र व ९०.८ एफएम वाहिनी"
+              "en": "Community Radio, Phule Krishi Vahini 90.8 FM",
+              "mr": "सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम"
             },
             "href": "/communication-centre",
             "slug": "extension-communication-center",
@@ -449,8 +449,8 @@
           },
           {
             "title": {
-              "en": "Extension Publications & Krishidarshani",
-              "mr": "विस्तार प्रकाशने व कृषिदर्शनी"
+              "en": "Publications",
+              "mr": "प्रकाशने"
             },
             "href": "/extension/publications",
             "slug": "extension-publications",
@@ -922,7 +922,7 @@
         "pages": [
           {
             "title": {
-              "en": "College of Agriculture, Pune",
+              "en": "Government College of Agriculture, Pune",
               "mr": "कृषि महाविद्यालय, पुणे"
             },
             "href": "https://acpune.co.in/index.php/student/alumni-association/",
@@ -931,7 +931,7 @@
           },
           {
             "title": {
-              "en": "College of Agriculture, Dhule",
+              "en": "Government College of Agriculture, Dhule",
               "mr": "कृषि महाविद्यालय, धुळे"
             },
             "href": "https://www.acdhule.edu.in/index.php?navFile=bcwCanvasShow&TYP=Alumni",
@@ -940,7 +940,7 @@
           },
           {
             "title": {
-              "en": "R. C. S. M. College of Agriculture, Kolhapur",
+              "en": "Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur",
               "mr": "रा.छ.शा.म. कृषि महाविद्यालय, कोल्हापूर"
             },
             "href": "https://www.ackolhapur.edu.in/alumni/",
@@ -949,8 +949,8 @@
           },
           {
             "title": {
-              "en": "Dr. A.S. College of Agril. Engg. & Tech., Rahuri",
-              "mr": "डॉ. अ.शि. कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी"
+              "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
+              "mr": "डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी"
             },
             "href": "https://agroneers-rahuri.web.app/",
             "slug": "https:--agroneers-rahuri.web.app-",
@@ -958,8 +958,8 @@
           },
           {
             "title": {
-              "en": "Post Graduate Institute, Rahuri",
-              "mr": "पदव्युत्तर महाविद्यालय, राहुरी"
+              "en": "Government Post Graduate Institute, Rahuri",
+              "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
             },
             "href": "https://forms.gle/o683q2NqRjbhfa4E7",
             "slug": "https:--forms.gle-o683q2nqrjbhfa4e7",

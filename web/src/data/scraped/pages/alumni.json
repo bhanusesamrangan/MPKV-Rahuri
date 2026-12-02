@@ -41,8 +41,8 @@
   "paragraphs": [
     {
       "text": {
-        "en": "The alumni of Mahatma Phule Krishi Vidyapeeth, Rahuri hold a distinguished legacy spanning over a century, tracing back to the historic College of Agriculture, Pune (founded in 1907). Today, MPKV alumni hold leadership positions across the Indian Council of Agricultural Research (ICAR), Food and Agriculture Organization (FAO), civil services (IAS, IFS, IPS), state departments of agriculture, agricultural universities, multinational agribusiness enterprises, and progressive farming movements across the globe.",
-        "mr": "महात्मा फुले कृषि विद्यापीठ राहुरीच्या माजी विद्यार्थ्यांचा १०० हून अधिक वर्षांचा समृद्ध ऐतिहासिक वारसा आहे, ज्याची मुळे १९०७ मध्ये स्थापन झालेल्या ऐतिहासिक कृषी महाविद्यालय, पुणे येथे आहेत. आज मफुकृविचे माजी विद्यार्थी आयसीएआर (ICAR), जागतिक अन्न व कृषी संघटना (FAO), नागरी सेवा (IAS, IFS, IPS), कृषी विभाग, आंतरराष्ट्रीय कृषी विद्यापीठे, बहुराष्ट्रीय कृषी कंपन्या आणि प्रगतशील शेतकरी चळवळींमध्ये देश-विदेशात सर्वोच्च पदांवर कार्यरत आहेत."
+        "en": "The alumni of Mahatma Phule Krishi Vidyapeeth, Rahuri hold a distinguished legacy spanning over a century, tracing back to the historic Government College of Agriculture, Pune (founded in 1907). Today, MPKV alumni hold leadership positions across the Indian Council of Agricultural Research (ICAR), Food and Agriculture Organization (FAO), civil services (IAS, IFS, IPS), state departments of agriculture, agricultural universities, multinational agribusiness enterprises, and progressive farming movements across the globe.",
+        "mr": "महात्मा फुले कृषि विद्यापीठ राहुरीच्या माजी विद्यार्थ्यांचा १०० हून अधिक वर्षांचा समृद्ध ऐतिहासिक वारसा आहे, ज्याची मुळे १९०७ मध्ये स्थापन झालेल्या ऐतिहासिक शासकीय कृषि महाविद्यालय, पुणे येथे आहेत. आज मफुकृविचे माजी विद्यार्थी आयसीएआर (ICAR), जागतिक अन्न व कृषी संघटना (FAO), नागरी सेवा (IAS, IFS, IPS), कृषी विभाग, आंतरराष्ट्रीय कृषी विद्यापीठे, बहुराष्ट्रीय कृषी कंपन्या आणि प्रगतशील शेतकरी चळवळींमध्ये देश-विदेशात सर्वोच्च पदांवर कार्यरत आहेत."
       },
       "order": 1
     },
@@ -93,7 +93,7 @@
           },
           {
             "text": {
-              "en": "College of Agriculture, Pune Alumni Association",
+              "en": "Government College of Agriculture, Pune Alumni Association",
               "mr": "कृषि महाविद्यालय, पुणे माजी विद्यार्थी संघ"
             }
           },
@@ -126,7 +126,7 @@
           },
           {
             "text": {
-              "en": "College of Agriculture, Dhule Alumni Association",
+              "en": "Government College of Agriculture, Dhule Alumni Association",
               "mr": "कृषि महाविद्यालय, धुळे माजी विद्यार्थी संघ"
             }
           },
@@ -159,7 +159,7 @@
           },
           {
             "text": {
-              "en": "R. C. S. M. College of Agriculture, Kolhapur Alumni Association",
+              "en": "Rajarshee Chhatrapati Shahu Maharaj Government College of Agriculture, Kolhapur Alumni Association",
               "mr": "रा.छ.शा.म. कृषि महाविद्यालय, कोल्हापूर माजी विद्यार्थी संघ"
             }
           },
@@ -225,14 +225,14 @@
           },
           {
             "text": {
-              "en": "Post Graduate Institute (PGI), Rahuri Alumni Association",
-              "mr": "पदव्युत्तर महाविद्यालय (PGI), राहुरी माजी विद्यार्थी संघ"
+              "en": "Government Post Graduate Institute, Rahuri Alumni Association",
+              "mr": "शासकीय पदव्युत्तर संस्था, राहुरी माजी विद्यार्थी संघ"
             }
           },
           {
             "text": {
-              "en": "Post Graduate Institute, Rahuri",
-              "mr": "पदव्युत्तर संस्था, राहुरी"
+              "en": "Government Post Graduate Institute, Rahuri",
+              "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
             }
           },
           {

@@ -461,16 +461,16 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     "id": "page_dr-as-caet-rahuri",
     "title": {
-      "en": "Dr. A.S. College of Agricultural Engineering & Technology",
-      "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय"
+      "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri",
+      "mr": "डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी"
     },
     "subtitle": {
       "en": "Colleges • MPKV Rahuri",
       "mr": "Colleges • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Dr. A.S. College of Agricultural Engineering & Technology, under Education category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय अधिकृत माहिती पृष्ठ."
+      "en": "Official institutional portal section of Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri, under Education category.",
+      "mr": "महात्मा फुले कृषि विद्यापीठाचे डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी अधिकृत माहिती पृष्ठ."
     },
     "href": "/dr-as-caet-rahuri",
     "category": "academics",
@@ -482,8 +482,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "dr as caet rahuri",
       "education",
       "colleges",
-      "dr. a.s. college of agricultural engineering & technology",
-      "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय"
+      "dr. annasaheb shinde government college of agricultural engineering & technology, rahuri",
+      "डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी"
     ]
   },
   {
@@ -1133,16 +1133,16 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     "id": "page_extension-communication-center",
     "title": {
-      "en": "Communication Centre & Radio 90.8 FM",
-      "mr": "संप्रेषण केंद्र व ९०.८ एफएम वाहिनी"
+      "en": "Community Radio, Phule Krishi Vahini 90.8 FM",
+      "mr": "सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम"
     },
     "subtitle": {
       "en": "Extension Overview & Centers • MPKV Rahuri",
       "mr": "Extension Overview & Centers • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Communication Centre & Radio 90.8 FM, under Extension category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे संप्रेषण केंद्र व ९०.८ एफएम वाहिनी अधिकृत माहिती पृष्ठ."
+      "en": "Official institutional portal section of Community Radio, Phule Krishi Vahini 90.8 FM, under Extension category.",
+      "mr": "महात्मा फुले कृषि विद्यापीठाचे सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम अधिकृत माहिती पृष्ठ."
     },
     "href": "/extension-communication-center",
     "category": "extension",
@@ -1154,8 +1154,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "extension communication center",
       "extension",
       "extension overview & centers",
-      "communication centre & radio 90.8 fm",
-      "संप्रेषण केंद्र व ९०.८ एफएम वाहिनी"
+      "community radio, phule krishi vahini 90.8 fm",
+      "सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम"
     ]
   },
   {
@@ -1245,16 +1245,16 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     "id": "page_extension-publications",
     "title": {
-      "en": "Extension Publications & Krishidarshani",
-      "mr": "विस्तार प्रकाशने व कृषिदर्शनी"
+      "en": "Publications",
+      "mr": "प्रकाशने"
     },
     "subtitle": {
       "en": "Extension Overview & Centers • MPKV Rahuri",
       "mr": "Extension Overview & Centers • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Extension Publications & Krishidarshani, under Extension category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे विस्तार प्रकाशने व कृषिदर्शनी अधिकृत माहिती पृष्ठ."
+      "en": "Official institutional portal section of Publications, under Extension category.",
+      "mr": "महात्मा फुले कृषि विद्यापीठाचे प्रकाशने अधिकृत माहिती पृष्ठ."
     },
     "href": "/extension-publications",
     "category": "extension",
@@ -1263,11 +1263,11 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "विस्तार व केव्हीके"
     },
     "keywords": [
+      "publications",
       "extension publications",
       "extension",
       "extension overview & centers",
-      "extension publications & krishidarshani",
-      "विस्तार प्रकाशने व कृषिदर्शनी"
+      "प्रकाशने"
     ]
   },
   {
@@ -2111,16 +2111,16 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     "id": "page_post-graduate-institute-rahuri",
     "title": {
-      "en": "Post Graduate Institute (PGI), Rahuri",
-      "mr": "पदव्युत्तर संस्था (PGI), राहुरी"
+      "en": "Government Post Graduate Institute, Rahuri",
+      "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
     },
     "subtitle": {
       "en": "Colleges • MPKV Rahuri",
       "mr": "Colleges • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Post Graduate Institute (PGI), Rahuri, under Education category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे पदव्युत्तर संस्था (PGI), राहुरी अधिकृत माहिती पृष्ठ."
+      "en": "Official institutional portal section of Government Post Graduate Institute, Rahuri, under Education category.",
+      "mr": "महात्मा फुले कृषि विद्यापीठाचे शासकीय पदव्युत्तर संस्था, राहुरी अधिकृत माहिती पृष्ठ."
     },
     "href": "/post-graduate-institute-rahuri",
     "category": "academics",
@@ -2132,8 +2132,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "post graduate institute rahuri",
       "education",
       "colleges",
-      "post graduate institute (pgi), rahuri",
-      "पदव्युत्तर संस्था (PGI), राहुरी"
+      "government post graduate institute, rahuri",
+      "शासकीय पदव्युत्तर संस्था, राहुरी"
     ]
   },
   {
@@ -2610,6 +2610,39 @@ export const SEARCH_INDEX: SearchItem[] = [
       "technology & releases",
       "crop varieties released",
       "विकसित पीक वाण"
+    ]
+  },
+  {
+    "id": "page_national-honours-awards",
+    "title": {
+      "en": "National Honours & Awards",
+      "mr": "राष्ट्रीय सन्मान व पुरस्कार"
+    },
+    "subtitle": {
+      "en": "ICAR Standing, PPV&FRA & AICRP Recognitions",
+      "mr": "ICAR मानांकन, PPV&FRA व AICRP पुरस्कार"
+    },
+    "description": {
+      "en": "Official roll of honour showcasing MPKV Rahuri's ICAR Grade 'A' standing, PPV&FRA national awards, Best AICRP Research Centre honours, and Golden Jubilee laurels.",
+      "mr": "महात्मा फुले कृषी विद्यापीठ राहुरीचे ICAR 'अ' श्रेणी मानांकन, PPV&FRA राष्ट्रीय पुरस्कार, सर्वोत्कृष्ट AICRP केंद्रे व सुवर्ण महोत्सवी सन्मान."
+    },
+    "href": "/national-honours-awards",
+    "category": "pages",
+    "categoryLabel": {
+      "en": "University Honours",
+      "mr": "विद्यापीठ सन्मान"
+    },
+    "keywords": [
+      "national honours",
+      "awards",
+      "honours",
+      "icar",
+      "ppvfra",
+      "aicrp",
+      "accreditation",
+      "recognitions",
+      "राष्ट्रीय सन्मान",
+      "पुरस्कार"
     ]
   },
   {
@@ -3201,16 +3234,16 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     "id": "service_audio_songs",
     "title": {
-      "en": "MPKV University Song & Maharashtra Rajya Geet",
-      "mr": "मफुकृवि विद्यापीठ गीत व महाराष्ट्र राज्यगीत"
+      "en": "National Anthem, MPKV University Song & Maharashtra Rajya Geet",
+      "mr": "राष्ट्रगीत, मफुकृवि विद्यापीठ गीत व महाराष्ट्र राज्यगीत"
     },
     "subtitle": {
       "en": "Official Audio Center • MPKV Rahuri",
       "mr": "अधिकृत ऑडिओ कक्ष • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Listen to the official MPKV University anthem and the Maharashtra State song (Garja Maharashtra Majha).",
-      "mr": "महात्मा फुले कृषि विद्यापीठ अधिकृत विद्यापीठ गीत आणि गर्जा महाराष्ट्र माझा राज्यगीत ऐका."
+      "en": "Listen to the National Anthem of India (Jana Gana Mana), official MPKV University anthem, and Maharashtra State song (Garja Maharashtra Majha).",
+      "mr": "भारताचे राष्ट्रगीत (जन गण मन), महात्मा फुले कृषि विद्यापीठ अधिकृत विद्यापीठ गीत आणि गर्जा महाराष्ट्र माझा राज्यगीत ऐका."
     },
     "href": "/audio-center",
     "category": "facilities",
@@ -3219,10 +3252,14 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "ग्रंथालय व सुविधा"
     },
     "keywords": [
+      "national anthem",
+      "jana gana mana",
       "university song",
       "rajya geet",
       "audio",
       "anthem",
+      "राष्ट्रगीत",
+      "जन गण मन",
       "विद्यापीठ गीत",
       "राज्यगीत",
       "गाणे"
@@ -3235,16 +3272,16 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     "id": "portal_alumni_caet",
     "title": {
-      "en": "Dr. A.S. College of Agril. Engg. & Tech. Alumni Portal (Agroneers)",
-      "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय माजी विद्यार्थी संघ (Agroneers)"
+      "en": "Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri Alumni Portal (Agroneers)",
+      "mr": "डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी माजी विद्यार्थी संघ (Agroneers)"
     },
     "subtitle": {
       "en": "Official CAET Alumni Association • Global Network",
       "mr": "अधिकृत माजी विद्यार्थी संघटना • जागतिक नेटवर्क"
     },
     "description": {
-      "en": "Official alumni web portal for Dr. A.S. College of Agricultural Engineering and Technology (CAET), MPKV Rahuri.",
-      "mr": "डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी अधिकृत माजी विद्यार्थी वेब पोर्टल."
+      "en": "Official alumni web portal for Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri.",
+      "mr": "डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी अधिकृत माजी विद्यार्थी वेब पोर्टल."
     },
     "href": "https://agroneers-rahuri.web.app/",
     "external": true,

@@ -67,7 +67,7 @@ const DISTRICT_ADVISORIES_DATA: DistrictAdvisory[] = [
     name: { en: 'Ahilyanagar (Ahmednagar)', mr: 'अहिल्यानगर (अहमदनगर)' },
     region: 'scarcity',
     zone: { en: 'Scarcity Zone', mr: 'अवर्षण प्रवण क्षेत्र' },
-    station: { en: 'Agromet Cell, Dr. AS CAET Rahuri', mr: 'कृषि हवामान विभाग, डॉ. अ.शि. कृषि अभियांत्रिकी महाविद्यालय, राहुरी' },
+    station: { en: 'Agromet Cell, Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri', mr: 'कृषि हवामान विभाग, डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी' },
     keyCrops: {
       en: 'Sugarcane, Pomegranate, Onion, Chickpea, Sorghum, Wheat',
       mr: 'ऊस, डाळिंब, कांदा, हरभरा, रब्बी ज्वारी, गहू',
@@ -301,7 +301,7 @@ const DISTRICT_ADVISORIES_DATA: DistrictAdvisory[] = [
     name: { en: 'Pune', mr: 'पुणे' },
     region: 'plain',
     zone: { en: 'Western Ghats, Sub-Montane & Transition', mr: 'पश्चिम घाट, उप-पर्वतीय व मध्य संक्रमण क्षेत्र' },
-    station: { en: 'College of Agriculture, Pune / IMD Shivajinagar', mr: 'कृषी महाविद्यालय, पुणे व भारतीय हवामान विभाग, शिवाजीनगर' },
+    station: { en: 'Government College of Agriculture, Pune / IMD Shivajinagar', mr: 'शासकीय कृषि महाविद्यालय, पुणे व भारतीय हवामान विभाग, शिवाजीनगर' },
     keyCrops: {
       en: 'Sugarcane, Vegetables, Floriculture, Soybean, Wheat',
       mr: 'ऊस, भाजीपाला, फुलशेती, सोयाबीन, गहू',
@@ -553,7 +553,7 @@ export const AgroAdvisoryView: React.FC<{ pageData?: any }> = ({ pageData }) => 
               </div>
 
               {/* Title & Subtitle */}
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.45]">
                 {language === 'mr'
                   ? 'साप्ताहिक कृषी हवामान सल्ला व आकस्मिक पीक नियोजन'
                   : 'Weekly Agro-Met Advisory & Contingency Crop Plans'}

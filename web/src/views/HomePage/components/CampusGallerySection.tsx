@@ -54,7 +54,7 @@ export const CampusGallerySection: React.FC = () => {
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
 
   // Audio player state
-  const [activeAudioKey, setActiveAudioKey] = useState<'rajyageet' | 'mpkv' | 'icar' | null>(null);
+  const [activeAudioKey, setActiveAudioKey] = useState<'anthem' | 'rajyageet' | 'mpkv' | 'icar' | null>(null);
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -106,8 +106,8 @@ export const CampusGallerySection: React.FC = () => {
       id: 'gal_engineering',
       category: 'campus',
       title: {
-        en: 'Dr. Annasaheb Shinde College of Agricultural Engineering & Technology',
-        mr: 'डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय संकुल'
+        en: 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri',
+        mr: 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी'
       },
       subtitle: {
         en: 'Premier national institute for farm mechanization, precision drone robotics, and renewable energy research.',
@@ -262,6 +262,13 @@ export const CampusGallerySection: React.FC = () => {
 
   // Audio stream & file control
   const audioTracks = {
+    anthem: {
+      id: 'anthem',
+      titleMr: 'भारताचे राष्ट्रगीत',
+      titleEn: 'National Anthem of India',
+      subMr: 'जन गण मन',
+      src: '/media/audio/NationalAnthem.mp3'
+    },
     rajyageet: {
       id: 'rajyageet',
       titleMr: 'महाराष्ट्र राज्यगीत',
@@ -285,7 +292,7 @@ export const CampusGallerySection: React.FC = () => {
     }
   };
 
-  const handlePlayAudio = (trackKey: 'rajyageet' | 'mpkv' | 'icar') => {
+  const handlePlayAudio = (trackKey: 'anthem' | 'rajyageet' | 'mpkv' | 'icar') => {
     if (activeAudioKey === trackKey && isPlayingAudio) {
       if (audioRef.current) {
         audioRef.current.pause();
@@ -751,6 +758,23 @@ export const CampusGallerySection: React.FC = () => {
           {/* Interactive Audio Tracks & Live Radio Controls */}
           <div className="flex flex-wrap items-center gap-3">
             
+            {/* National Anthem */}
+            <button
+              onClick={() => handlePlayAudio('anthem')}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
+                activeAudioKey === 'anthem' && isPlayingAudio
+                  ? 'bg-orange-400 text-slate-950 ring-2 ring-orange-300'
+                  : 'bg-slate-800 hover:bg-slate-700 text-orange-200 border border-slate-600'
+              }`}
+            >
+              {activeAudioKey === 'anthem' && isPlayingAudio ? (
+                <Pause className="w-3.5 h-3.5 fill-slate-950" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5 text-orange-400" />
+              )}
+              <span>{language === 'mr' ? 'राष्ट्रगीत' : 'National Anthem'}</span>
+            </button>
+
             {/* Rajya Geet */}
             <button
               onClick={() => handlePlayAudio('rajyageet')}

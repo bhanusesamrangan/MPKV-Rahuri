@@ -27,8 +27,8 @@ export const ResearchCoordinationTree: React.FC = () => {
       id: 'hq',
       titleEn: '1. ADR (Head Quarter)',
       titleMr: '१. सहयोगी संशोधन संचालक (मुख्यालय, राहुरी)',
-      color: 'bg-[#ebf7fa] border-[#64b5d6] text-slate-800',
-      badgeColor: 'bg-[#d8eff6] text-[#0a4863] border-[#64b5d6]',
+      color: 'bg-yellow-50 border-yellow-300 text-slate-800',
+      badgeColor: 'bg-yellow-100 text-amber-900 border-yellow-300',
       officerEn: 'Dy. Director of Res. - 03',
       officerMr: 'उपसंचालक संशोधन - ०३',
       detailsEn: 'Economics, Animal Science, Agricultural Engineering, Research Editor',
@@ -49,8 +49,8 @@ export const ResearchCoordinationTree: React.FC = () => {
       id: 'sub-montane',
       titleEn: '3. ADR, Sub-Montane Zone (ZARS, Kolhapur)',
       titleMr: '३. सहयोगी संशोधन संचालक, उप-पर्वतीय विभाग (वि.कृ.सं. केंद्र, कोल्हापूर)',
-      color: 'bg-[#fbf1e8] border-[#d48b50] text-slate-800',
-      badgeColor: 'bg-[#f6dfcc] text-[#78390f] border-[#d48b50]',
+      color: 'bg-amber-50 border-amber-300 text-slate-800',
+      badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
       officerEn: 'Regional Command Center',
       officerMr: 'विभागीय मुख्य केंद्र',
       detailsEn: 'RSIRS Kolhapur, Gadhinglaj, Karad, Vadgaon Maval',
@@ -71,8 +71,8 @@ export const ResearchCoordinationTree: React.FC = () => {
       id: 'scarcity',
       titleEn: '5. ADR, Scarcity Zone (ZARS, Solapur)',
       titleMr: '५. सहयोगी संशोधन संचालक, अवर्षण विभाग (वि.कृ.सं. केंद्र, सोलापूर)',
-      color: 'bg-[#eaf3fb] border-[#5d9cec] text-slate-800',
-      badgeColor: 'bg-[#d2e6f9] text-[#1e3a8a] border-[#5d9cec]',
+      color: 'bg-orange-50 border-orange-300 text-slate-800',
+      badgeColor: 'bg-orange-100 text-orange-900 border-orange-300',
       officerEn: 'Regional Command Center',
       officerMr: 'विभागीय मुख्य केंद्र',
       detailsEn: 'ARS Mohol, Jeur, Pandharpur, Chas, Padegaon, Savalvihir, Shrirampur, Dhule, Lakhmapur, Jadhavwadi',
@@ -84,16 +84,16 @@ export const ResearchCoordinationTree: React.FC = () => {
     <div className="w-full bg-gradient-to-b from-white via-[#fcfbf7] to-white rounded-3xl border-2 border-stone-200/90 shadow-md p-6 sm:p-8 lg:p-10 space-y-8 overflow-hidden relative">
 
       {/* Background Decorative Graphic */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-50/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-amber-50/50 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-50/40 rounded-full blur-3xl pointer-events-none" />
 
       {/* 1. Header Banner */}
       <div className="text-center space-y-2 relative z-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-blue-950 border border-blue-300 text-xs font-bold uppercase tracking-wider">
-          <GitFork className="w-3.5 h-3.5 text-blue-700" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider">
+          <GitFork className="w-3.5 h-3.5 text-amber-700" />
           <span>{language === 'mr' ? 'संशोधन समन्वय कार्यप्रणाली' : 'Research Coordination Mechanism'}</span>
         </div>
-        <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0c3866] font-serif tracking-tight">
+        <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-serif tracking-tight">
           {language === 'mr' ? 'संशोधन प्रशासकीय उतरंड व समन्वय संरचना' : 'Research Coordination Mechanism Flowchart'}
         </h3>
         <p className="text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto font-medium">
@@ -108,40 +108,40 @@ export const ResearchCoordinationTree: React.FC = () => {
 
         {/* Tier 1: Vice Chancellor */}
         <div className="w-full max-w-[340px] flex flex-col items-center">
-          <div className="w-full bg-[#0c3866] text-white px-6 py-3.5 rounded-2xl shadow-lg border-2 border-blue-400 text-center hover:scale-105 transition-transform duration-300">
-            <div className="text-[10px] font-extrabold uppercase tracking-widest text-blue-200">
+          <div className="w-full bg-gradient-to-br from-amber-50 via-[#fefce8] to-orange-50 text-slate-900 px-6 py-3.5 rounded-2xl shadow-sm border-2 border-amber-400 text-center hover:scale-105 transition-transform duration-300">
+            <div className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800">
               {language === 'mr' ? 'सर्वोच्च वैधानिक नेतृत्व' : 'Apex Statutory Authority'}
             </div>
-            <div className="text-base sm:text-lg font-black tracking-wide font-serif mt-0.5">
+            <div className="text-base sm:text-lg font-black tracking-wide font-serif mt-0.5 text-slate-900">
               {language === 'mr' ? 'कुलगुरू' : 'Vice Chancellor'}
             </div>
-            <div className="text-[11px] text-blue-100/90 font-medium mt-0.5">
+            <div className="text-[11px] text-amber-900/80 font-medium mt-0.5">
               MPKV Rahuri
             </div>
           </div>
 
           {/* Stem Line Down to Tier 2 */}
-          <div className="w-0.5 h-8 bg-blue-700 relative">
-            <div className="absolute -bottom-1 -left-[3px] w-2 h-2 rounded-full bg-blue-800" />
+          <div className="w-0.5 h-8 bg-amber-500 relative">
+            <div className="absolute -bottom-1 -left-[3px] w-2 h-2 rounded-full bg-amber-600" />
           </div>
         </div>
 
         {/* Tier 2: Director of Research */}
         <div className="w-full max-w-[380px] flex flex-col items-center">
-          <div className="w-full bg-[#0a6659] text-white px-6 py-3.5 rounded-2xl shadow-lg border-2 border-teal-300 text-center hover:scale-105 transition-transform duration-300">
-            <div className="text-[10px] font-extrabold uppercase tracking-widest text-teal-200">
+          <div className="w-full bg-gradient-to-br from-emerald-50 via-[#f2fbf6] to-teal-50 text-slate-900 px-6 py-3.5 rounded-2xl shadow-sm border-2 border-emerald-400 text-center hover:scale-105 transition-transform duration-300">
+            <div className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-800">
               {language === 'mr' ? 'संशोधन प्रमुख व समन्वयक' : 'Executive Research Head'}
             </div>
-            <div className="text-base sm:text-lg font-black tracking-wide font-serif mt-0.5">
+            <div className="text-base sm:text-lg font-black tracking-wide font-serif mt-0.5 text-slate-900">
               {language === 'mr' ? 'संचालक संशोधन' : 'Director of Research'}
             </div>
-            <div className="text-[11px] text-teal-100/90 font-medium mt-0.5">
+            <div className="text-[11px] text-emerald-900/80 font-medium mt-0.5">
               Dr. Prashant S. Bodake
             </div>
           </div>
 
           {/* Stem Line Down to Fork */}
-          <div className="w-0.5 h-8 bg-[#0a6659]" />
+          <div className="w-0.5 h-8 bg-emerald-500" />
         </div>
 
         {/* Tier 3: Two-Way Branching Fork (Horizontal Bar) */}
@@ -163,8 +163,8 @@ export const ResearchCoordinationTree: React.FC = () => {
           <div className="md:col-span-6 space-y-4 flex flex-col">
 
             {/* Left Branch Header Box */}
-            <div className="w-full bg-[#dff1fa] text-[#0a4863] border-2 border-[#54a4c7] p-3.5 rounded-2xl text-center shadow-xs">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-cyan-800 block">
+            <div className="w-full bg-orange-50 text-orange-950 border-2 border-orange-300 p-3.5 rounded-2xl text-center shadow-xs">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-orange-800 block">
                 Zonal Regional Leadership
               </span>
               <h4 className="text-sm sm:text-base font-bold font-serif">
@@ -241,25 +241,25 @@ export const ResearchCoordinationTree: React.FC = () => {
 
             {/* Connecting Stem Line */}
             <div className="w-full flex justify-center py-0.5">
-              <div className="w-0.5 h-5 bg-blue-400" />
+              <div className="w-0.5 h-5 bg-amber-400" />
             </div>
 
             {/* Heads of Departments & Principal Investigators (PIs) Card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#f4f9ff] border-2 border-[#89bde6] shadow-xs space-y-3">
-              <div className="bg-[#e2edfa] text-[#1b4b7a] font-bold px-3 py-1.5 rounded-xl border border-[#6ba4d8] text-center text-xs sm:text-sm">
+            <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border-2 border-amber-300 shadow-xs space-y-3">
+              <div className="bg-amber-100 text-amber-950 font-bold px-3 py-1.5 rounded-xl border border-amber-300 text-center text-xs sm:text-sm">
                 {language === 'mr' ? 'विभाग प्रमुख व प्रकल्प समन्वयक' : 'Heads of Depts and PIs'}
               </div>
 
               <div className="space-y-2 text-xs text-slate-800 font-semibold">
-                <div className="p-2.5 rounded-xl bg-white border border-blue-200 flex items-center justify-between">
+                <div className="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
                   <span>{language === 'mr' ? '१. कृषी विद्याशाखा' : '1. Faculty of Agriculture'}</span>
-                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-50 text-blue-900">
+                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">
                     {language === 'mr' ? 'शैक्षणिक प्रमुख' : 'Academic Lead'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-blue-200 flex items-center justify-between">
+                <div className="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
                   <span>{language === 'mr' ? '२. कृषी अभियांत्रिकी विद्याशाखा' : '2. Faculty of Agril. Engineering'}</span>
-                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-50 text-blue-900">
+                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-50 text-orange-900 border border-orange-200">
                     {language === 'mr' ? 'तांत्रिक प्रमुख' : 'Technology Lead'}
                   </span>
                 </div>
@@ -268,18 +268,18 @@ export const ResearchCoordinationTree: React.FC = () => {
 
             {/* Connecting Stem Line */}
             <div className="w-full flex justify-center py-0.5">
-              <div className="w-0.5 h-5 bg-rose-400" />
+              <div className="w-0.5 h-5 bg-emerald-400" />
             </div>
 
             {/* Research Schemes / Projects Destination Node (Verbatim from Chart) */}
-            <div className="w-full bg-[#faeaf0] text-[#78183c] border-2 border-[#d4658c] p-4 rounded-2xl text-center shadow-sm space-y-1">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-800 block">
+            <div className="w-full bg-emerald-50 text-emerald-950 border-2 border-emerald-400 p-4 rounded-2xl text-center shadow-sm space-y-1">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block">
                 Execution Matrix
               </span>
-              <h4 className="text-base sm:text-lg font-black font-serif text-[#78183c]">
+              <h4 className="text-base sm:text-lg font-black font-serif text-emerald-950">
                 {language === 'mr' ? 'संशोधन योजना व प्रकल्प' : 'Research Schemes / Projects'}
               </h4>
-              <p className="text-[11px] text-rose-950/80 font-medium">
+              <p className="text-[11px] text-emerald-900/80 font-medium">
                 {language === 'mr'
                   ? '८२ राज्य शासन योजनेतर योजना, ४५ ICAR-AICRP प्रकल्प व केंद्र पुरस्कृत योजना'
                   : '82 State Non-Plan Schemes, 45 ICAR-AICRP Projects & External Grants'}

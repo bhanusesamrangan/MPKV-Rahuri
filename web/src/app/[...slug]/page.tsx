@@ -24,6 +24,7 @@ import { CentralAdministrationView } from '@/views/Stakeholder/CentralAdministra
 import { AboutMahatmaPhuleView } from '@/views/About/AboutMahatmaPhuleView';
 import { MpkvAtAGlanceView } from '@/views/About/MpkvAtAGlanceView';
 import { ActStatuteView } from '@/views/About/ActStatuteView';
+import { NationalHonoursAwardsView } from '@/views/About/NationalHonoursAwardsView';
 import { FinanceAccountsView } from '@/views/Stakeholder/FinanceAccountsView';
 import { UniversityEngineerView } from '@/views/Stakeholder/UniversityEngineerView';
 import { CircularsView } from '@/views/Stakeholder/CircularsView';
@@ -1203,6 +1204,16 @@ export default async function CatchAllPage({ params }: PageProps) {
     fullPath === 'library/libcontact'
   ) {
     return <LibraryContactView pageData={page} />;
+  }
+
+  if (
+    pageSlug === 'national-honours-awards' ||
+    fullPath === 'national-honours-awards' ||
+    fullPath === 'honours-awards' ||
+    fullPath === 'national-honours' ||
+    fullPath === 'awards'
+  ) {
+    return <NationalHonoursAwardsView />;
   }
 
   // Default fallback for other pages

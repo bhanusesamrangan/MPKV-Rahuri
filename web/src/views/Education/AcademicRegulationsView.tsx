@@ -1,18 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   BookOpen,
-  UserCheck,
+  GraduationCap,
   Award,
-  ShieldAlert,
-  ChevronRight,
-  Download,
-  AlertCircle,
-  CheckCircle2,
   FileText,
-  Printer
+  Download,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+  Printer,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { printElement } from '@/utils/printElement';
@@ -25,7 +23,7 @@ interface AcademicRegulationsViewProps {
 
 export const AcademicRegulationsView: React.FC<AcademicRegulationsViewProps> = ({ pageData }) => {
   const { language, getBilingual } = useLanguage();
-  const [activeModule, setActiveModule] = useState<string>('credits');
+  const [diplomaOpen, setDiplomaOpen] = useState<boolean>(true);
 
   const breadcrumbItems = pageData?.breadcrumb || [
     { title: { en: 'Education', mr: 'शिक्षण' }, href: '/education/at-a-glance' },
@@ -33,119 +31,76 @@ export const AcademicRegulationsView: React.FC<AcademicRegulationsViewProps> = (
     { title: { en: 'Academic Regulations', mr: 'शैक्षणिक नियमावली' } }
   ];
 
-  const heroTitle = pageData?.hero?.title || {
-    en: 'Comprehensive Academic Guidelines & Examination Rules',
-    mr: 'सर्वसमावेशक शैक्षणिक नियमावली व परीक्षा नियम'
+  const heroTitle = {
+    en: 'Academic Rules & Regulations',
+    mr: 'शैक्षणिक नियम व नियमावली'
   };
-  const heroSubtitle = pageData?.hero?.subtitle || {
-    en: 'Official rules governing admissions, credit systems, grading scales, attendance, examinations, and student discipline.',
-    mr: 'प्रवेश, श्रेयांक पद्धती, परीक्षा मूल्यमापन, हजेरी नियम आणि शिस्तविषयक अधिकृत नियमावली.'
+  const heroSubtitle = {
+    en: 'Official regulation documents published by MPKV Rahuri for Postgraduate (Master’s & Doctoral), Undergraduate (Bachelor’s), and Diploma programmes.',
+    mr: 'महात्मा फुले कृषि विद्यापीठ, राहुरीचे पदव्युत्तर व आचार्य, पदवी आणि पदविका अभ्यासक्रमांचे अधिकृत शैक्षणिक नियम व नियमावली दस्तऐवज.'
   };
-  const heroBadge = pageData?.hero?.badge || {
-    en: 'Approved by the Academic Council & ICAR Guidelines',
-    mr: 'विद्या परिषद व भा.कृ.अनु.प. मान्यताप्राप्त नियमावली'
+  const heroBadge = {
+    en: 'Official MPKV Academic Rules & Regulations',
+    mr: 'अधिकृत विद्यापीठ शैक्षणिक नियमावली'
   };
 
-  const modules = [
+  const singleDocuments = [
     {
-      id: 'credits',
-      title: { en: 'Credit Hours & Semester System', mr: 'श्रेयांक पद्धती व सत्रावधी' },
-      icon: BookOpen,
-      badge: 'Academic Framework',
-      points: [
-        {
-          en: 'The Academic Year is divided into two regular semesters, each comprising a minimum of 110 effective working days.',
-          mr: 'शैक्षणिक वर्ष दोन सत्रांमध्ये विभागलेले असून प्रत्येक सत्रात किमान ११० कामकाजाचे दिवस अनिवार्य असतात.'
-        },
-        {
-          en: 'One Credit represents one hour of theory lecture or two hours of laboratory/practical fieldwork per week.',
-          mr: '१ श्रेयांक म्हणजे दर आठवड्याला १ तास व्याख्यान किंवा २ तास प्रयोगशाळा/शेत प्रात्यक्षिक.'
-        },
-        {
-          en: 'Undergraduate students must complete the prescribed credit load (approx. 160–184 credits) across 8 semesters.',
-          mr: 'पदवी विद्यार्थ्यांसाठी ८ सत्रांतर्गत सुमारे १६० ते १८४ श्रेयांक यशस्वीरीत्या पूर्ण करणे बंधनकारक आहे.'
-        },
-        {
-          en: 'Continuous evaluation model: 20% Mid-term examination + 50% Semester-End theory + 30% Practical assessment.',
-          mr: 'सातत्यपूर्ण मूल्यमापन: २०% सत्रमध्य परीक्षा + ५०% सत्रांत लेखी परीक्षा + ३०% प्रात्यक्षिक परीक्षा.'
-        }
-      ]
-    },
-    {
-      id: 'attendance',
-      title: { en: 'Attendance & Examination Eligibility', mr: 'हजेरी व परीक्षा पात्रता' },
-      icon: UserCheck,
-      badge: 'Mandatory Policy',
-      points: [
-        {
-          en: 'Minimum 80% attendance in both theory and practicals separately is mandatory to appear for semester end examinations.',
-          mr: 'सत्रांत परीक्षेसाठी प्रत्येक विषयाच्या लेखी व प्रात्यक्षिक वर्गात स्वतंत्रपणे किमान ८०% हजेरी असणे अनिवार्य आहे.'
-        },
-        {
-          en: 'In genuine medical illness or official university sports/NSS deputation, a condolence up to 10% may be granted by Dean.',
-          mr: 'वैद्यकीय कारणे किंवा अधिकृत क्रीडा/रासेयो सहभागासाठी अधिष्ठात्यांच्या मान्यतेने कमाल १०% सवलत दिली जाऊ शकते.'
-        },
-        {
-          en: 'Students falling below 70% attendance are strictly treated as deregistered and must re-register the course when offered.',
-          mr: '७०% पेक्षा कमी हजेरी असणाऱ्या विद्यार्थ्यांना त्या विषयातून वगळले जाते व त्यांना तो विषय पुढील वर्षी पुन्हा लावावा लागतो.'
-        },
-        {
-          en: 'Biometric and digital RFID attendance records are monitored weekly at college level.',
-          mr: 'महाविद्यालयीन स्तरावर बायोमेट्रिक व डिजिटल हजेरी नोंदीचे साप्ताहिक परीक्षण केले जाते.'
-        }
-      ]
-    },
-    {
-      id: 'grading',
-      title: { en: 'Grading Scale & CGPA / OGPA Calculation', mr: 'गुणदान पद्धती व CGPA सूत्र' },
+      id: 'masters-doctoral',
+      title: {
+        en: "Master's & Doctoral (Postgraduate)",
+        mr: 'पदव्युत्तर व आचार्य (Postgraduate)'
+      },
+      level: {
+        en: 'Postgraduate & Ph.D. Programmes',
+        mr: 'पदव्युत्तर व आचार्य पदवी अभ्यासक्रम'
+      },
+      href: '/media/docs/regulations/masters_and_doctoral.pdf',
+      fileSize: '1.74 MB',
       icon: Award,
-      badge: 'Evaluation Standard',
-      points: [
-        {
-          en: '10-Point Scale Grading System: Grade Point = Marks obtained out of 100 divided by 10.',
-          mr: '१०-गुणी मूल्यमापन पद्धती: १०० पैकी मिळालेल्या गुणांना १० ने भागून ग्रेड पॉईंट निश्चित केला जातो.'
-        },
-        {
-          en: 'Minimum Grade Point required to pass a course is 5.00 out of 10.00 for UG and 6.50 for PG/Ph.D.',
-          mr: 'विषय उत्तीर्ण होण्यासाठी पदवी स्तरावर किमान ५.०० ग्रेड पॉईंट आणि पदव्युत्तर/पीएच.डी. स्तरावर ६.५० गुण आवश्यक आहेत.'
-        },
-        {
-          en: 'OGPA Criteria: 6.00 to 6.99 (Second Class); 7.00 to 7.99 (First Class); 8.00 and above (First Class with Distinction).',
-          mr: 'OGPA श्रेणी: ६.०० ते ६.९९ (द्वितीय श्रेणी); ७.०० ते ७.९९ (प्रथम श्रेणी); ८.०० व त्याहून अधिक (विशेष प्रावीण्य).'
-        },
-        {
-          en: 'Provision for Improvement Examination: Available once for passed courses with GP below 6.00.',
-          mr: 'गुण सुधारणा परीक्षा: ६.०० पेक्षा कमी ग्रेड पॉईंट असणाऱ्या उत्तीर्ण विषयांसाठी एकदा संधी.'
-        }
-      ]
+      accent: 'border-emerald-200 hover:border-emerald-400',
+      iconWrap: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      btnClass: 'bg-emerald-800 hover:bg-emerald-900 text-white'
     },
     {
-      id: 'conduct',
-      title: { en: 'Student Code of Conduct & Anti-Ragging', mr: 'विद्यार्थी आचारसंहिता व रॅगिंग प्रतिबंध' },
-      icon: ShieldAlert,
-      badge: 'Statutory Law',
-      points: [
-        {
-          en: 'Zero tolerance for ragging under Maharashtra Prohibition of Ragging Act, 1999 with immediate police reporting & expulsion.',
-          mr: 'महाराष्ट्र रॅगिंग प्रतिबंधक कायदा १९९९ नुसार रॅगिंगला पूर्णतः बंदी असून गुन्हा सिद्ध झाल्यास तात्काळ निष्कासन व पोलीस कारवाई होते.'
-        },
-        {
-          en: 'Mandatory submission of Anti-Ragging online affidavit by both student and parents on national portal during admission.',
-          mr: 'प्रवेशाच्या वेळी प्रत्येक विद्यार्थ्याने व पालकांनी राष्ट्रीय पोर्टलवर रॅगिंगविरोधी ऑनलाईन प्रतिज्ञापत्र देणे सक्तीचे आहे.'
-        },
-        {
-          en: '24x7 Anti-Ragging Squad and Student Grievance Redressal Committee active on every campus.',
-          mr: 'प्रत्येक संकुलात २४x७ कार्यरत अँटी-रॅगिंग पथक, सीसीटीव्ही नजर आणि विद्यार्थी तक्रार निवारण कक्ष सक्रिय.'
-        },
-        {
-          en: 'Strict dress code during practical fieldwork and laboratory classes for safety and discipline.',
-          mr: 'प्रयोगशाळा व प्रक्षेत्र प्रात्यक्षिकांच्या वेळी सुरक्षिततेसाठी अधिकृत गणवेश व सुरक्षा साधनांचा वापर अनिवार्य.'
-        }
-      ]
+      id: 'bachelors',
+      title: {
+        en: "Bachelor's (Undergraduate)",
+        mr: 'पदवी अभ्यासक्रम (Undergraduate)'
+      },
+      level: {
+        en: 'Undergraduate Degree Programmes',
+        mr: 'चार वर्षीय पदवी अभ्यासक्रम'
+      },
+      href: '/media/docs/regulations/bachelors.pdf',
+      fileSize: '1.54 MB',
+      icon: GraduationCap,
+      accent: 'border-amber-200 hover:border-amber-400',
+      iconWrap: 'bg-amber-50 text-amber-800 border-amber-200',
+      btnClass: 'bg-amber-700 hover:bg-amber-800 text-white'
     }
   ];
 
-  const currentModule = modules.find(m => m.id === activeModule) || modules[0];
+  const diplomaDocuments = [
+    {
+      id: 'diploma-2yr-mr',
+      title: {
+        en: 'Diploma (2 Year Marathi)',
+        mr: 'पदविका (२ वर्षे मराठी माध्यम)'
+      },
+      href: '/media/docs/regulations/diploma_2year_marathi.pdf',
+      fileSize: '1.00 MB'
+    },
+    {
+      id: 'diploma-3yr-en',
+      title: {
+        en: 'Diploma (3 Year English)',
+        mr: 'कृषि तंत्रनिकेतन पदविका (३ वर्षे इंग्रजी माध्यम)'
+      },
+      href: '/media/docs/regulations/diploma_3year_english.pdf',
+      fileSize: '1.88 MB'
+    }
+  ];
 
   return (
     <article className="min-h-screen bg-[#faf9f6] text-stone-800">
@@ -156,55 +111,33 @@ export const AcademicRegulationsView: React.FC<AcademicRegulationsViewProps> = (
         badge={heroBadge}
         theme="regulations"
         quickChips={[
-          { label: language === 'mr' ? 'श्रेयांक व सत्रावधी पद्धती' : 'Choice-Based Credit System' },
-          { label: language === 'mr' ? 'अनिवार्य ८०% हजेरी नियम' : 'Mandatory 80% Attendance' },
-          { label: language === 'mr' ? 'रॅगिंग प्रतिबंधक कायदा १९९९' : 'Anti-Ragging Act 1999 Zero Tolerance' }
+          { label: language === 'mr' ? 'पदव्युत्तर व आचार्य (PG)' : "Master's & Doctoral (Postgraduate)" },
+          { label: language === 'mr' ? 'पदवी अभ्यासक्रम (UG)' : "Bachelor's (Undergraduate)" },
+          { label: language === 'mr' ? 'पदविका (२ वर्षे मराठी / ३ वर्षे इंग्रजी)' : 'Diploma (2 Yr Marathi & 3 Yr English)' }
         ]}
       />
 
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-6 sm:py-8 space-y-16">
-        
-        {/* Anti-Ragging High-Priority Notice */}
-        <section aria-label="Statutory Warning">
-          <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4 shadow-xs">
-            <div className="p-3 rounded-xl bg-amber-500 text-stone-900 shrink-0">
-              <ShieldAlert className="w-6 h-6" />
-            </div>
-            <div className="space-y-1 flex-1">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-900">
-                  {language === 'mr' ? 'वैधानिक इशारा' : 'Statutory Notice'}
-                </span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold border border-rose-200">
-                  {language === 'mr' ? 'रॅगिंग प्रतिबंधक कायदा १९९९' : 'Zero Tolerance Policy'}
-                </span>
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-stone-900">
-                {language === 'mr' ? 'विद्यापीठात रॅगिंगला पूर्णतः बंदी आहे' : 'Ragging is a Cognizable & Punishable Offence'}
-              </h3>
-              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                {language === 'mr'
-                  ? 'महाराष्ट्र शासनाच्या रॅगिंग प्रतिबंधक कायदा १९९९ नुसार कोणत्याही स्वरूपाची रॅगिंग करणाऱ्यास २ वर्षांचा कारावास व १०,००० रुपये दंडाची शिक्षा होऊ शकते. तक्रारीसाठी २४x७ राष्ट्रीय हेल्पलाईन: १८००-१८०-५५२२.'
-                  : 'Ragging in any form is strictly banned. Any student found guilty will be expelled immediately and handed over to the police under the Maharashtra Prohibition of Ragging Act, 1999. 24x7 National Toll-Free Helpline: 1800-180-5522.'}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Tabbed Regulation Modules */}
-        <section aria-labelledby="modules-heading" className="space-y-6">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-6 sm:py-8 space-y-10">
+        <section aria-labelledby="regulations-heading" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 tracking-wider uppercase mb-1">
                 <FileText className="w-3.5 h-3.5 text-amber-500" />
-                <span>{language === 'mr' ? 'नियम व अटी' : 'Official Guidelines'}</span>
+                <span>{language === 'mr' ? 'अधिकृत नियमावली दस्तऐवज' : 'Official Regulation Documents'}</span>
               </div>
-              <h2 id="modules-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
-                {language === 'mr' ? 'शैक्षणिक नियमावलीचे प्रमुख घटक' : 'Key Academic Regulation Modules'}
+              <h2 id="regulations-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
+                {language === 'mr' ? 'शैक्षणिक नियम व नियमावली' : 'Academic Rules & Regulations'}
               </h2>
             </div>
+
             <button
-              onClick={() => printElement('academic-regulations-printable', language === 'mr' ? 'मफुकृवि शैक्षणिक नियमावली व मार्गदर्शक तत्त्वे' : 'MPKV Academic Regulations & Guidelines')}
+              type="button"
+              onClick={() =>
+                printElement(
+                  'academic-regulations-printable',
+                  language === 'mr' ? 'मफुकृवि शैक्षणिक नियम व नियमावली' : 'MPKV Academic Rules & Regulations'
+                )
+              }
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 hover:text-stone-900 font-semibold text-xs border border-stone-200 transition-colors shadow-2xs cursor-pointer shrink-0 self-start sm:self-auto no-print"
               title={language === 'mr' ? 'नियमावली प्रिंट करा' : 'Print Regulations'}
             >
@@ -213,73 +146,108 @@ export const AcademicRegulationsView: React.FC<AcademicRegulationsViewProps> = (
             </button>
           </div>
 
-          <div id="academic-regulations-printable" className="space-y-6">
-          {/* Module Selector Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {modules.map((mod) => {
-              const Icon = mod.icon;
-              const isActive = activeModule === mod.id;
-              return (
-                <button
-                  key={mod.id}
-                  onClick={() => setActiveModule(mod.id)}
-                  className={`p-4 rounded-xl text-left border transition-all flex items-start gap-3.5 ${
-                    isActive
-                      ? 'bg-emerald-800 text-white border-emerald-900 shadow-md ring-2 ring-emerald-600/30'
-                      : 'bg-white text-stone-800 hover:bg-stone-50 border-stone-200'
-                  }`}
-                >
-                  <div className={`p-2.5 rounded-lg shrink-0 ${isActive ? 'bg-white/15 text-amber-300' : 'bg-emerald-50 text-emerald-800'}`}>
-                    <Icon className="w-5 h-5" />
+          <div id="academic-regulations-printable" className="space-y-5">
+            {/* Master's & Doctoral + Bachelor's Regulation Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {singleDocuments.map((doc) => {
+                const Icon = doc.icon;
+                return (
+                  <div
+                    key={doc.id}
+                    className={`bg-white rounded-2xl border ${doc.accent} p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-5`}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className={`p-3 rounded-xl border shrink-0 ${doc.iconWrap}`}>
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <div className="space-y-1 min-w-0">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+                          {getBilingual(doc.level)}
+                        </span>
+                        <h3 className="text-lg sm:text-xl font-bold text-stone-900 leading-snug">
+                          {getBilingual(doc.title)}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-stone-100 flex items-center justify-between gap-3">
+                      <span className="text-xs font-semibold text-stone-500">
+                        PDF • {doc.fileSize}
+                      </span>
+                      <a
+                        href={doc.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors shadow-2xs ${doc.btnClass}`}
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>{language === 'mr' ? 'PDF पहा / डाउनलोड' : 'Open PDF'}</span>
+                        <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Diploma Section (Expandable matching official portal) */}
+            <div className="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setDiplomaOpen((prev) => !prev)}
+                aria-expanded={diplomaOpen}
+                className="w-full p-6 flex items-center justify-between gap-4 text-left hover:bg-stone-50/70 transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 shrink-0">
+                    <BookOpen className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className={`text-[10px] font-bold uppercase tracking-wider block ${isActive ? 'text-emerald-200' : 'text-stone-400'}`}>
-                      {mod.badge}
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">
+                      {language === 'mr' ? 'पदविका अभ्यासक्रम नियमावली (२ दस्तऐवज)' : 'Diploma Programmes (2 Documents)'}
                     </span>
-                    <h3 className={`text-sm font-bold mt-0.5 leading-snug ${isActive ? 'text-white' : 'text-stone-900'}`}>
-                      {getBilingual(mod.title)}
+                    <h3 className="text-lg sm:text-xl font-bold text-stone-900 leading-snug">
+                      {language === 'mr' ? 'पदविका (Diploma)' : 'Diploma'}
                     </h3>
                   </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Detailed Points Container */}
-          <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-emerald-100/70 text-emerald-800">
-                    <currentModule.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-stone-900">
-                    {getBilingual(currentModule.title)}
-                  </h3>
                 </div>
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-stone-100 text-stone-700">
-                  {currentModule.badge}
+                <span className="p-2 rounded-lg bg-stone-100 text-stone-600">
+                  {diplomaOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </span>
-              </div>
+              </button>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                {currentModule.points.map((pt, pIdx) => (
-                  <div
-                    key={pIdx}
-                    className="p-4 rounded-xl bg-stone-50 border border-stone-200/80 flex items-start gap-3"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                    <p className="text-xs sm:text-sm text-stone-700 leading-relaxed font-medium">
-                      {getBilingual(pt)}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              {diplomaOpen && (
+                <div className="px-6 pb-6 pt-2 border-t border-stone-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {diplomaDocuments.map((sub) => (
+                    <a
+                      key={sub.id}
+                      href={sub.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group p-4 rounded-xl bg-stone-50 hover:bg-teal-50/60 border border-stone-200 hover:border-teal-300 transition-all flex items-center justify-between gap-3"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-2 h-2 rounded-full bg-teal-700 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-stone-900 group-hover:text-teal-900 transition-colors">
+                            {getBilingual(sub.title)}
+                          </div>
+                          <div className="text-xs text-stone-500 font-medium">
+                            PDF • {sub.fileSize}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-800 group-hover:bg-teal-900 text-white text-xs font-bold shrink-0 transition-colors">
+                        <Download className="w-3.5 h-3.5" />
+                        <span>{language === 'mr' ? 'PDF' : 'Open'}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-          </div>
         </section>
-
       </div>
     </article>
   );
