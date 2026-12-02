@@ -666,6 +666,9 @@ export default async function CatchAllPage({ params }: PageProps) {
     fullPath === 'farmer/bio-fertilizers' ||
     fullPath === 'farmer/bio-pesticides' ||
     fullPath === 'farmer/phule-micrograde' ||
+    fullPath === 'farmer/bakery-products' ||
+    fullPath === 'farmer/drinking-water' ||
+    fullPath === 'farmer/phule-water' ||
     fullPath === 'farmer/bio-inputs'
   ) {
     const focus = fullPath.includes('bio-pesticides')
@@ -674,6 +677,10 @@ export default async function CatchAllPage({ params }: PageProps) {
       ? 'phule-micrograde'
       : fullPath.includes('bio-fertilizers')
       ? 'bio-fertilizers'
+      : fullPath.includes('bakery-products')
+      ? 'bakery-products'
+      : fullPath.includes('drinking-water') || fullPath.includes('phule-water')
+      ? 'phule-water'
       : 'all';
     return <FarmerInputsView pageData={page} focusProduct={focus} />;
   }
