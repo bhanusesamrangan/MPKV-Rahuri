@@ -19,9 +19,15 @@ import {
   Calendar,
   Building,
   Check,
+  ChevronLeft,
   ChevronRight,
-  ChevronDown
+  ChevronDown,
+  Pause,
+  Play,
+  ZoomIn
 } from 'lucide-react';
+import { AWARD_CERTIFICATES_SLIDES } from '@/data/awardsCertificatesCarousel';
+import { CertificateGalleryModal } from '@/components/awards/CertificateGalleryModal';
 
 interface RecognitionItem {
   id: string;
@@ -49,6 +55,20 @@ export const AchievementsNirfSection: React.FC = () => {
   const { language, getBilingual } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<'all' | 'icar' | 'ppvfra' | 'aicrp' | 'history'>('all');
   const [selectedRecognition, setSelectedRecognition] = useState<RecognitionItem | null>(null);
+  const [activeCertIndex, setActiveCertIndex] = useState<number>(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState<boolean>(false);
+  const [isGalleryModalOpen, setIsGalleryModalOpen] = useState<boolean>(false);
+
+  const totalCertSlides = AWARD_CERTIFICATES_SLIDES.length;
+  const activeCert = AWARD_CERTIFICATES_SLIDES[activeCertIndex] ?? AWARD_CERTIFICATES_SLIDES[0];
+
+  useEffect(() => {
+    if (isCarouselPaused || isGalleryModalOpen || totalCertSlides <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveCertIndex((prev) => (prev + 1) % totalCertSlides);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isCarouselPaused, isGalleryModalOpen, totalCertSlides]);
 
   // Close on Escape key & manage scroll lock
   useEffect(() => {
@@ -534,25 +554,129 @@ export const AchievementsNirfSection: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-8 lg:p-10 relative z-10">
 
-            {/* LEFT / CENTERPIECE: 3D PHOTOREALISTIC TROPHY & PPVFRA MEDALLION */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative group max-w-[360px] sm:max-w-[420px] lg:max-w-full">
-                {/* Golden ambient backlight behind trophy */}
-                <div className="absolute inset-0 bg-gradient-to-t from-amber-500/30 via-emerald-500/20 to-transparent rounded-3xl blur-2xl group-hover:blur-3xl transition-all opacity-80" />
+            {/* LEFT / CENTERPIECE: AWARDS & CERTIFICATES CAROUSEL */}
+            <div className="lg:col-span-5 w-full min-w-0 flex flex-col items-center justify-center">
+              <div
+                className="relative group w-full max-w-[380px] sm:max-w-[460px] lg:max-w-full min-w-0"
+                onMouseEnter={() => setIsCarouselPaused(true)}
+                onMouseLeave={() => setIsCarouselPaused(false)}
+              >
+                {/* Golden ambient backlight behind certificate box */}
+                <div className="absolute inset-0 bg-gradient-to-t from-amber-500/30 via-emerald-500/20 to-transparent rounded-3xl blur-2xl group-hover:blur-3xl transition-all opacity-80 pointer-events-none" />
 
-                {/* The 3D Illustrated Trophy & Medallion */}
-                <img
-                  src="/media/images/icar_ppvfra_excellence_award.jpg"
-                  alt="ICAR Standing & PPVFRA National Record Golden Excellence Award Sculpture"
-                  className="relative z-10 w-full rounded-2xl shadow-2xl border-2 border-amber-400/40 object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                />
+                {/* Carousel Image Container with Smooth Crossfade */}
+                <div className="relative z-10 w-full aspect-[4/3] rounded-2xl shadow-2xl border-2 border-amber-400/40 overflow-hidden bg-[#07180f]">
+                  {AWARD_CERTIFICATES_SLIDES.map((slide, idx) => {
+                    const isActive = idx === activeCertIndex;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => setIsGalleryModalOpen(true)}
+                        aria-hidden={!isActive}
+                        tabIndex={isActive ? 0 : -1}
+                        aria-label={`Open full gallery view for ${slide.title.en}`}
+                        className={`absolute inset-0 w-full h-full cursor-zoom-in transition-all duration-700 ease-in-out ${
+                          isActive
+                            ? 'opacity-100 scale-100 z-10'
+                            : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                        }`}
+                      >
+                        <img
+                          src={slide.src}
+                          alt={getBilingual(slide.title)}
+                          loading={idx < 3 ? 'eager' : 'lazy'}
+                          className={`w-full h-full ${
+                            slide.isPortrait
+                              ? 'object-contain p-1.5 bg-[#07180f]'
+                              : 'object-fill'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
 
-                {/* Subtitle Under Image */}
-                <div className="mt-3 text-center">
-                  <div className="text-[11px] font-bold text-amber-300 uppercase tracking-widest flex items-center justify-center gap-1.5">
-                    <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-                    <span>{language === 'mr' ? 'राष्ट्रीय कृषी उत्कृष्टता व वाण नोंदणी विक्रम' : 'National Agricultural Excellence & Germplasm Record'}</span>
-                    <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+                  {/* Bottom-Left Enlarge Hint Pill */}
+                  <button
+                    type="button"
+                    onClick={() => setIsGalleryModalOpen(true)}
+                    className="absolute bottom-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/20 text-[10px] font-bold transition-all opacity-85 group-hover:opacity-100 cursor-pointer"
+                  >
+                    <ZoomIn className="w-3 h-3" />
+                    <span>{language === 'mr' ? 'मोठे पहा' : 'View Large'}</span>
+                  </button>
+
+                  {/* Prev / Next Navigation Buttons */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveCertIndex((prev) => (prev - 1 + totalCertSlides) % totalCertSlides)
+                    }
+                    aria-label={language === 'mr' ? 'मागील प्रमाणपत्र' : 'Previous certificate'}
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveCertIndex((prev) => (prev + 1) % totalCertSlides)
+                    }
+                    aria-label={language === 'mr' ? 'पुढील प्रमाणपत्र' : 'Next certificate'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+
+                  {/* Top-Right Slide Counter + Play/Pause */}
+                  <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-xs border border-white/20 text-[10px] font-bold text-amber-300">
+                    <span>
+                      {String(activeCertIndex + 1).padStart(2, '0')} / {totalCertSlides}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsCarouselPaused((p) => !p)}
+                      aria-label={isCarouselPaused ? 'Play carousel' : 'Pause carousel'}
+                      className="text-white/90 hover:text-amber-300 cursor-pointer"
+                    >
+                      {isCarouselPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Certificate Information Below the Box */}
+                <div className="relative z-10 mt-3 w-full min-w-0 overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 text-left space-y-1.5">
+                  <div className="w-full min-w-0 flex items-center gap-1.5 text-[11px] font-bold text-amber-300 uppercase tracking-wider">
+                    <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300 shrink-0" />
+                    <span className="shrink-0">{activeCert.year}</span>
+                    <span className="text-emerald-200/70 shrink-0">·</span>
+                    <span className="min-w-0 flex-1 truncate">{getBilingual(activeCert.issuer)}</span>
+                  </div>
+
+                  <div className="w-full min-w-0 text-xs sm:text-[13px] font-bold text-white leading-snug line-clamp-2 break-words">
+                    {getBilingual(activeCert.title)}
+                  </div>
+
+                  <p className="w-full min-w-0 text-[11px] text-emerald-100/85 leading-relaxed line-clamp-2 break-words">
+                    {getBilingual(activeCert.details)}
+                  </p>
+
+                  {/* Dot Indicator Bar */}
+                  <div className="flex items-center justify-center gap-1 pt-1 flex-wrap">
+                    {AWARD_CERTIFICATES_SLIDES.map((slide, idx) => (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => setActiveCertIndex(idx)}
+                        aria-label={`View slide ${idx + 1}: ${slide.title.en}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          idx === activeCertIndex
+                            ? 'w-5 bg-amber-300'
+                            : 'w-1.5 bg-white/30 hover:bg-white/60'
+                        }`}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
@@ -961,6 +1085,14 @@ export const AchievementsNirfSection: React.FC = () => {
           </div>
         </div>
       )}
+
+      <CertificateGalleryModal
+        isOpen={isGalleryModalOpen}
+        slides={AWARD_CERTIFICATES_SLIDES}
+        activeIndex={activeCertIndex}
+        onChangeIndex={setActiveCertIndex}
+        onClose={() => setIsGalleryModalOpen(false)}
+      />
 
     </section>
   );

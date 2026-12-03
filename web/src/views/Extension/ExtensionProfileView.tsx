@@ -67,8 +67,8 @@ export const ExtensionProfileView: React.FC<ExtensionProfileViewProps> = () => {
       roleMr: 'क्षेत्रीय विस्तार सेवेचे चार प्रमुख स्तंभ',
       nameEn: 'KVKs, ATIC, RECs, and DECs',
       nameMr: 'केव्हीके, अ‍ॅटिक, विभागीय व जिल्हा विस्तार केंद्रे',
-      descEn: 'Grassroots implementation through 17 Krishi Vigyan Kendras, 1 Central ATIC, 4 Regional Extension Centers, 5 District Extension Centers, and Community Radio CRS 90.8 FM.',
-      descMr: '१७ कृषि विज्ञान केंद्रे, १ अ‍ॅटिक, ४ विभागीय केंद्रे, ५ जिल्हा केंद्रे आणि विद्यापीठ वाहिनी ९०.८ एफएम द्वारे शेतकऱ्यांच्या बांधावर प्रत्यक्ष सेवा.'
+      descEn: 'Grassroots implementation through 17 Krishi Vigyan Kendras, 1 Central ATIC, 4 Regional Extension Centers, 5 District Extension Centers, and Phule Krishi Vahini 90.8 FM.',
+      descMr: '१७ कृषि विज्ञान केंद्रे, १ अ‍ॅटिक, ४ विभागीय केंद्रे, ५ जिल्हा केंद्रे आणि फुले कृषी वाहिनी ९०.८ एफएम द्वारे शेतकऱ्यांच्या बांधावर प्रत्यक्ष सेवा.'
     }
   ];
 
@@ -297,8 +297,8 @@ export const ExtensionProfileView: React.FC<ExtensionProfileViewProps> = () => {
               </h4>
               <p className="text-xs text-stone-600 leading-relaxed font-normal">
                 {language === 'mr'
-                  ? 'विद्यापीठ कम्युनिटी रेडिओ CRS 90.8 FM, दृकश्राव्य माहितीपट, कृषीदूत व मीडिया प्रदर्शनांचे प्रसारण.'
-                  : 'Vidyapeeth Vahini Community Radio CRS 90.8 FM, multimedia production, exhibitions, and mobile van dissemination.'}
+                  ? 'फुले कृषी वाहिनी ९०.८ एफएम कम्युनिटी रेडिओ, दृकश्राव्य माहितीपट, कृषीदूत व मीडिया प्रदर्शनांचे प्रसारण.'
+                  : 'Phule Krishi Vahini 90.8 FM Community Radio, multimedia production, exhibitions, and mobile van dissemination.'}
               </p>
               <Link
                 href="/communication-centre"

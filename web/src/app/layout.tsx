@@ -80,8 +80,8 @@ export const metadata: Metadata = {
         alt: 'Emblem of Mahatma Phule Krishi Vidyapeeth, Rahuri',
       },
     ],
-    locale: 'mr_IN',
-    alternateLocale: ['en_US', 'en_IN'],
+    locale: 'en_IN',
+    alternateLocale: ['mr_IN', 'en_US'],
     type: 'website',
   },
   twitter: {
@@ -122,7 +122,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="mr" className={`font-scale-md ${poppins.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`font-scale-md ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <JsonLd />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

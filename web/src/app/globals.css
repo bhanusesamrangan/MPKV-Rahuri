@@ -254,6 +254,53 @@ body.theme-dark .text-emerald-700 {
   animation-play-state: paused;
 }
 
+@keyframes mpkv-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mpkv-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mpkv-shimmer-bar {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-mpkv-orbit-cw {
+  animation: mpkv-orbit-cw 3.2s linear infinite;
+}
+
+.animate-mpkv-orbit-ccw {
+  animation: mpkv-orbit-ccw 11s linear infinite;
+}
+
+.animate-mpkv-shimmer {
+  animation: mpkv-shimmer-bar 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mpkv-orbit-cw,
+  .animate-mpkv-orbit-ccw,
+  .animate-mpkv-shimmer {
+    animation: none;
+  }
+}
+
 /* Print Stylesheet for clean document & tabular printing */
 @media print {
   /* Hide non-printable navigation, toolbars, search bars, filter buttons, and pagination */

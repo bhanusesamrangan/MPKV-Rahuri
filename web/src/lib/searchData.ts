@@ -3373,8 +3373,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "विद्यार्थी व हितधारक कक्ष • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Connect with alumni chapters across Pune, Dhule, Kolhapur, Rahuri CAET, and PGI.",
-      "mr": "पुणे, धुळे, कोल्हापूर, राहुरी अभियांत्रिकी व पदव्युत्तर माजी विद्यार्थी संघटनांशी जोडा."
+      "en": "Connect with alumni chapters across Pune, Dhule, Kolhapur, and Rahuri CAET.",
+      "mr": "पुणे, धुळे, कोल्हापूर व राहुरी अभियांत्रिकी माजी विद्यार्थी संघटनांशी जोडा."
     },
     "href": "/alumni",
     "category": "governance",

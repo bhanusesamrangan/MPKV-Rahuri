@@ -22,8 +22,10 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import {
+  ensureFullCorpusLoaded,
   getSearchSuggestions,
   getPopularSearches,
+  isFullCorpusLoaded,
   SearchResult,
   SearchCategory
 } from '@/lib/searchService';
@@ -55,13 +57,26 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number>(-1);
+  const [corpusReady, setCorpusReady] = useState<boolean>(() => isFullCorpusLoaded());
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const isMr = language === 'mr';
 
-  // Compute suggestions based on query
+  useEffect(() => {
+    if (corpusReady) return;
+    if (!isOpen && !isFocused && !query.trim()) return;
+    let active = true;
+    ensureFullCorpusLoaded().then((loaded) => {
+      if (active && loaded) setCorpusReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [corpusReady, isOpen, isFocused, query]);
+
+  // Compute word-to-word suggestions across the full website corpus
   const suggestions: SearchResult[] = query.trim()
     ? getSearchSuggestions(query, 8, language)
     : [];
@@ -333,10 +348,17 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                             )}
                           </div>
 
-                          {secondaryTitle && secondaryTitle !== primaryTitle && (
-                            <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
-                              {secondaryTitle}
+                          {item.matchedSnippet ? (
+                            <span className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">
+                              {item.matchedSnippet}
                             </span>
+                          ) : (
+                            secondaryTitle &&
+                            secondaryTitle !== primaryTitle && (
+                              <span className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                                {secondaryTitle}
+                              </span>
+                            )
                           )}
 
                           <div className="flex items-center gap-1.5 mt-1 text-[10px] text-slate-400">

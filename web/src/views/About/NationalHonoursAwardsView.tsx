@@ -10,9 +10,12 @@ import {
   ChevronRight,
   Crown,
   Droplets,
+  FileBadge2,
   Flame,
   Home,
   Medal,
+  Pause,
+  Play,
   Search,
   ShieldCheck,
   Sparkles,
@@ -20,8 +23,11 @@ import {
   Star,
   Trophy,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { AWARD_CERTIFICATES_SLIDES } from '@/data/awardsCertificatesCarousel';
+import { CertificateGalleryModal } from '@/components/awards/CertificateGalleryModal';
 import {
   HonourCategory,
   HonourIconKey,
@@ -30,6 +36,7 @@ import {
 } from '@/data/honoursAwardsData';
 
 type CategoryFilter = 'all' | HonourCategory;
+type CertEraFilter = 'all' | '2025-2026' | '2021-2024' | '2002-2017';
 
 const VALID_CATEGORIES: CategoryFilter[] = ['all', 'icar', 'ppvfra', 'aicrp', 'history'];
 
@@ -56,12 +63,30 @@ function renderHonourIcon(iconKey: HonourIconKey, className = 'w-6 h-6') {
 }
 
 export const NationalHonoursAwardsView: React.FC = () => {
-  const { language } = useLanguage();
+  const { language, getBilingual } = useLanguage();
   const isMr = language === 'mr';
 
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAward, setSelectedAward] = useState<RecognitionItem | null>(null);
+
+  // Interactive Certificates Carousel + Fullscreen Gallery Lightbox State
+  const [activeCertIndex, setActiveCertIndex] = useState<number>(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState<boolean>(false);
+  const [isGalleryModalOpen, setIsGalleryModalOpen] = useState<boolean>(false);
+  const [certEraFilter, setCertEraFilter] = useState<CertEraFilter>('all');
+  const [certSearchQuery, setCertSearchQuery] = useState<string>('');
+
+  const totalCertSlides = AWARD_CERTIFICATES_SLIDES.length;
+  const activeCert = AWARD_CERTIFICATES_SLIDES[activeCertIndex] ?? AWARD_CERTIFICATES_SLIDES[0];
+
+  useEffect(() => {
+    if (isCarouselPaused || isGalleryModalOpen || totalCertSlides <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveCertIndex((prev) => (prev + 1) % totalCertSlides);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isCarouselPaused, isGalleryModalOpen, totalCertSlides]);
 
   // Sync initial category / award deep links from URL query params
   useEffect(() => {
@@ -93,6 +118,35 @@ export const NationalHonoursAwardsView: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedAward]);
+
+  const filteredCertificates = useMemo(() => {
+    const q = certSearchQuery.trim().toLowerCase();
+    return AWARD_CERTIFICATES_SLIDES.map((slide, globalIndex) => ({
+      slide,
+      globalIndex,
+    })).filter(({ slide }) => {
+      const y = Number(slide.year) || 0;
+      const matchesEra =
+        certEraFilter === 'all' ||
+        (certEraFilter === '2025-2026' && y >= 2025) ||
+        (certEraFilter === '2021-2024' && y >= 2021 && y <= 2024) ||
+        (certEraFilter === '2002-2017' && y <= 2017);
+      if (!matchesEra) return false;
+      if (!q) return true;
+      const haystack = [
+        slide.title.en,
+        slide.title.mr,
+        slide.issuer.en,
+        slide.issuer.mr,
+        slide.details.en,
+        slide.details.mr,
+        slide.year,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [certEraFilter, certSearchQuery]);
 
   const categoryTabs: Array<{
     id: CategoryFilter;
@@ -178,93 +232,55 @@ export const NationalHonoursAwardsView: React.FC = () => {
     setSelectedAward(filteredRecognitions[nextIndex]);
   };
 
-  const apexBadges: Array<{
+  const heroHighlights: Array<{
     id: string;
-    label: { en: string; mr: string };
-    icon: React.ReactNode;
-    pillClass: string;
-  }> = [
-    {
-      id: 'ppvfra_record',
-      label: { en: 'PPV&FRA Record Holder', mr: 'PPV&FRA राष्ट्रीय विक्रम' },
-      icon: <Crown className="w-3.5 h-3.5" />,
-      pillClass: 'bg-amber-400 hover:bg-amber-300 text-slate-950',
-    },
-    {
-      id: 'icar_accreditation',
-      label: { en: 'ICAR Grade "A" Accredited', mr: 'ICAR "अ" श्रेणी मानांकित' },
-      icon: <ShieldCheck className="w-3.5 h-3.5" />,
-      pillClass: 'bg-emerald-100 hover:bg-white text-emerald-950',
-    },
-    {
-      id: 'seed_research',
-      label: { en: 'National Seed Leader', mr: 'राष्ट्रीय बियाणे नेतृत्व' },
-      icon: <Sprout className="w-3.5 h-3.5" />,
-      pillClass: 'bg-teal-100 hover:bg-white text-teal-950',
-    },
-  ];
-
-  const apexPillars: Array<{
-    id: string;
-    badge: { en: string; mr: string };
+    stat: { en: string; mr: string };
     title: { en: string; mr: string };
     subtitle: { en: string; mr: string };
     icon: React.ReactNode;
-    badgeClass: string;
-    accentText: string;
+    accentBorder: string;
+    badgeBg: string;
   }> = [
     {
       id: 'icar_accreditation',
-      badge: { en: 'Grade "A"', mr: 'श्रेणी "अ"' },
-      title: { en: 'ICAR National Standing', mr: 'ICAR राष्ट्रीय मानांकन' },
-      subtitle: {
-        en: 'Valid thru 2028 • Top Agricultural Rank',
-        mr: '२०२८ पर्यंत वैध • सर्वोच्च कृषी मानांकन',
-      },
+      stat: { en: 'Grade "A"', mr: 'श्रेणी "अ"' },
+      title: { en: 'ICAR Institutional Accreditation', mr: 'ICAR राष्ट्रीय मानांकन' },
+      subtitle: { en: 'NAEAB Certified • Valid thru 2028', mr: '२०२८ पर्यंत वैध • सर्वोच्च मानांकन' },
       icon: <ShieldCheck className="w-4 h-4 text-emerald-700" />,
-      badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-      accentText: 'group-hover:text-emerald-700',
+      accentBorder: 'border-l-emerald-600 hover:border-emerald-400',
+      badgeBg: 'bg-emerald-100 text-emerald-900',
     },
     {
       id: 'ppvfra_record',
-      badge: { en: '2-Time Winner', mr: 'दुहेरी विजेता' },
-      title: { en: 'PPV & FRA Leadership', mr: 'PPV & FRA राष्ट्रीय नेतृत्व' },
-      subtitle: {
-        en: 'Highest Plant Genome Registrations',
-        mr: 'विक्रमी वाण नोंदणी व शेतकरी संरक्षण',
-      },
+      stat: { en: '36 Varieties', mr: '३६ वाण विक्रम' },
+      title: { en: 'PPV & FRA All-India Record', mr: 'PPV & FRA राष्ट्रीय विक्रम' },
+      subtitle: { en: '2-Time National Winner • New Delhi', mr: 'दुहेरी राष्ट्रीय विजेता • नवी दिल्ली' },
       icon: <Crown className="w-4 h-4 text-amber-700" />,
-      badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
-      accentText: 'group-hover:text-amber-700',
+      accentBorder: 'border-l-amber-500 hover:border-amber-400',
+      badgeBg: 'bg-amber-100 text-amber-950',
     },
     {
       id: 'water_management',
-      badge: { en: '2024 National', mr: '२०२४ राष्ट्रीय' },
-      title: { en: 'Best AICRP Water Centre', mr: 'सर्वोत्कृष्ट जल व्यवस्थापन केंद्र' },
-      subtitle: {
-        en: 'Micro-Irrigation & Precision Tech',
-        mr: 'सूक्ष्म सिंचन व जलसंधारण तंत्रज्ञान',
-      },
-      icon: <Droplets className="w-4 h-4 text-sky-700" />,
-      badgeClass: 'bg-sky-100 text-sky-800 border-sky-200',
-      accentText: 'group-hover:text-sky-700',
+      stat: { en: `${totalCertSlides} Certificates`, mr: `${totalCertSlides} प्रमाणपत्रे` },
+      title: { en: 'AICRP National Centre Awards', mr: 'AICRP राष्ट्रीय केंद्र पुरस्कार' },
+      subtitle: { en: 'Water, Vegetables, Pulses, Bajra & Oilseeds', mr: 'सिंचन, भाजीपाला, कडधान्ये व तेलबिया' },
+      icon: <Droplets className="w-4 h-4 text-cyan-700" />,
+      accentBorder: 'border-l-cyan-600 hover:border-cyan-400',
+      badgeBg: 'bg-cyan-100 text-cyan-950',
     },
     {
-      id: 'vegetable_aicrp',
-      badge: { en: '2023 Best Centre', mr: '२०२३ सर्वोत्कृष्ट' },
-      title: { en: 'Best AICRP Vegetable Unit', mr: 'सर्वोत्कृष्ट भाजीपाला संशोधन केंद्र' },
-      subtitle: {
-        en: 'Phule Hybrid Vegetable Innovations',
-        mr: 'फुले संकरित भाजीपाला वाण संशोधन',
-      },
-      icon: <Sparkles className="w-4 h-4 text-teal-700" />,
-      badgeClass: 'bg-teal-100 text-teal-800 border-teal-200',
-      accentText: 'group-hover:text-teal-700',
+      id: 'seed_research',
+      stat: { en: '56+ Years', mr: '५६+ वर्षे' },
+      title: { en: 'Centre of Excellence in Seed & Crops', mr: 'बियाणे व पीक संशोधन उत्कृष्टता' },
+      subtitle: { en: 'ICAR, ICRISAT, CGIAR, FAI & NHB Honours', mr: 'ICAR, ICRISAT, CGIAR व FAI सन्मान' },
+      icon: <Sprout className="w-4 h-4 text-teal-700" />,
+      accentBorder: 'border-l-teal-600 hover:border-teal-400',
+      badgeBg: 'bg-teal-100 text-teal-950',
     },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#f4f7f4]">
       {/* Breadcrumb */}
       <div className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
@@ -294,64 +310,198 @@ export const NationalHonoursAwardsView: React.FC = () => {
         </div>
       </div>
 
-      {/* Emerald-and-Gold Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white border-b-4 border-amber-400">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.18),transparent_55%)] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider mb-4">
-                <Trophy className="w-4 h-4 text-amber-300" />
+      {/* UNIFIED SPLIT HERO: LEFT HEADER + KEY HIGHLIGHTS | RIGHT CERTIFICATES CAROUSEL */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#fdfbf6] via-[#f4f8f4] to-[#e9f2ea] border-b-4 border-[#185226]">
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-300/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* LEFT HALF: TITLE, SUMMARY & IMPORTANT HIGHLIGHTS */}
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold uppercase tracking-wider shadow-2xs">
+                <Trophy className="w-4 h-4 text-amber-700" />
                 <span>
                   {isMr
                     ? 'महात्मा फुले कृषी विद्यापीठ, राहुरी • गौरव गाथा'
-                    : 'Mahatma Phule Krishi Vidyapeeth, Rahuri • Roll of Honour'}
+                    : 'MPKV Rahuri • National Roll of Honour'}
                 </span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.45]">
-                {isMr
-                  ? 'राष्ट्रीय सन्मान, मानांकने आणि उत्कृष्टता पुरस्कार'
-                  : 'National Honours, Accreditations & Excellence Awards'}
-              </h1>
-              <p className="mt-4 text-base sm:text-lg text-emerald-100 leading-relaxed max-w-2xl">
-                {isMr
-                  ? 'ICAR "अ" श्रेणी राष्ट्रीय मानांकन, PPV&FRA वाण नोंदणीतील विक्रम आणि भारतीय कृषी संशोधन परिषदेच्या अखिल भारतीय समन्वित संशोधन प्रकल्पांमधून मिळालेल्या राष्ट्रीय पुरस्कारांची सविस्तर नोंद.'
-                  : 'Verified record of MPKV Rahuri’s ICAR Grade "A" national standing, Plant Genome Saviour & PPV&FRA leadership, Best AICRP Research Centre awards, and historic Golden Jubilee honours.'}
-              </p>
+
+              <div>
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold font-serif tracking-tight text-slate-900 leading-[1.2]">
+                  {isMr
+                    ? 'राष्ट्रीय सन्मान, प्रमाणपत्रे आणि उत्कृष्टता पुरस्कार'
+                    : 'National Honours, Official Certificates & Awards'}
+                </h1>
+                <p className="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl font-medium">
+                  {isMr
+                    ? 'ICAR "अ" श्रेणी राष्ट्रीय मानांकन, PPV&FRA वाण नोंदणीतील विक्रम आणि भारतीय कृषी संशोधन परिषदेच्या प्रकल्पांमधून प्राप्त २० मूळ प्रमाणपत्रे व पुरस्कारांची सचित्र नोंद.'
+                    : 'Celebrating MPKV Rahuri’s ICAR Grade "A" national accreditation, all-India PPV & FRA crop germplasm records, and 20 verified award certificates from ICAR, ICRISAT, CGIAR, FAI, and NHB.'}
+                </p>
+              </div>
+
+              {/* 4 Key Highlight Cards (Important Points) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {heroHighlights.map((point) => (
+                  <button
+                    key={point.id}
+                    type="button"
+                    onClick={() => openRecognitionById(point.id)}
+                    className={`group text-left p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 ${point.accentBorder} shadow-2xs hover:shadow-md transition-all cursor-pointer`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="p-1.5 rounded-lg bg-stone-50 border border-stone-200">
+                        {point.icon}
+                      </span>
+                      <span
+                        className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${point.badgeBg}`}
+                      >
+                        {isMr ? point.stat.mr : point.stat.en}
+                      </span>
+                    </div>
+                    <h2 className="text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug">
+                      {isMr ? point.title.mr : point.title.en}
+                    </h2>
+                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                      {isMr ? point.subtitle.mr : point.subtitle.en}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#certificates-gallery-heading"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#185226] hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                >
+                  <FileBadge2 className="w-4 h-4 text-amber-300" />
+                  <span>{isMr ? 'सर्व २० प्रमाणपत्रे पहा' : 'Browse All 20 Certificates'}</span>
+                </a>
+                <a
+                  href="#honours-directory-heading"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-300 text-xs sm:text-sm font-bold shadow-2xs transition-colors"
+                >
+                  <span>{isMr ? 'सन्मान नोंदी वाचा' : 'Read Official Citations'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
 
-            {/* Hero Quick Stat Chips */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
-              <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
-                <div className="text-xs font-semibold text-amber-300 uppercase tracking-wider">
-                  {isMr ? 'ICAR मानांकन' : 'ICAR Standing'}
+            {/* RIGHT HALF: ARCHIVAL CERTIFICATE CAROUSEL + INFO BELOW */}
+            <div className="lg:col-span-6 w-full min-w-0">
+              <div
+                className="relative group w-full rounded-3xl bg-white p-3.5 sm:p-4 border border-stone-200/90 shadow-xl min-w-0"
+                onMouseEnter={() => setIsCarouselPaused(true)}
+                onMouseLeave={() => setIsCarouselPaused(false)}
+              >
+                <div className="relative z-10 w-full aspect-[4/3] rounded-2xl border border-stone-200 overflow-hidden bg-[#0a2015] shadow-inner">
+                  {AWARD_CERTIFICATES_SLIDES.map((slide, idx) => {
+                    const isActive = idx === activeCertIndex;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => setIsGalleryModalOpen(true)}
+                        aria-hidden={!isActive}
+                        tabIndex={isActive ? 0 : -1}
+                        aria-label={`Open full gallery view for ${slide.title.en}`}
+                        className={`absolute inset-0 w-full h-full cursor-zoom-in transition-all duration-700 ease-in-out ${
+                          isActive
+                            ? 'opacity-100 scale-100 z-10'
+                            : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                        }`}
+                      >
+                        <img
+                          src={slide.src}
+                          alt={getBilingual(slide.title)}
+                          loading={idx < 3 ? 'eager' : 'lazy'}
+                          className={`w-full h-full ${
+                            slide.isPortrait
+                              ? 'object-contain p-1.5 bg-[#0a2015]'
+                              : 'object-fill'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    onClick={() => setIsGalleryModalOpen(true)}
+                    className="absolute bottom-2.5 left-2.5 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/80 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/25 text-[11px] font-bold transition-all shadow-sm cursor-pointer"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    <span>{isMr ? 'मोठे पहा' : 'View Large'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveCertIndex((prev) => (prev - 1 + totalCertSlides) % totalCertSlides)
+                    }
+                    aria-label={isMr ? 'मागील प्रमाणपत्र' : 'Previous certificate'}
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveCertIndex((prev) => (prev + 1) % totalCertSlides)}
+                    aria-label={isMr ? 'पुढील प्रमाणपत्र' : 'Next certificate'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-slate-950/75 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/25 flex items-center justify-center transition-all shadow-md cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+
+                  <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-xs border border-white/20 text-[10px] font-bold text-amber-300">
+                    <span>
+                      {String(activeCertIndex + 1).padStart(2, '0')} / {totalCertSlides}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsCarouselPaused((p) => !p)}
+                      aria-label={isCarouselPaused ? 'Play carousel' : 'Pause carousel'}
+                      className="text-white/90 hover:text-amber-300 cursor-pointer"
+                    >
+                      {isCarouselPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+                    </button>
+                  </div>
                 </div>
-                <div className="text-xl font-extrabold text-white mt-0.5">
-                  {isMr ? 'श्रेणी "अ"' : 'Grade "A"'}
-                </div>
-              </div>
-              <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
-                <div className="text-xs font-semibold text-amber-300 uppercase tracking-wider">
-                  {isMr ? 'नोंदवलेले सन्मान' : 'Verified Honours'}
-                </div>
-                <div className="text-xl font-extrabold text-white mt-0.5">
-                  {NATIONAL_RECOGNITIONS.length} {isMr ? 'राष्ट्रीय/राज्य' : 'Citations'}
-                </div>
-              </div>
-              <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
-                <div className="text-xs font-semibold text-amber-300 uppercase tracking-wider">
-                  {isMr ? 'PPV&FRA पुरस्कार' : 'PPV & FRA'}
-                </div>
-                <div className="text-xl font-extrabold text-white mt-0.5">
-                  {isMr ? 'दुहेरी विजेता' : '2x National'}
-                </div>
-              </div>
-              <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-3">
-                <div className="text-xs font-semibold text-amber-300 uppercase tracking-wider">
-                  {isMr ? 'समर्पित वारसा' : 'Legacy'}
-                </div>
-                <div className="text-xl font-extrabold text-white mt-0.5">
-                  {isMr ? '५६+ वर्षे' : '56+ Years'}
+
+                {/* Certificate Information Below the Carousel Box */}
+                <div className="mt-3 w-full min-w-0 overflow-hidden rounded-2xl bg-stone-50 border border-stone-200 px-4 py-3 text-left space-y-1.5">
+                  <div className="w-full min-w-0 flex items-center gap-1.5 text-[11px] font-bold text-emerald-900 uppercase tracking-wider">
+                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500 shrink-0" />
+                    <span className="shrink-0">{activeCert.year}</span>
+                    <span className="text-stone-400 shrink-0">·</span>
+                    <span className="min-w-0 flex-1 truncate">{getBilingual(activeCert.issuer)}</span>
+                  </div>
+
+                  <div className="w-full min-w-0 text-xs sm:text-sm font-bold text-slate-900 font-serif leading-snug line-clamp-2 break-words">
+                    {getBilingual(activeCert.title)}
+                  </div>
+
+                  <p className="w-full min-w-0 text-[11px] text-stone-600 leading-relaxed line-clamp-2 break-words">
+                    {getBilingual(activeCert.details)}
+                  </p>
+
+                  <div className="flex items-center justify-center gap-1 pt-1 flex-wrap">
+                    {AWARD_CERTIFICATES_SLIDES.map((slide, idx) => (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => setActiveCertIndex(idx)}
+                        aria-label={`View slide ${idx + 1}: ${slide.title.en}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          idx === activeCertIndex
+                            ? 'w-5 bg-[#185226]'
+                            : 'w-1.5 bg-stone-300 hover:bg-emerald-500'
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -359,96 +509,124 @@ export const NationalHonoursAwardsView: React.FC = () => {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
-        {/* Dual Apex Trophy Showcase */}
-        <section className="rounded-2xl overflow-hidden bg-white border border-emerald-200 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Trophy Image Column */}
-            <div className="lg:col-span-5 relative bg-emerald-950 min-h-[260px] flex items-center justify-center p-5">
-              <img
-                src="/media/images/icar_ppvfra_excellence_award.jpg"
-                alt={
-                  isMr
-                    ? 'ICAR आणि PPV&FRA राष्ट्रीय उत्कृष्टता सन्मानचिन्ह'
-                    : 'ICAR Grade A Accreditation and PPV&FRA National Excellence Trophy'
-                }
-                className="w-full h-full max-h-[340px] object-cover rounded-xl border border-amber-400/30 shadow-lg"
-              />
-              <div className="absolute bottom-7 left-7 right-7 bg-emerald-950/90 backdrop-blur-md border border-amber-400/40 rounded-lg px-4 py-2.5 text-white">
-                <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <span>
-                    {isMr
-                      ? 'राष्ट्रीय कृषी संशोधन आणि वाण संवर्धन सर्वोच्च सन्मान'
-                      : 'Apex National Recognition in Agricultural Research & Germplasm'}
-                  </span>
-                </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12">
+
+        {/* 2. IMAGE-CENTRIC OFFICIAL CERTIFICATES GALLERY GRID */}
+        <section aria-labelledby="certificates-gallery-heading" className="space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-950 text-[11px] font-bold uppercase tracking-wider mb-2">
+                <FileBadge2 className="w-3.5 h-3.5 text-emerald-700" />
+                <span>{isMr ? 'सचित्र प्रमाणपत्र दालन' : 'Official Visual Archive'}</span>
               </div>
+              <h2
+                id="certificates-gallery-heading"
+                className="text-xl sm:text-2xl font-extrabold text-slate-900"
+              >
+                {isMr
+                  ? 'पुरस्कार प्रमाणपत्रे व सन्मान छायाचित्र संग्रह (२०)'
+                  : 'Award Certificates & Ceremony Photo Gallery (20)'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                {isMr
+                  ? 'कोणत्याही प्रमाणपत्रावर क्लिक करा — पूर्ण स्क्रीन फोटो गॅलरीमध्ये सविस्तर माहितीसह पाहता येईल.'
+                  : 'Click any certificate card below to inspect it in fullscreen photo gallery mode with full details.'}
+              </p>
             </div>
 
-            {/* Apex Highlights Column */}
-            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-emerald-50/60 via-white to-amber-50/40">
-              <div>
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {apexBadges.map((badge) => (
-                    <button
-                      key={badge.id}
-                      type="button"
-                      onClick={() => openRecognitionById(badge.id)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-bold text-xs tracking-wide shadow-sm transition-transform hover:scale-105 cursor-pointer ${badge.pillClass}`}
-                    >
-                      {badge.icon}
-                      <span>{isMr ? badge.label.mr : badge.label.en}</span>
-                    </button>
-                  ))}
-                </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: 'all', labelEn: 'All (20)', labelMr: 'सर्व (२०)' },
+                  { id: '2025-2026', labelEn: '2025–2026', labelMr: '२०२५–२०२६' },
+                  { id: '2021-2024', labelEn: '2021–2024', labelMr: '२०२१–२०२४' },
+                  { id: '2002-2017', labelEn: '2002–2017', labelMr: '२००२–२०१७' },
+                ] as const
+              ).map((era) => (
+                <button
+                  key={era.id}
+                  type="button"
+                  onClick={() => setCertEraFilter(era.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    certEraFilter === era.id
+                      ? 'bg-emerald-800 text-white shadow-xs'
+                      : 'bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50'
+                  }`}
+                >
+                  {isMr ? era.labelMr : era.labelEn}
+                </button>
+              ))}
 
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  {isMr
-                    ? 'सर्वोच्च राष्ट्रीय मानांकने व प्रकल्प उत्कृष्टता'
-                    : 'Apex National Accreditations & Centre Excellence'}
-                </h2>
-                <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {isMr
-                    ? 'संपूर्ण प्रकल्प व सन्मानाची सविस्तर माहिती पाहण्यासाठी खालील मुख्य स्तंभांवर क्लिक करा.'
-                    : 'Select any flagship pillar below to inspect official awarding bodies, dates, and research impact.'}
-                </p>
-
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {apexPillars.map((pillar) => (
-                    <button
-                      key={pillar.id}
-                      type="button"
-                      onClick={() => openRecognitionById(pillar.id)}
-                      className="group text-left p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition-all cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="p-2 rounded-lg bg-slate-50 border border-slate-200">
-                          {pillar.icon}
-                        </span>
-                        <span
-                          className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${pillar.badgeClass}`}
-                        >
-                          {isMr ? pillar.badge.mr : pillar.badge.en}
-                        </span>
-                      </div>
-                      <h3
-                        className={`font-bold text-sm sm:text-base text-slate-900 transition-colors ${pillar.accentText}`}
-                      >
-                        {isMr ? pillar.title.mr : pillar.title.en}
-                      </h3>
-                      <p className="text-xs text-slate-600 mt-1">
-                        {isMr ? pillar.subtitle.mr : pillar.subtitle.en}
-                      </p>
-                    </button>
-                  ))}
-                </div>
+              <div className="relative w-full sm:w-56">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={certSearchQuery}
+                  onChange={(e) => setCertSearchQuery(e.target.value)}
+                  placeholder={isMr ? 'प्रमाणपत्र शोधा...' : 'Filter certificates...'}
+                  className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white focus:border-emerald-600 outline-none"
+                />
               </div>
             </div>
           </div>
+
+          {filteredCertificates.length === 0 ? (
+            <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+              <FileBadge2 className="w-10 h-10 text-slate-300 mx-auto mb-2" />
+              <p className="text-sm font-semibold text-slate-700">
+                {isMr
+                  ? 'तुमच्या शोधाशी जुळणारे कोणतेही प्रमाणपत्र आढळले नाही.'
+                  : 'No certificates match your current filter.'}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4">
+              {filteredCertificates.map(({ slide, globalIndex }) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveCertIndex(globalIndex);
+                    setIsGalleryModalOpen(true);
+                  }}
+                  aria-label={`Open certificate gallery: ${slide.title.en}`}
+                  className="group rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-lg hover:border-emerald-400 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                >
+                  <div className="relative w-full aspect-[4/3] bg-[#0a2015] border-b border-slate-200 overflow-hidden">
+                    <img
+                      src={slide.src}
+                      alt={getBilingual(slide.title)}
+                      loading="lazy"
+                      className={`w-full h-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                        slide.isPortrait ? 'object-contain p-1.5' : 'object-fill'
+                      }`}
+                    />
+                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-950/80 text-amber-300 text-[10px] font-bold border border-white/15">
+                      {slide.year}
+                    </span>
+                    <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/35 transition-colors flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-slate-900 font-bold text-[11px] shadow-md">
+                        <ZoomIn className="w-3.5 h-3.5 text-emerald-700" />
+                        <span>{isMr ? 'पहा' : 'View'}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-3 flex-1 flex flex-col justify-between gap-1.5 w-full min-w-0">
+                    <h3 className="text-xs font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-emerald-800 transition-colors break-words">
+                      {getBilingual(slide.title)}
+                    </h3>
+                    <p className="text-[10px] font-medium text-slate-500 truncate">
+                      {getBilingual(slide.issuer)}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </section>
 
-        {/* Filter Bar + Search */}
+        {/* 3. FILTER BAR + SEARCH + INSTITUTIONAL CITATIONS DIRECTORY */}
         <section aria-labelledby="honours-directory-heading" className="space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div className="flex flex-wrap gap-2">
@@ -498,7 +676,7 @@ export const NationalHonoursAwardsView: React.FC = () => {
               id="honours-directory-heading"
               className="text-xl sm:text-2xl font-extrabold text-slate-900"
             >
-              {isMr ? 'राष्ट्रीय सन्मान व पुरस्कार यादी' : 'National Honours & Awards Directory'}
+              {isMr ? 'राष्ट्रीय सन्मान व पुरस्कार यादी' : 'National Honours & Citations Directory'}
             </h2>
             <span className="text-xs sm:text-sm font-semibold text-slate-600">
               {isMr
@@ -507,7 +685,6 @@ export const NationalHonoursAwardsView: React.FC = () => {
             </span>
           </div>
 
-          {/* Connected Recognitions Grid */}
           {filteredRecognitions.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
               <Trophy className="w-10 h-10 text-slate-300 mx-auto mb-3" />
@@ -580,7 +757,7 @@ export const NationalHonoursAwardsView: React.FC = () => {
           )}
         </section>
 
-        {/* Printable / Exportable Register Table */}
+        {/* 4. PRINTABLE / EXPORTABLE REGISTER TABLE */}
         <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="px-6 py-5 border-b border-slate-200 bg-emerald-50/70">
             <h2 className="text-lg sm:text-xl font-extrabold text-emerald-950">
@@ -677,7 +854,6 @@ export const NationalHonoursAwardsView: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col"
           >
-            {/* Modal Header */}
             <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white p-6 flex items-start justify-between gap-4 border-b-4 border-amber-400">
               <div className="flex items-start gap-4">
                 <div className={`p-3 rounded-xl shrink-0 ${selectedAward.styles.iconBg}`}>
@@ -713,7 +889,6 @@ export const NationalHonoursAwardsView: React.FC = () => {
               </button>
             </div>
 
-            {/* Modal Body */}
             <div className="p-6 overflow-y-auto space-y-5">
               <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-slate-800 text-sm sm:text-base font-medium leading-relaxed">
                 {isMr ? selectedAward.description.mr : selectedAward.description.en}
@@ -746,7 +921,6 @@ export const NationalHonoursAwardsView: React.FC = () => {
               </div>
             </div>
 
-            {/* Modal Footer */}
             <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
@@ -778,6 +952,15 @@ export const NationalHonoursAwardsView: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Fullscreen Photo Gallery Lightbox Modal */}
+      <CertificateGalleryModal
+        isOpen={isGalleryModalOpen}
+        slides={AWARD_CERTIFICATES_SLIDES}
+        activeIndex={activeCertIndex}
+        onChangeIndex={setActiveCertIndex}
+        onClose={() => setIsGalleryModalOpen(false)}
+      />
     </div>
   );
 };

@@ -62,8 +62,8 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
     {
       id: 'radio',
       icon: Radio,
-      titleEn: 'Community Radio Station (CRS 90.8 FM) — Vidyapeeth Vahini',
-      titleMr: 'सामुदायिक रेडिओ केंद्र (CRS ९०.८ एफएम) — विद्यापीठ वाहिनी',
+      titleEn: 'Community Radio Station — Phule Krishi Vahini 90.8 FM',
+      titleMr: 'सामुदायिक रेडिओ केंद्र — फुले कृषी वाहिनी ९०.८ एफएम',
       descEn: 'Dedicated rural broadcast station reaching 25+ km radius around Rahuri campus, transmitting agro-weather advisories, live scientist interviews, and farmer cultural folk programs.',
       descMr: 'राहुरी परिसरातील २५ किमी कार्यक्षेत्रात प्रसारित होणारी वाहिनी; हवामान सल्ला, शेती तंत्रज्ञान आणि शेतकऱ्यांच्या लोककलांचे दैनंदिन प्रसारण.'
     },
@@ -105,11 +105,11 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
           mr: 'सामुदायिक रेडिओ, फुले कृषी वाहिनी ९०.८ एफएम'
         }}
         subtitle={{
-          en: 'Broadcasting agricultural science to millions through Vidyapeeth Vahini Community Radio CRS 90.8 FM, documentary films, exhibitions, and print media.',
-          mr: 'विद्यापीठ वाहिनी ९०.८ एफएम, माहितीपट, कृषी संग्रहालय व वृत्तपत्रीय प्रसिद्धीद्वारे लाखो शेतकऱ्यांशी थेट संवाद.'
+          en: 'Broadcasting agricultural science to millions through Phule Krishi Vahini 90.8 FM Community Radio, documentary films, exhibitions, and print media.',
+          mr: 'फुले कृषी वाहिनी ९०.८ एफएम, माहितीपट, कृषी संग्रहालय व वृत्तपत्रीय प्रसिद्धीद्वारे लाखो शेतकऱ्यांशी थेट संवाद.'
         }}
         quickChips={[
-          { label: 'CRS 90.8 MHz FM', icon: Radio },
+          { label: 'Phule Krishi Vahini 90.8 FM', icon: Radio },
           { label: language === 'mr' ? 'दृकश्राव्य माहितीपट' : 'Audio-Visual Films', icon: Video },
           { label: language === 'mr' ? 'कृषी संग्रहालय' : 'Central Museum', icon: Building2 },
           { label: language === 'mr' ? 'मोबाईल प्रदर्शन व्हॅन' : 'Mobile Exhibition Van', icon: Tv }
@@ -129,20 +129,20 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
                 <span>{language === 'mr' ? 'थेट प्रसारण: ९०.८ मेगाहर्ट्झ' : 'On-Air: 90.8 MHz FM'}</span>
               </span>
               <span className="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold">
-                {language === 'mr' ? 'विद्यापीठ वाहिनी — शेतकरी मित्र' : 'Vidyapeeth Vahini — Community Radio'}
+                {language === 'mr' ? 'फुले कृषी वाहिनी — शेतकरी मित्र' : 'Phule Krishi Vahini — Community Radio'}
               </span>
             </div>
 
             <h2 className="text-2xl sm:text-4xl font-black font-serif leading-tight">
               {language === 'mr'
-                ? 'शेतकऱ्यांचा स्वतःचा आवाज — विद्यापीठ वाहिनी ९०.८ एफएम'
-                : 'Vidyapeeth Vahini CRS 90.8 FM: The Voice of Farming Community'}
+                ? 'शेतकऱ्यांचा स्वतःचा आवाज — फुले कृषी वाहिनी ९०.८ एफएम'
+                : 'Phule Krishi Vahini 90.8 FM: The Voice of Farming Community'}
             </h2>
 
             <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed font-normal">
               {language === 'mr'
-                ? 'माहिती व प्रसारण मंत्रालय, भारत सरकार यांच्या मान्यतेने स्थापित विद्यापीठ वाहिनी ९०.८ एफएम दररोज सकाळी व संध्याकाळी अद्ययावत हवामान, बाजारभाव, शेती सल्ला, कीड रोग नियंत्रणाची तातडीची माहिती आणि शेतकऱ्यांच्या लोककलांचे प्रसारण करते.'
-                : 'Licensed by the Ministry of Information & Broadcasting, Government of India, MPKV CRS 90.8 FM broadcasts daily farmer-centric content within a 25 km radius of Rahuri, covering real-time pest advisories, weather updates, APMC market rates, and rural development dialogues.'}
+                ? 'माहिती व प्रसारण मंत्रालय, भारत सरकार यांच्या मान्यतेने स्थापित फुले कृषी वाहिनी ९०.८ एफएम दररोज सकाळी व संध्याकाळी अद्ययावत हवामान, बाजारभाव, शेती सल्ला, कीड रोग नियंत्रणाची तातडीची माहिती आणि शेतकऱ्यांच्या लोककलांचे प्रसारण करते.'
+                : 'Licensed by the Ministry of Information & Broadcasting, Government of India, Phule Krishi Vahini 90.8 FM broadcasts daily farmer-centric content within a 25 km radius of Rahuri, covering real-time pest advisories, weather updates, APMC market rates, and rural development dialogues.'}
             </p>
           </div>
 
@@ -185,7 +185,7 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
                 <span>{language === 'mr' ? 'दैनंदिन प्रसारण वेळापत्रक' : 'Daily Broadcast Schedule'}</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold font-serif text-slate-900">
-                {language === 'mr' ? 'विद्यापीठ वाहिनी ९०.८ एफएम — दैनिक सत्रे' : 'Vidyapeeth Vahini 90.8 FM Daily Broadcast Slots'}
+                {language === 'mr' ? 'फुले कृषी वाहिनी ९०.८ एफएम — दैनिक सत्रे' : 'Phule Krishi Vahini 90.8 FM Daily Broadcast Slots'}
               </h3>
             </div>
             <span className="text-xs font-bold text-stone-500">

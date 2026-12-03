@@ -19,6 +19,12 @@ import {
   Mountain,
   Cog,
   Sun,
+  Leaf,
+  CloudSun,
+  FlaskConical,
+  Utensils,
+  Microscope,
+  Layers,
   Award,
   ChevronRight,
   ExternalLink,
@@ -54,25 +60,33 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Droplets,
   Mountain,
   Cog,
-  Sun
+  Sun,
+  Leaf,
+  CloudSun,
+  FlaskConical,
+  Utensils,
+  Microscope,
+  Layers
 };
 
-// Official syllabus files from mpkv.ac.in
+// Official syllabus / department files from https://mpkv.ac.in/Education/EduFaclatyScience
 const SCIENCE_SYLLABUS = [
   { sr: 1, name: 'Agricultural Botany', file: 'https://mpkv.ac.in/Uploads/Education/20261117_154213_1197ded4821328ce9063b9c68c5c0354.pdf' },
-  { sr: 2, name: 'Molecular Biology & Biotechnology', file: 'https://mpkv.ac.in/Uploads/Education/20261022_164041_cf4aa674da2200b202acbb7ac5fe9bbb.pdf' },
+  { sr: 2, name: 'Molecular Biology and Biotechnology', file: 'https://mpkv.ac.in/Uploads/Education/20261022_164041_cf4aa674da2200b202acbb7ac5fe9bbb.pdf' },
   { sr: 3, name: 'Agricultural Entomology', file: 'https://mpkv.ac.in/Uploads/Education/Agril.%20ENTO-converted-converted_20200303111528.pdf' },
   { sr: 4, name: 'Agricultural Extension & Communication', file: 'https://mpkv.ac.in/Uploads/Education/Agricultural%20Extension%20&%20Communication_20210602125410.pdf' },
   { sr: 5, name: 'Agricultural Meteorology', file: 'https://mpkv.ac.in/Uploads/Education/20260924_161047_c15898f7f38bc63a1426ffd442e10218.pdf' },
   { sr: 6, name: 'Agronomy', file: 'https://mpkv.ac.in/Uploads/Education/Agronomy_20210602042817.pdf' },
   { sr: 7, name: 'Animal Husbandry & Dairy Science', file: 'https://mpkv.ac.in/Uploads/Education/Animal%20Husbandry%20&%20Dairy%20Science_20210602042828.pdf' },
   { sr: 8, name: 'Biochemistry', file: 'https://mpkv.ac.in/Uploads/Education/20261104_175318_12bd63568f09cbe085d9fe367908dc3e.pdf' },
-  { sr: 9, name: 'Horticulture (Fruit & Vegetable Science)', file: 'https://mpkv.ac.in/Uploads/Education/20261116_172948_94b0d1c1ce15a1b25e655768139e62ce.pdf' },
-  { sr: 10, name: 'Plant Pathology & Agricultural Microbiology', file: 'https://mpkv.ac.in/Uploads/Education/20261104_123413_91cd884c6f3916af13a1bb428698e7e8.pdf' },
-  { sr: 11, name: 'Soil Science & Agricultural Chemistry', file: 'https://mpkv.ac.in/Uploads/Education/20261103_175453_ada704052d3378d20a71c239bfb471bc.pdf' },
-  { sr: 12, name: 'Agricultural Statistics & Mathematics', file: 'https://mpkv.ac.in/Uploads/Education/20261119_175029_4b46ae655839a756c0206f99a876a723.pdf' },
-  { sr: 13, name: 'Irrigation Water Management', file: 'https://mpkv.ac.in/Uploads/Education/Irrigation%20Water%20Management_20191223030154.pdf' },
-  { sr: 14, name: 'Agricultural Economics', file: 'https://mpkv.ac.in/Uploads/Education/Economics_20250715110006.pdf' }
+  { sr: 9, name: 'Food Science and Technology', file: 'https://mpkv.ac.in/Uploads/Education/Food%20Science%20&%20Technology.pdf' },
+  { sr: 10, name: 'Horticulture', file: 'https://mpkv.ac.in/Uploads/Education/20261116_172948_94b0d1c1ce15a1b25e655768139e62ce.pdf' },
+  { sr: 11, name: 'Plant Pathology and Agricultural Microbiology', file: 'https://mpkv.ac.in/Uploads/Education/20261104_123413_91cd884c6f3916af13a1bb428698e7e8.pdf' },
+  { sr: 12, name: 'Soil Science', file: 'https://mpkv.ac.in/Uploads/Education/20261103_175453_ada704052d3378d20a71c239bfb471bc.pdf' },
+  { sr: 13, name: 'Statistics', file: 'https://mpkv.ac.in/Uploads/Education/20261119_175029_4b46ae655839a756c0206f99a876a723.pdf' },
+  { sr: 14, name: 'Agricultural Engineering', file: 'https://mpkv.ac.in/Uploads/Education/Dept.%20of%20Agril%20Engg.pdf' },
+  { sr: 15, name: 'Irrigation Water Management', file: 'https://mpkv.ac.in/Uploads/Education/20261123_162108_59ca1ba80c9533c939da25b51c0bb6a1.pdf' },
+  { sr: 16, name: 'Agricultural Economics', file: 'https://mpkv.ac.in/Uploads/Education/Economics_20250715110006.pdf' }
 ];
 
 const ENGG_SYLLABUS = [
@@ -100,8 +114,8 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
         mr: 'डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय राहुरी व काष्टी द्वारे शेती यांत्रिकीकरण, सिंचन व प्रक्रिया अभियांत्रिकीचे नेतृत्व.'
       }
     : {
-        en: 'The foundation pillar of MPKV coordinating 11 academic departments, 8 constituent colleges, postgraduate institute research, and extension activities.',
-        mr: 'मफुकृवि चा मुख्य आधारस्तंभ — ११ शैक्षणिक विभाग, ८ घटक महाविद्यालये आणि पदव्युत्तर संशोधन संस्थांचा शैक्षणिक समन्वय.'
+        en: 'The foundation pillar of MPKV coordinating 16 academic departments, 8 constituent colleges, postgraduate institute research, and extension activities.',
+        mr: 'मफुकृवि चा मुख्य आधारस्तंभ — १६ शैक्षणिक विभाग, ८ घटक महाविद्यालये आणि पदव्युत्तर संशोधन संस्थांचा शैक्षणिक समन्वय.'
       });
 
   const heroBadge = pageData?.hero?.badge || (isEngg
@@ -110,8 +124,8 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
         mr: 'एआयसीटीई (AICTE) मान्यताप्राप्त · डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय (स्था. १९६९) | ५ विभाग'
       }
     : {
-        en: '11 Academic Departments | 14 Constituent Campuses | 100+ Professors',
-        mr: '११ शैक्षणिक विभाग | १४ घटक संकुले | १०० हून अधिक प्राध्यापक'
+        en: '16 Academic Departments | 14 Constituent Campuses | 100+ Professors',
+        mr: '१६ शैक्षणिक विभाग | १४ घटक संकुले | १०० हून अधिक प्राध्यापक'
       });
 
   const heroTheme: HeroTheme = isEngg ? 'engineering' : 'science';
@@ -124,8 +138,8 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
         { label: language === 'mr' ? 'राष्ट्रीय ट्रॅक्टर चाचणी केंद्र' : 'National Tractor Testing Center' }
       ]
     : [
-        { label: language === 'mr' ? '११ मूलभूत कृषि विभाग' : '11 Core Agricultural Departments' },
-        { label: language === 'mr' ? '१४ अभ्यासक्रम रूपरेषा पुस्तिका' : '14 Official Syllabi Frameworks' },
+        { label: language === 'mr' ? '१६ प्रमुख कृषि विभाग' : '16 Agricultural Departments' },
+        { label: language === 'mr' ? '१६ विभागीय अभ्यासक्रम व माहिती' : '16 Official Department Files' },
         { label: language === 'mr' ? '१००+ प्राध्यापक व शास्त्रज्ञ' : '100+ Senior Faculty & Scientists' }
       ];
 
@@ -155,7 +169,7 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
               <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
                 {isEngg
                   ? (language === 'mr' ? 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी' : 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri')
-                  : (language === 'mr' ? 'कृषि विज्ञान विद्याशाखेची ११ प्रमुख शैक्षणिक दालने' : '11 Foundational Academic Departments in Agriculture')}
+                  : (language === 'mr' ? 'कृषि विज्ञान विद्याशाखेची १६ प्रमुख शैक्षणिक दालने' : '16 Foundational Academic Departments in Agriculture')}
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                 {isEngg
@@ -163,8 +177,8 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
                       ? 'महाराष्ट्रातील पहिल्या कृषि अभियांत्रिकी महाविद्यालयाची स्थापना १९६९ मध्ये राहुरी येथे झाली. येथे बी.टेक., एम.टेक. व पीएच.डी. चे उच्च शिक्षण, राष्ट्रीय ट्रॅक्टर चाचणी केंद्र आणि जीआयएस लॅब कार्यरत आहे.'
                       : 'Established in 1969, Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri is the pioneer agricultural engineering institution in Western India, featuring tractor testing accreditation, precision hydraulics, and solar energy research.')
                   : (language === 'mr'
-                      ? 'मफुकृवि च्या कृषि विज्ञान शाखेत ११ मूलभूत विभाग कार्यरत असून ते पदवी, पदव्युत्तर व आचार्य पदवी स्तरावर उच्च दर्जाचे अध्यापन आणि प्रायोगिक संशोधन करतात.'
-                      : 'The Faculty of Agricultural Science coordinates 11 major teaching and research departments delivering ICAR VI Deans Committee aligned UG, PG, and Doctoral degrees.')}
+                      ? 'मफुकृवि च्या कृषि विज्ञान शाखेत १६ विभाग कार्यरत असून ते पदवी, पदव्युत्तर व आचार्य पदवी स्तरावर उच्च दर्जाचे अध्यापन आणि प्रायोगिक संशोधन करतात.'
+                      : 'The Faculty of Agricultural Science coordinates 16 major teaching and research departments delivering ICAR VI Deans Committee aligned UG, PG, and Doctoral degrees.')}
               </p>
             </div>
             <Link
@@ -188,7 +202,7 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
               <h2 id="departments-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
                 {isEngg
                   ? (language === 'mr' ? 'कृषि अभियांत्रिकीचे ५ प्रमुख विभाग' : '5 Core Agricultural Engineering Departments')
-                  : (language === 'mr' ? 'कृषि विज्ञानातील ११ शैक्षणिक विभाग' : '11 Academic Departments in Agricultural Sciences')}
+                  : (language === 'mr' ? 'कृषि विज्ञानातील १६ शैक्षणिक विभाग' : '16 Academic Departments in Agricultural Sciences')}
               </h2>
             </div>
             <button
@@ -297,7 +311,7 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
             </h4>
             <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
               {isEngg
-                ? (language === 'mr' ? '११ मूलभूत कृषि विभाग, पीक पैदास, मृद विज्ञान व कीटकशास्त्र.' : 'Explore 11 foundational agricultural science departments and PG institute.')
+                ? (language === 'mr' ? '१६ कृषि विभाग, पीक पैदास, मृद विज्ञान व कीटकशास्त्र.' : 'Explore 16 agricultural science departments and PG institute.')
                 : (language === 'mr' ? 'डॉ. अण्णासाहेब शिंदे कृषि अभियांत्रिकी महाविद्यालय व ५ अभियांत्रिकी शाखा.' : 'Explore Dr. ASCAET Rahuri and 5 engineering departments.')}
             </p>
           </div>

@@ -75,10 +75,10 @@ export const ExtensionThrustAreasView: React.FC<ExtensionThrustAreasViewProps> =
       color: 'rose',
       titleEn: 'Multi-Channel Social Media & Radio Outreach',
       titleMr: 'सोशल मीडिया व कम्युनिटी रेडिओद्वारे तंत्रज्ञान प्रसार',
-      subEn: 'YouTube, WhatsApp Communities & CRS 90.8 FM',
-      subMr: 'युट्यूब, व्हॉट्सअ‍ॅप शेतकरी गट व विद्यापीठ वाहिनी ९०.८ एफएम',
-      descEn: 'Harnessing modern social networking channels, YouTube educational clips, regional WhatsApp farmer forums, and daily broadcast programmes on Vidyapeeth Vahini CRS 90.8 FM.',
-      descMr: 'शेतकऱ्यांच्या त्वरित संवादासाठी अधिकृत युट्यूब चॅनेल, व्हॉट्सअ‍ॅप शेतकरी समूह आणि विद्यापीठ वाहिनी ९०.८ एफएम वरून दैनंदिन कृषी कार्यक्रमांचे प्रसारण.'
+      subEn: 'YouTube, WhatsApp Communities & Phule Krishi Vahini 90.8 FM',
+      subMr: 'युट्यूब, व्हॉट्सअ‍ॅप शेतकरी गट व फुले कृषी वाहिनी ९०.८ एफएम',
+      descEn: 'Harnessing modern social networking channels, YouTube educational clips, regional WhatsApp farmer forums, and daily broadcast programmes on Phule Krishi Vahini 90.8 FM.',
+      descMr: 'शेतकऱ्यांच्या त्वरित संवादासाठी अधिकृत युट्यूब चॅनेल, व्हॉट्सअ‍ॅप शेतकरी समूह आणि फुले कृषी वाहिनी ९०.८ एफएम वरून दैनंदिन कृषी कार्यक्रमांचे प्रसारण.'
     },
     {
       id: 'livelihood',
@@ -255,7 +255,7 @@ export const ExtensionThrustAreasView: React.FC<ExtensionThrustAreasViewProps> =
 
             <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed font-normal">
               {language === 'mr'
-                ? 'पुढील दहा वर्षांत विस्तार शिक्षण संचालनालय पश्चिम महाराष्ट्रातील प्रत्येक गावात मोबाईल अ‍ॅप्स, ड्रोन तंत्रज्ञान, विद्यापीठ वाहिनी ९०.८ एफएम आणि शेतकरी उत्पादक कंपन्यांच्या (FPOs) माध्यमातून अद्ययावत कृषी क्रांती घडवून आणण्यासाठी कटिबद्ध आहे.'
+                ? 'पुढील दहा वर्षांत विस्तार शिक्षण संचालनालय पश्चिम महाराष्ट्रातील प्रत्येक गावात मोबाईल अ‍ॅप्स, ड्रोन तंत्रज्ञान, फुले कृषी वाहिनी ९०.८ एफएम आणि शेतकरी उत्पादक कंपन्यांच्या (FPOs) माध्यमातून अद्ययावत कृषी क्रांती घडवून आणण्यासाठी कटिबद्ध आहे.'
                 : 'Over the next decade, the Directorate aims to reach every village across the 10 districts with drone diagnostics, precision farming tools, community radio broadcasting, customized mobile agro-advisories, and sustainable market linkage.'}
             </p>
 

@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import {
+  ensureFullCorpusLoaded,
+  isFullCorpusLoaded,
   searchPortal,
   getAllCategories,
   getPopularSearches,
@@ -45,6 +47,18 @@ function SearchResultsInner() {
 
   const [activeQuery, setActiveQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<SearchCategory>(initialCat);
+  const [corpusReady, setCorpusReady] = useState<boolean>(() => isFullCorpusLoaded());
+
+  useEffect(() => {
+    if (corpusReady) return;
+    let active = true;
+    ensureFullCorpusLoaded().then((loaded) => {
+      if (active && loaded) setCorpusReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [corpusReady]);
 
   // Sync with URL query parameter changes
   useEffect(() => {
@@ -56,10 +70,10 @@ function SearchResultsInner() {
 
   const allCategories = getAllCategories(language);
 
-  // Perform search across all categories to get counts
+  // Perform word-to-word search across all website pages & categories
   const allResults = useMemo(() => {
     return activeQuery.trim() ? searchPortal(activeQuery, 'all', language) : [];
-  }, [activeQuery, language]);
+  }, [activeQuery, language, corpusReady]);
 
   // Filter by selected category
   const filteredResults = useMemo(() => {
@@ -315,10 +329,10 @@ function SearchResultsInner() {
                           </p>
                         )}
 
-                        {/* Description */}
-                        {description && (
+                        {/* Description or Full-Text Matched Snippet */}
+                        {(item.matchedSnippet || description) && (
                           <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-2.5 line-clamp-2">
-                            {description}
+                            {item.matchedSnippet || description}
                           </p>
                         )}
                       </div>

@@ -23,8 +23,8 @@ const translations: Record<string, TranslationEntry> = translationsData as Recor
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Always default to 'mr' deterministically for SSR hydration consistency
-  const [language, setLanguageState] = useState<Language>('mr');
+  // Always default to 'en' deterministically for SSR hydration consistency (no Marathi flash on load/refresh)
+  const [language, setLanguageState] = useState<Language>('en');
 
   // Sync saved language from localStorage after initial client mount
   useEffect(() => {
@@ -75,7 +75,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (!item) return '';
     if (typeof item === 'string') return item;
     if (item.text) return getBilingual(item.text);
-    return item[language] || item.mr || item.en || '';
+    return item[language] || item.en || item.mr || '';
   };
 
   return (

@@ -215,42 +215,9 @@
             },
             "fileLink": "https://agroneers-rahuri.web.app/"
           }
-        ],
-        [
-          {
-            "text": {
-              "en": "5",
-              "mr": "५"
-            }
-          },
-          {
-            "text": {
-              "en": "Government Post Graduate Institute, Rahuri Alumni Association",
-              "mr": "शासकीय पदव्युत्तर संस्था, राहुरी माजी विद्यार्थी संघ"
-            }
-          },
-          {
-            "text": {
-              "en": "Government Post Graduate Institute, Rahuri",
-              "mr": "शासकीय पदव्युत्तर संस्था, राहुरी"
-            }
-          },
-          {
-            "text": {
-              "en": "1972",
-              "mr": "१९७२"
-            }
-          },
-          {
-            "text": {
-              "en": "Online Alumni Registration Form",
-              "mr": "ऑनलाइन माजी विद्यार्थी नोंदणी अर्ज"
-            },
-            "fileLink": "https://forms.gle/o683q2NqRjbhfa4E7"
-          }
         ]
       ],
-      "rowCount": 5,
+      "rowCount": 4,
       "columnCount": 5
     }
   ],

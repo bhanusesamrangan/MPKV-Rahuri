@@ -10,6 +10,7 @@ import { Footer } from '@/components/Footer';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { InstantPageScrollManager } from '@/components/InstantPageScrollManager';
 import { GlobalTablePrintExcelEnhancer } from '@/components/GlobalTablePrintExcelEnhancer';
+import { SitePreloader } from '@/components/BrandLoader';
 
 export default function ClientProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -20,6 +21,9 @@ export default function ClientProviders({ children }: { children: React.ReactNod
 
         {/* Global Print and Excel Export options for all tables across the portal */}
         <GlobalTablePrintExcelEnhancer />
+
+        {/* Aesthetic MPKV Logo Preloader on initial open/refresh */}
+        <SitePreloader />
 
         <div className="min-h-screen flex flex-col bg-[#faf9f6]">
           {/* Top Accessibility & Language Bar with Audio Modal */}

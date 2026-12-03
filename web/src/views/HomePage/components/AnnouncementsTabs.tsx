@@ -81,6 +81,10 @@ export const AnnouncementsTabs: React.FC<AnnouncementsTabsProps> = ({
 
   const upcomingEvents = [
     {
+      en: "AVHAN 2026 (Chancellor's Brigade) will be organized from 17th to 24th January 2027 at MPKV Rahuri",
+      mr: 'आव्हान २०२६ (कुलपती ब्रिगेड) दि. १७ ते २४ जानेवारी २०२७ दरम्यान मफुकृवि, राहुरी येथे आयोजित करण्यात येणार आहे'
+    },
+    {
       en: 'Phule Krishi Mahotsav 2026 & State Level Farmer Field Demonstrations at MPKV, Rahuri',
       mr: 'फुले कृषि महोत्सव २०२६ व राज्यस्तरीय शेतकरी पीक प्रात्यक्षिके - मफुकृवि, राहुरी'
     },

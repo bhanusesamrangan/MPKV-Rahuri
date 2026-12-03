@@ -81,19 +81,6 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
       website: 'https://agroneers-rahuri.web.app/',
       portalLabel: 'agroneers-rahuri.web.app',
       tagColor: 'bg-cyan-100 text-cyan-950 border-cyan-300'
-    },
-    {
-      id: 'pgi',
-      college: { en: 'Government Post Graduate Institute, Rahuri Alumni Association', mr: 'शासकीय पदव्युत्तर संस्था, राहुरी माजी विद्यार्थी संघ' },
-      campus: { en: 'PGI Campus, Rahuri', mr: 'पीजीआय परिसर, राहुरी' },
-      established: '1972',
-      legacy: {
-        en: 'Apex postgraduate and doctoral scholars heading ICAR national research institutes, CGIAR international centers, and state vice-chancellorships.',
-        mr: 'सर्वोच्च पदव्युत्तर व आचार्य पदवीधर — राष्ट्रीय व आंतरराष्ट्रीय कृषी संशोधन संस्थांचे संचालक व कुलगुरू पदे भूषवणारे शास्त्रज्ञ.'
-      },
-      website: 'https://forms.gle/o683q2NqRjbhfa4E7',
-      portalLabel: 'Google Registration Desk',
-      tagColor: 'bg-purple-100 text-purple-950 border-purple-300'
     }
   ];
 
@@ -142,7 +129,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
                   { value: '50,000+', label: { en: 'Alumni Worldwide', mr: 'जागतिक माजी विद्यार्थी' } },
                   { value: '117+ Yrs', label: { en: 'Historic Legacy', mr: 'ऐतिहासिक वारसा' } },
                   { value: '30+ Nations', label: { en: 'Global Presence', mr: 'देशांत कार्यरत' } },
-                  { value: '5 Active Wings', label: { en: 'Registered Chapters', mr: 'नोंदणीकृत संघटना' } }
+                  { value: '4 Active Wings', label: { en: 'Registered Chapters', mr: 'नोंदणीकृत संघटना' } }
                 ].map((stat, i) => (
                   <div key={i} className="p-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15">
                     <div className="text-base sm:text-lg font-black text-amber-300">{stat.value}</div>
@@ -177,19 +164,17 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
           </div>
 
           <a
-            href="https://forms.gle/o683q2NqRjbhfa4E7"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#chapters"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-900 text-amber-300 font-bold text-xs sm:text-sm transition-all shadow-lg shrink-0 cursor-pointer"
           >
-            <span>{language === 'mr' ? 'माजी विद्यार्थी नोंदणी फॉर्म भरा' : 'Register in Alumni Directory'}</span>
-            <ExternalLink className="w-4 h-4" />
+            <span>{language === 'mr' ? 'महाविद्यालय माजी विद्यार्थी दालने पहा' : 'Explore Alumni Chapters'}</span>
+            <ChevronRight className="w-4 h-4" />
           </a>
         </div>
       </div>
 
-      {/* 4. Constituent College Alumni Associations (5 Individual Chapters) */}
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] pb-12">
+      {/* 4. Constituent College Alumni Associations (4 Individual Chapters) */}
+      <div id="chapters" className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] pb-12 scroll-mt-24">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-600 animate-pulse" />
@@ -198,7 +183,7 @@ export const AlumniPortalView: React.FC<AlumniPortalViewProps> = ({ pageData }) 
             </h2>
           </div>
           <span className="text-xs text-slate-500 font-medium">
-            {language === 'mr' ? '५ नोंदणीकृत दालने' : '5 Registered Chapters'}
+            {language === 'mr' ? '४ नोंदणीकृत दालने' : '4 Registered Chapters'}
           </span>
         </div>
 

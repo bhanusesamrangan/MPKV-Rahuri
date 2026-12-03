@@ -47,8 +47,8 @@ export const ExtensionAtAGlanceView: React.FC<ExtensionAtAGlanceViewProps> = () 
       num: '02',
       titleEn: 'Farm Information & Technology Transfer Services',
       titleMr: 'कृषी माहिती व तंत्रज्ञान प्रसार सेवा',
-      descEn: 'To provide farm information services through electronic media, community radio (CRS 90.8 FM), print bulletins, field demonstrations, and exhibitions.',
-      descMr: 'इलेक्ट्रॉनिक माध्यमे, विद्यापीठ वाहिनी ९०.८ एफएम, विस्तार प्रकाशने, शेतकरी मेळावे व प्रदर्शनांद्वारे अद्ययावत कृषी माहिती पुरवणे.'
+      descEn: 'To provide farm information services through electronic media, Phule Krishi Vahini 90.8 FM, print bulletins, field demonstrations, and exhibitions.',
+      descMr: 'इलेक्ट्रॉनिक माध्यमे, फुले कृषी वाहिनी ९०.८ एफएम, विस्तार प्रकाशने, शेतकरी मेळावे व प्रदर्शनांद्वारे अद्ययावत कृषी माहिती पुरवणे.'
     },
     {
       num: '03',
@@ -92,7 +92,7 @@ export const ExtensionAtAGlanceView: React.FC<ExtensionAtAGlanceViewProps> = () 
           { label: language === 'mr' ? 'स्थापना: १९८१' : 'Established: 1981', icon: Calendar },
           { label: language === 'mr' ? '१७ कृषी विज्ञान केंद्रे' : '17 KVK Network', icon: Building2 },
           { label: language === 'mr' ? '१ अ‍ॅटिक एक खिडकी' : '1 ATIC Single Window', icon: HelpCircle },
-          { label: language === 'mr' ? '९०.८ एफएम वाहिनी' : 'CRS 90.8 FM Radio', icon: Radio }
+          { label: language === 'mr' ? 'फुले कृषी वाहिनी ९०.८ एफएम' : 'Phule Krishi Vahini 90.8 FM', icon: Radio }
         ]}
       />
 
@@ -380,8 +380,8 @@ export const ExtensionAtAGlanceView: React.FC<ExtensionAtAGlanceViewProps> = () 
               </h4>
               <p className="text-xs text-stone-600 leading-relaxed font-normal">
                 {language === 'mr'
-                  ? 'विद्यापीठ वाहिनी ९०.८ एफएम, कृषीदूत, दृकश्राव्य दालन आणि मोबाईल प्रदर्शनी वाहनांद्वारे माहितीचा जलद प्रसार.'
-                  : 'Vidyapeeth Vahini Community Radio CRS 90.8 FM, audio-visual documentaries, exhibitions, and digital outreach.'}
+                  ? 'फुले कृषी वाहिनी ९०.८ एफएम, कृषीदूत, दृकश्राव्य दालन आणि मोबाईल प्रदर्शनी वाहनांद्वारे माहितीचा जलद प्रसार.'
+                  : 'Phule Krishi Vahini 90.8 FM Community Radio, audio-visual documentaries, exhibitions, and digital outreach.'}
               </p>
               <Link
                 href="/communication-centre"

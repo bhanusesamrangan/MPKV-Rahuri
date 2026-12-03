@@ -11,6 +11,7 @@ import { ConstituentCollegesView } from '@/views/Education/ConstituentCollegesVi
 import { AffiliatedCollegesView } from '@/views/Education/AffiliatedCollegesView';
 import { CoursesCurriculumView } from '@/views/Education/CoursesCurriculumView';
 import { FacultyBranchView } from '@/views/Education/FacultyBranchView';
+import { FacultyEngineeringView } from '@/views/Education/FacultyEngineeringView';
 import { FacultyDirectoryView } from '@/views/Education/FacultyDirectoryView';
 
 // Specialized Stakeholder & Governance Views
@@ -288,7 +289,7 @@ export default async function CatchAllPage({ params }: PageProps) {
     fullPath === 'education/faculty-agricultural-engineering' ||
     fullPath === 'education/edufaclatyengg'
   ) {
-    return <FacultyBranchView pageData={page} facultyType="engineering" />;
+    return <FacultyEngineeringView pageData={page} />;
   }
 
   // 13b. Faculty & Scientists Directory (/faculty-directory, /Home/factDada)
