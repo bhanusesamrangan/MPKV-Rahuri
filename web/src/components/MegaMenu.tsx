@@ -271,7 +271,7 @@ export const MegaMenu: React.FC = () => {
     }
 
     // Route prefix matching per category
-    if (item.id === 'menu_education' && (cleanPath.startsWith('/education') || cleanPath.startsWith('/dr-as-caet') || cleanPath.startsWith('/post-graduate-institute'))) {
+    if (item.id === 'menu_education' && (cleanPath.startsWith('/education') || cleanPath.startsWith('/post-graduate-institute'))) {
       return true;
     }
     if (item.id === 'menu_research' && cleanPath.startsWith('/research')) {

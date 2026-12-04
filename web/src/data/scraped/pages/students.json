@@ -41,8 +41,8 @@
   "paragraphs": [
     {
       "text": {
-        "en": "The Students Welfare Division at Mahatma Phule Krishi Vidyapeeth, Rahuri coordinates co-curricular activities, residential living, career counseling, student grievance redressal, and financial assistance. The university provides an enabling environment for holistic development, agricultural leadership, and scientific learning across its 10 constituent colleges and the Post Graduate Institute.",
-        "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी येथील विद्यार्थी कल्याण विभाग विद्यार्थ्यांचे व्यक्तिमत्त्व विकास, सहशालेय उपक्रम, वसतिगृह व्यवस्थापन, क्रीडा सुविधा, करिअर समुपदेशन व आर्थिक सहाय्य यांचे नियोजन करतो. विद्यापीठाच्या १० घटक महाविद्यालयांमध्ये व पदव्युत्तर संस्थेत दर्जेदार शिक्षणासोबतच विद्यार्थ्यांच्या सर्वांगीण विकासासाठी पोषक वातावरण उपलब्ध करून दिले जाते."
+        "en": "The Students Welfare Division at Mahatma Phule Krishi Vidyapeeth, Rahuri coordinates co-curricular activities, residential living (3,538 constituent & 33 international hostel seats), sports & gymkhana, scholarships, international student guidance, PGI academic forms, and grievance redressal across constituent colleges and the Government Post Graduate Institute, Rahuri.",
+        "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी येथील विद्यार्थी कल्याण विभाग घटक महाविद्यालये व शासकीय पदव्युत्तर संस्थेतील विद्यार्थ्यांसाठी प्रवेश प्रक्रिया, ३,५३८ नियमित व ३३ आंतरराष्ट्रीय वसतिगृह सुविधा, क्रीडा संकुल, शिष्यवृत्ती दुवे, पदव्युत्तर अर्ज, आंतरराष्ट्रीय विद्यार्थी सहाय्य व तक्रार निवारण सेवांचे संचलन करतो."
       },
       "order": 1
     },
@@ -138,8 +138,8 @@
           },
           {
             "text": {
-              "en": "All 10 Constituent Colleges & PGI Rahuri",
-              "mr": "सर्व घटक महाविद्यालये व पदव्युत्तर संस्था"
+              "en": "7 Constituent Campuses & International Hostels (3,571 Total Seats)",
+              "mr": "७ घटक महाविद्यालये व आंतरराष्ट्रीय वसतिगृहे (३,५७१ एकूण क्षमता)"
             }
           },
           {
@@ -314,9 +314,75 @@
             },
             "fileLink": "/students/circulars"
           }
+        ],
+        [
+          {
+            "text": {
+              "en": "8",
+              "mr": "८"
+            }
+          },
+          {
+            "text": {
+              "en": "State & National Scholarship Links",
+              "mr": "शिष्यवृत्ती व फेलोशिप पोर्टल दुवे"
+            }
+          },
+          {
+            "text": {
+              "en": "Direct gateways to TRTI, SARTHI, MAHAJYOTI, BARTI, MSCE, NSP, MahaDBT & ICAR NTS",
+              "mr": "TRTI, SARTHI, MAHAJYOTI, BARTI, MSCE, NSP, महाडीबीटी व आयसीएआर शिष्यवृत्ती दुवे"
+            }
+          },
+          {
+            "text": {
+              "en": "State & National Government Portals",
+              "mr": "राज्य व राष्ट्रीय शासन पोर्टल्स"
+            }
+          },
+          {
+            "text": {
+              "en": "Scholarship Links",
+              "mr": "शिष्यवृत्ती पोर्टल्स"
+            },
+            "fileLink": "/students/scholarships"
+          }
+        ],
+        [
+          {
+            "text": {
+              "en": "9",
+              "mr": "९"
+            }
+          },
+          {
+            "text": {
+              "en": "Students Corner Photo Gallery",
+              "mr": "विद्यार्थी दालन छायाचित्र गॅलरी"
+            }
+          },
+          {
+            "text": {
+              "en": "Campus events, NCC parades, youth festivals, cultural programmes & student achievements",
+              "mr": "विद्यापीठ परिसर, एनसीसी संचलन, युवक महोत्सव व सांस्कृतिक उपक्रमांची छायाचित्रे"
+            }
+          },
+          {
+            "text": {
+              "en": "Central Campus & Constituent Colleges",
+              "mr": "राहुरी मुख्य संकुल व घटक महाविद्यालये"
+            }
+          },
+          {
+            "text": {
+              "en": "Photo Gallery",
+              "mr": "छायाचित्र दालन"
+            },
+            "fileLink": "/students/photo-gallery"
+          }
         ]
       ],
-      "rowCount": 7,
+      "rowCount": 9,
       "columnCount": 5
     },
     {

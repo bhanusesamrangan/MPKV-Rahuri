@@ -338,7 +338,7 @@ export const CampusGallerySection: React.FC = () => {
               <span className="text-emerald-900 font-bold">{language === 'mr' ? 'संवादी गॅलरी संग्रह' : 'Interactive Multi-Image Gallery'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl md:text-[28px] font-bold text-slate-900 tracking-tight">
-              {language === 'mr' ? 'विद्यापीठ परिसर, संशोधन प्रक्षेत्र व ऐतिहासिक सोहळे' : 'Campus Life, Agronomic Research & Historic Events'}
+              {language === 'mr' ? 'विद्यापीठ परिसर व ऐतिहासिक सोहळे' : 'Campus Life & Historic Events'}
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm md:text-[14.5px] mt-1 max-w-3xl">
               {language === 'mr'

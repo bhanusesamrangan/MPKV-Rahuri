@@ -74,7 +74,8 @@
         "en": "Crop breeding, cytogenetics, seed technology, and tissue culture propagation.",
         "mr": "पीक सुधारणा, जनुकशास्त्र, संकरित वाण निर्मिती व बीजोत्पादन तंत्रज्ञान."
       },
-      "icon": "Leaf"
+      "icon": "Leaf",
+      "image": "/media/images/departments/dept_botany.jpg"
     },
     {
       "id": "biotech",
@@ -86,7 +87,8 @@
         "en": "Plant genomics, marker-assisted selection, tissue culture, and molecular crop improvement.",
         "mr": "पीक जनुकशास्त्र, मार्कर-आधारित निवड, ऊती संवर्धन आणि आण्विक पीक सुधारणा."
       },
-      "icon": "Dna"
+      "icon": "Dna",
+      "image": "/media/images/departments/dept_biotech.jpg"
     },
     {
       "id": "entomology",
@@ -98,19 +100,21 @@
         "en": "Integrated pest management (IPM), apiculture (beekeeping), and pesticide residue monitoring.",
         "mr": "एकात्मिक कीड व्यवस्थापन (IPM), मधमाशी पालन व कीटकनाशक अंश विश्लेषण."
       },
-      "icon": "Bug"
+      "icon": "Bug",
+      "image": "/media/images/departments/dept_entomology.jpg"
     },
     {
       "id": "extension",
       "name": {
-        "en": "Agricultural Extension & Communication",
-        "mr": "कृषि विस्तार व संवाद"
+        "en": "Agril. Extension Education",
+        "mr": "कृषि विस्तार शिक्षण"
       },
       "mandate": {
         "en": "Transfer of technology, rural sociology, ICT tools, and farmer capacity building.",
         "mr": "तंत्रज्ञान प्रसार, ग्रामीण समाजशास्त्र, डिजिटल विस्तार माध्यमे व शेतकरी प्रशिक्षण."
       },
-      "icon": "Users"
+      "icon": "Users",
+      "image": "/media/images/departments/dept_extension.jpg"
     },
     {
       "id": "meteorology",
@@ -122,7 +126,8 @@
         "en": "Crop-weather modeling, agromet advisories, micro-climate analysis, and climate resilience.",
         "mr": "पीक-हवामान नमुने, कृषि हवामान सल्ला, सूक्ष्म हवामान विश्लेषण व हवामान अनुकूल शेती."
       },
-      "icon": "CloudSun"
+      "icon": "CloudSun",
+      "image": "/media/images/departments/dept_meteorology.jpg"
     },
     {
       "id": "agronomy",
@@ -134,7 +139,8 @@
         "en": "Crop production technologies, weed management, water scheduling, and organic farming.",
         "mr": "पीक उत्पादन तंत्रज्ञान, तण व्यवस्थापन, जल नियोजन आणि सेंद्रिय शेती."
       },
-      "icon": "Wheat"
+      "icon": "Wheat",
+      "image": "/media/images/departments/dept_agronomy.jpg"
     },
     {
       "id": "dairy",
@@ -146,7 +152,8 @@
         "en": "Indigenous cattle breeding, crossbred dairy herd management, and milk processing.",
         "mr": "देशी गोवंश संवर्धन, संकरित गायींचे व्यवस्थापन व दुग्ध पदार्थ निर्मिती."
       },
-      "icon": "Beef"
+      "icon": "Beef",
+      "image": "/media/images/departments/dept_dairy.jpg"
     },
     {
       "id": "biochemistry",
@@ -158,7 +165,8 @@
         "en": "Nutritional biochemistry, plant secondary metabolites, stress physiology, and quality profiling.",
         "mr": "पोषण जीवरसायनशास्त्र, वनस्पती चयापचय घटक, ताण शरीरक्रियाशास्त्र व गुणवत्ता तपासणी."
       },
-      "icon": "FlaskConical"
+      "icon": "FlaskConical",
+      "image": "/media/images/departments/dept_biochemistry.jpg"
     },
     {
       "id": "foodscience",
@@ -170,7 +178,8 @@
         "en": "Post-harvest value addition, millet & agro-processing, food safety, and product innovation.",
         "mr": "काढणीपश्चात मूल्यवर्धन, भरडधान्य व कृषि प्रक्रिया, अन्न सुरक्षा आणि नवउत्पादन निर्मिती."
       },
-      "icon": "Utensils"
+      "icon": "Utensils",
+      "image": "/media/images/departments/dept_foodscience.jpg"
     },
     {
       "id": "horticulture",
@@ -182,7 +191,8 @@
         "en": "High-density fruit orchards, protected greenhouse vegetable cultivation, and post-harvest handling.",
         "mr": "फळबागा लागवड, संरक्षित भाजीपाला शेती, पुष्पशेती व काढणीपश्चात हाताळणी."
       },
-      "icon": "Apple"
+      "icon": "Apple",
+      "image": "/media/images/departments/dept_horticulture.jpg"
     },
     {
       "id": "pathology",
@@ -194,7 +204,8 @@
         "en": "Fungal, bacterial, viral diagnostics, mushroom cultivation, bio-fertilizers, and biocontrol.",
         "mr": "पीक रोग निदान, बुरशी-जिवाणू व्यवस्थापन, अळंबी उत्पादन, जैविक खते व जैविक नियंत्रण."
       },
-      "icon": "Microscope"
+      "icon": "Microscope",
+      "image": "/media/images/departments/dept_pathology.jpg"
     },
     {
       "id": "soil",
@@ -206,7 +217,8 @@
         "en": "Soil fertility testing, nutrient management, soil health card, and isotope tracer research.",
         "mr": "माती परीक्षण, पोषकद्रव्य व्यवस्थापन, सॉईल हेल्थ कार्ड व समस्थानिक संशोधन."
       },
-      "icon": "Layers"
+      "icon": "Layers",
+      "image": "/media/images/departments/dept_soil.jpg"
     },
     {
       "id": "statistics",
@@ -218,7 +230,8 @@
         "en": "Experimental design, biostatistics, statistical modeling, and agricultural data analytics.",
         "mr": "संशोधन चाचण्यांचे नियोजन, बायोस्टॅटिस्टिक्स आणि कृषि सांख्यिकी विश्लेषण."
       },
-      "icon": "BarChart3"
+      "icon": "BarChart3",
+      "image": "/media/images/departments/dept_statistics.jpg"
     },
     {
       "id": "engineering",
@@ -230,7 +243,8 @@
         "en": "Farm power implements, micro-irrigation systems, and surveying for agriculture students.",
         "mr": "कृषि विद्यार्थ्यांसाठी शेती अवजारे, सूक्ष्म सिंचन व भूमापन प्रात्यक्षिके."
       },
-      "icon": "Cpu"
+      "icon": "Cpu",
+      "image": "/media/images/departments/dept_engineering.jpg"
     },
     {
       "id": "iwm",
@@ -242,7 +256,8 @@
         "en": "Crop water budgeting, micro-irrigation scheduling, watershed efficiency, and canal management.",
         "mr": "पीक जलनियोजन, सूक्ष्म सिंचन वेळापत्रक, पाणलोट कार्यक्षमता व कालवा जलव्यवस्थापन."
       },
-      "icon": "Droplets"
+      "icon": "Droplets",
+      "image": "/media/images/departments/dept_iwm.jpg"
     },
     {
       "id": "economics",
@@ -254,7 +269,8 @@
         "en": "Farm costing, market intelligence, agricultural credit, and policy analysis.",
         "mr": "उत्पादन खर्च निश्चिती, बाजारभाव विश्लेषण, कृषि पतपुरवठा व धोरणात्मक अभ्यास."
       },
-      "icon": "TrendingUp"
+      "icon": "TrendingUp",
+      "image": "/media/images/departments/dept_economics.jpg"
     }
   ]
 }

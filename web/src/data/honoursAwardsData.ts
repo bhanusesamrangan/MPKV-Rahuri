@@ -20,6 +20,8 @@ export interface RecognitionItem {
   description: { en: string; mr: string };
   details: { en: string; mr: string };
   highlights: Array<{ en: string; mr: string }>;
+  pdfUrl?: string;
+  pdfLabel?: { en: string; mr: string };
   iconKey: HonourIconKey;
   styles: {
     yearBg: string;
@@ -51,17 +53,17 @@ export const NATIONAL_RECOGNITIONS: RecognitionItem[] = [
       mr: 'दर्जेदार कृषि शिक्षण, आधुनिक प्रयोगशाळा, राष्ट्रीय मानकांनुसार अभ्यासक्रम व संशोधन कार्यासाठी आयसीएआर कडून "अ" श्रेणी सन्मान.',
     },
     details: {
-      en: 'The National Agricultural Education Accreditation Board (NAEAB) of the Indian Council of Agricultural Research, New Delhi, awarded MPKV Rahuri Grade "A" accreditation following an extensive institutional inspection. This certification affirms exemplary faculty caliber, state-of-the-art laboratory infrastructure, smart classroom facilities, and robust student placement credentials.',
-      mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR), नवी दिल्लीच्या राष्ट्रीय कृषि शिक्षण मान्यता मंडळाने विद्यापीठातील १४ घटक महाविद्यालये, शासकीय पदव्युत्तर संस्था, राहुरी आणि संशोधन केंद्रांची सखोल तपासणी करून "अ" श्रेणी प्रदान केली आहे. यामुळे विद्यापीठातील पदव्यांना राष्ट्रीय व आंतरराष्ट्रीय स्तरावर सर्वोच्च अधिमान्यता प्राप्त झाली आहे.',
+      en: 'The National Agricultural Education Accreditation Board (NAEAB) of the Indian Council of Agricultural Research, New Delhi, awarded MPKV Rahuri Grade "A" accreditation (score 3.12/4.0) following an extensive institutional inspection. This certification affirms exemplary faculty caliber, state-of-the-art laboratory infrastructure, smart classroom facilities, and robust student placement credentials.',
+      mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR), नवी दिल्लीच्या राष्ट्रीय कृषि शिक्षण मान्यता मंडळाने विद्यापीठासह ६ घटक महाविद्यालये, शासकीय पदव्युत्तर संस्था, राहुरी आणि संशोधन केंद्रांची सखोल तपासणी करून ३.१२/४.० गुणांसह "अ" श्रेणी प्रदान केली आहे. यामुळे विद्यापीठातील पदव्यांना राष्ट्रीय व आंतरराष्ट्रीय स्तरावर सर्वोच्च अधिमान्यता प्राप्त झाली आहे.',
     },
     highlights: [
       {
-        en: 'Accredits 14 constituent colleges, 4 zonal research stations, and Government Post Graduate Institute, Rahuri.',
-        mr: 'विद्यापीठाची १४ घटक महाविद्यालये, ४ विभागीय संशोधन केंद्रे व शासकीय पदव्युत्तर संस्था, राहुरी प्रमाणित.',
+        en: 'Accredits 6 constituent colleges along with university with 3.12/4.0 score.',
+        mr: 'विद्यापीठासह ६ घटक महाविद्यालये ३.१२/४.० गुणांसह प्रमाणित.',
       },
       {
-        en: 'Adheres to ICAR 5th Deans Committee recommendations for modern agricultural curricula.',
-        mr: 'भा.कृ.अनु.प. च्या ५ व्या अधिष्ठाता समितीच्या शिफारशींनुसार आधुनिक अभ्यासक्रमांचे संचलन.',
+        en: "Adheres to ICAR's Deans Committee/BSMA recommendations for modern agricultural curricula.",
+        mr: 'आधुनिक कृषी अभ्यासक्रमासाठी भा.कृ.अनु.प. च्या अधिष्ठाता समिती / बीएसएमए (BSMA) शिफारशींचे पालन.',
       },
       {
         en: 'Ensures national eligibility for ICAR fellowships, scholarships, and civil services.',
@@ -77,6 +79,52 @@ export const NATIONAL_RECOGNITIONS: RecognitionItem[] = [
       border: 'border-emerald-200/90 hover:border-emerald-400',
       titleHover: 'group-hover:text-emerald-950',
       glow: 'hover:shadow-emerald-500/10',
+    },
+  },
+  {
+    id: 'nirf_ranking_2023',
+    year: { en: '2023', mr: '२०२३' },
+    category: 'icar',
+    title: {
+      en: 'NIRF Ranking — Ranking under Agriculture & Allied Sectors: 36 (2023)',
+      mr: 'एनआयआरएफ (NIRF) मानांकन — कृषी व संलग्न क्षेत्रे प्रवर्गात देशात ३६ वे स्थान (२०२३)',
+    },
+    authority: {
+      en: 'National Institutional Ranking Framework (NIRF), Ministry of Education, Govt. of India',
+      mr: 'राष्ट्रीय संस्थात्मक मानांकन आराखडा (NIRF), शिक्षण मंत्रालय, भारत सरकार',
+    },
+    tag: { en: 'NIRF Rank 36', mr: 'NIRF क्रम ३६' },
+    description: {
+      en: 'Secured All-India Rank 36 under the Agriculture & Allied Sectors category in NIRF India Rankings 2023.',
+      mr: 'भारत सरकारच्या शिक्षण मंत्रालयाच्या NIRF २०२३ मानांकनात कृषी व संलग्न क्षेत्रे प्रवर्गात महात्मा फुले कृषि विद्यापीठ, राहुरीने देशात ३६ वे स्थान प्राप्त केले.',
+    },
+    details: {
+      en: 'In the National Institutional Ranking Framework (NIRF) India Rankings 2023 released by the Ministry of Education, Government of India, Mahatma Phule Krishi Vidyapeeth (MPKV), Rahuri earned All-India Rank 36 under Agriculture & Allied Sectors. This national standing reflects strong performance across Teaching, Learning & Resources, Research & Professional Practice, Graduation Outcomes, Outreach & Inclusivity, and Peer Perception.',
+      mr: 'भारत सरकारच्या शिक्षण मंत्रालयामार्फत जाहीर करण्यात आलेल्या राष्ट्रीय संस्थात्मक मानांकन आराखडा (NIRF) २०२३ मध्ये कृषी व संलग्न क्षेत्रे (Agriculture & Allied Sectors) प्रवर्गात महात्मा फुले कृषि विद्यापीठ, राहुरीने देशात ३६ वे स्थान पटकावले. अध्यापन व संसाधने, संशोधन गुणवत्ता, विद्यार्थी फलित, विस्तार व सर्वसमावेशकता या राष्ट्रीय निकषांवर हे मानांकन प्रदान करण्यात आले.',
+    },
+    highlights: [
+      {
+        en: 'Ranked 36th in India under Agriculture & Allied Sectors in NIRF 2023.',
+        mr: 'NIRF २०२३ मध्ये कृषी व संलग्न क्षेत्रे प्रवर्गात देशात ३६ वे राष्ट्रीय मानांकन.',
+      },
+      {
+        en: 'Evaluated on national benchmarks of academic quality, research impact, and student outcomes.',
+        mr: 'शैक्षणिक गुणवत्ता, संशोधन कार्य व विद्यार्थी कामगिरीच्या राष्ट्रीय निकषांवर मूल्यांकन.',
+      },
+      {
+        en: 'Underscores MPKV Rahuri’s competitive standing among premier Indian agricultural universities.',
+        mr: 'देशातील अग्रगण्य कृषी विद्यापीठांमध्ये राहुरी विद्यापीठाचे भक्कम स्थान अधोरेखित.',
+      },
+    ],
+    iconKey: 'trophy',
+    styles: {
+      yearBg: 'bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold',
+      tagBg: 'bg-blue-100 text-blue-950 border-blue-300',
+      iconBg: 'bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-xs',
+      cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-blue-50/50',
+      border: 'border-blue-200/90 hover:border-blue-400',
+      titleHover: 'group-hover:text-blue-950',
+      glow: 'hover:shadow-blue-500/10',
     },
   },
   {
@@ -219,11 +267,11 @@ export const NATIONAL_RECOGNITIONS: RecognitionItem[] = [
   },
   {
     id: 'ppvfra_record',
-    year: { en: '2016', mr: '२०१६' },
+    year: { en: '2026', mr: '२०२६' },
     category: 'ppvfra',
     title: {
-      en: 'National Record for Maximum Extant Notified Varieties (36 Crop Varieties Registered with PPV & FRA)',
-      mr: 'पीपीव्ही व एफआरए नवी दिल्ली अंतर्गत सर्वाधिक ३६ अधिसूचित पीक वाणांची राष्ट्रीय विक्रमी नोंदणी',
+      en: 'National Record for Maximum Extant Notified Varieties (121 Varieties Registered with PPV & FRA)',
+      mr: 'पीपीव्ही व एफआरए नवी दिल्ली अंतर्गत सर्वाधिक १२१ पीक वाणांची राष्ट्रीय विक्रमी नोंदणी',
     },
     authority: {
       en: 'Protection of Plant Varieties & Farmers’ Rights Authority, Govt. of India',
@@ -231,27 +279,32 @@ export const NATIONAL_RECOGNITIONS: RecognitionItem[] = [
     },
     tag: { en: 'National Record', mr: 'राष्ट्रीय विक्रम' },
     description: {
-      en: 'MPKV holds the all-India national record among all agricultural universities for legal registration and protection of 36 farmer-centric extant varieties under the PPV & FRA Act 2001.',
-      mr: 'शेतकरी केंद्रित ३६ अधिसूचित वाणांची कायदेशीर नोंदणी व हक्क संरक्षण मिळवणारे महात्मा फुले कृषि विद्यापीठ हे देशातील सर्वोच्च विद्यापीठ ठरले.',
+      en: 'MPKV Rahuri holds the all-India national record among State Agricultural Universities for registering 121 plant varieties developed by university scientists with PPV & FRA under the PPVFR Act, 2001.',
+      mr: 'पीपीव्हीएफआर कायदा २००१ अंतर्गत देशातील सर्व राज्य कृषी विद्यापीठांमध्ये सर्वाधिक १२१ पीक वाणांची नोंदणी करून महात्मा फुले कृषी विद्यापीठाने अखिल भारतीय राष्ट्रीय विक्रम प्रस्थापित केला आहे.',
     },
     details: {
-      en: "Under the statutory provisions of the Protection of Plant Varieties & Farmers' Rights Act, MPKV completed rigorous DUS (Distinctiveness, Uniformity and Stability) testing for 36 notified crop varieties. This landmark achievement safeguards indigenous germplasm, ensures royalty protection, and secures farmers’ legal rights across Maharashtra and India.",
-      mr: 'वनस्पती वाण संरक्षण व शेतकरी हक्क कायदा २००१ च्या वैधानिक तरतुदींनुसार, मफुकृविने ३६ अधिसूचित पीक वाणांची DUS (वैशिष्ट्य, एकसारखेपणा व स्थिरता) चाचणी यशस्वीरीत्या पूर्ण केली. या ऐतिहासिक विक्रमामुळे महाराष्ट्रातील शेतकरी वाणांचे हक्क आणि जनुकीय संपदा सुरक्षित झाली आहे.',
+      en: "Felicitated at the 22nd Foundation Day & Silver Jubilee Year of PPVFR Act, 2001 on 12 November 2026 in New Delhi, MPKV Rahuri achieved the highest plant variety registrations among State Agricultural Universities over 25 years—comprising 121 scientist-bred varieties (43 Cereals, 16 Pulses, 20 Oilseeds, 26 Cash crops, 1 Vegetable, 4 Fruits, and 3 Other crops) along with 50 farmer-developed varieties registered across 7 crops.",
+      mr: '१२ नोव्हेंबर २०२६ रोजी नवी दिल्ली येथे पीपीव्ही व एफआरए च्या २२ व्या स्थापना दिनानिमित्त व रौप्य महोत्सवी वर्षानिमित्त मफुकृवि राहुरीचा विशेष गौरव करण्यात आला. गेल्या २५ वर्षांत राज्य कृषी विद्यापीठांपैकी सर्वाधिक १२१ पीक वाणांची नोंदणी (४३ तृणधान्ये, १६ कडधान्ये, २० तेलबिया, २६ नगदी पिके, १ भाजीपाला, ४ फळपिके व ३ इतर पिके) तसेच शेतकरी विकसित ५० वाणांची ७ पिकांमध्ये नोंदणी करण्यात आली आहे.',
     },
     highlights: [
       {
-        en: 'All-India National Record with 36 extant notified crop varieties registered.',
-        mr: '३६ अधिसूचित पीक वाणांची नोंदणी करून संपूर्ण भारतात सर्वोच्च राष्ट्रीय विक्रम प्रस्थापित.',
+        en: 'All-India National Record among SAUs with 121 university crop varieties registered with PPV & FRA.',
+        mr: 'देशातील राज्य कृषी विद्यापीठांमध्ये पीपीव्ही व एफआरए अंतर्गत सर्वाधिक १२१ पीक वाणांची विक्रमी नोंदणी.',
       },
       {
-        en: 'Covers staple crops: Sorghum (Phule Yashoda), Chickpea (Phule Digvijay), Sugarcane, and Pomegranate (Phule Bhagwa).',
-        mr: 'ज्वारी (फुले यशोदा), हरभरा (फुले दिग्विजय), ऊस व डाळिंब (फुले भगवा) अशा प्रमुख पिकांचा समावेश.',
+        en: 'Includes 43 Cereals, 16 Pulses, 20 Oilseeds, 26 Cash crops, 4 Fruits, 1 Vegetable, and 3 Other crops plus 50 farmer varieties.',
+        mr: 'यामध्ये ४३ तृणधान्ये, १६ कडधान्ये, २० तेलबिया, २६ नगदी पिके, ४ फळपिके, १ भाजीपाला, ३ इतर पिके व ५० शेतकरी वाणांचा समावेश.',
       },
       {
-        en: 'Ensures seed purity, legal intellectual property protection, and benefits to local growers.',
-        mr: 'वाणांची शुद्धता, बौद्धिक संपदा हक्क आणि शेतकरी बंधूंना थेट लाभ मिळवून देण्याची हमी.',
+        en: 'Honoured at the 22nd Foundation Day & Silver Jubilee Celebration of PPVFR Act, 2001 (12 November 2026, New Delhi).',
+        mr: 'पीपीव्हीएफआर कायदा २००१ च्या २२ व्या स्थापना दिनी व रौप्य महोत्सवी समारंभात (१२ नोव्हेंबर २०२६, नवी दिल्ली) सन्मानित.',
       },
     ],
+    pdfUrl: '/media/docs/ppvfra_121_varieties.pdf',
+    pdfLabel: {
+      en: 'Official Felicitation & Certificate (121 Varieties PDF)',
+      mr: 'अधिकृत सन्मानपत्र व माहितीपत्रक (१२१ वाण PDF)',
+    },
     iconKey: 'medal',
     styles: {
       yearBg: 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black',

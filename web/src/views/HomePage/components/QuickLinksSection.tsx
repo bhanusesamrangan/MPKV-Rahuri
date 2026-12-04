@@ -84,6 +84,18 @@ const QUICK_LINKS: QuickLinkItem[] = [
     href: 'https://www.maharashtra.gov.in/1125/Home',
     logo: '/media/logos/quick-links/maharashtra_gov.png',
   },
+  {
+    id: 'antiragging',
+    label: { en: 'National Anti-Ragging Portal', mr: 'राष्ट्रीय रॅगिंग विरोधी पोर्टल' },
+    href: 'https://www.antiragging.in/',
+    logo: '/media/logos/quick-links/antiragging_logo.png',
+  },
+  {
+    id: 'tspkipaathshala',
+    label: { en: 'TSP Ki Paathshala', mr: 'टीएसपी की पाठशाला' },
+    href: 'https://tspkipaathshala.in/',
+    logo: '/media/logos/quick-links/tsp_ki_paathshala_logo.png',
+  },
 ];
 
 export const QuickLinksSection: React.FC = () => {
@@ -165,7 +177,7 @@ export const QuickLinksSection: React.FC = () => {
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span>{isGridMode ? (isMr ? 'स्क्रोल पहा' : 'Marquee') : (isMr ? 'सर्व पहा (१२)' : 'View All (12)')}</span>
+              <span>{isGridMode ? (isMr ? 'स्क्रोल पहा' : 'Marquee') : (isMr ? 'सर्व पहा (१४)' : `View All (${QUICK_LINKS.length})`)}</span>
             </button>
           </div>
         </div>

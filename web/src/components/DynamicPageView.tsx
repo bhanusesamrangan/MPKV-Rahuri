@@ -144,7 +144,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
                       : leaf.href.startsWith('/library')
                       ? '/library/about'
                       : leaf.href.startsWith('/students')
-                      ? '/students/admission'
+                      ? '/students'
                       : leaf.href.startsWith('/farmer') || leaf.href.includes('seed')
                       ? '/seeds-availability'
                       : leaf.href
@@ -189,7 +189,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
       topHref = '/library/about';
     } else if (currentPath.startsWith('student')) {
       topTitle = { en: 'Students', mr: 'विद्यार्थी' };
-      topHref = '/students/admission';
+      topHref = '/students';
     } else if (currentPath.startsWith('farmer') || currentPath.includes('seed')) {
       topTitle = { en: 'Farmer Services', mr: 'शेतकरी सेवा' };
       topHref = '/seeds-availability';
@@ -413,7 +413,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
                   rawCap.includes('Dr A.S. College') ||
                   rawCap.includes('Dr. A.S. College') ||
                   rawCap.includes('College of Agril. Engg.')
-                ) && slug !== 'dr-as-caet-rahuri' && slug !== 'education-faculty-agricultural-engineering';
+                ) && slug !== 'education-faculty-agricultural-engineering';
                 
                 const tabTitle = (!isErroneous && rawCap) ? rawCap : (language === 'mr' ? `तक्ता ${idx + 1}` : `Table ${idx + 1}`);
                 const count = t.rows?.length || 0;
@@ -451,7 +451,7 @@ export const DynamicPageView: React.FC<DynamicPageViewProps> = ({
                 rawCaption.includes('Dr A.S. College') ||
                 rawCaption.includes('Dr. A.S. College') ||
                 rawCaption.includes('College of Agril. Engg.')
-              ) && slug !== 'dr-as-caet-rahuri' && slug !== 'education-faculty-agricultural-engineering';
+              ) && slug !== 'education-faculty-agricultural-engineering';
 
               const tableCaption = isErroneous
                 ? (tables.length > 1 ? (language === 'mr' ? `तक्ता ${tIdx + 1}` : `Table ${tIdx + 1}`) : null)

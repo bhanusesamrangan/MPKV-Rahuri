@@ -27,6 +27,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { ResearchBreadcrumb } from './components/ResearchBreadcrumb';
 import { ResearchHero } from './components/ResearchHero';
 import { ResearchCoordinationTree } from './components/ResearchCoordinationTree';
+import { DOR_FACULTY_PROFILES } from '@/data/researchDirectorateData';
 
 interface ResearchOrganizationalProfileViewProps {
   pageData?: any;
@@ -87,7 +88,15 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
     }
   ];
 
-  const hierarchyLevels = [
+  const hierarchyLevels: Array<{
+    levelEn: string;
+    levelMr: string;
+    titleEn: string;
+    titleMr: string;
+    descEn: string;
+    descMr: string;
+    showDirectorateProfiles?: boolean;
+  }> = [
     {
       levelEn: 'Apex Authority',
       levelMr: 'सर्वोच्च नेतृत्व',
@@ -99,10 +108,19 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
     {
       levelEn: 'Directorate Executive',
       levelMr: 'संशोधन संचालक',
-      titleEn: 'Director of Research',
-      titleMr: 'संचालक संशोधन',
+      titleEn: 'Director of Research — Dr. Prashant S. Bodake',
+      titleMr: 'संचालक संशोधन — डॉ. प्रशांत एस. बोडके',
       descEn: 'Planning, monitoring, budgeting, and statutory execution of 27 stations, 45 AICRPs, and 82 State schemes.',
       descMr: '२७ संशोधन केंद्रे, ४५ AICRP आणि ८२ राज्य शासन योजनांचे नियोजन, अर्थसंकल्प व प्रत्यक्ष अंमलबजावणी.'
+    },
+    {
+      levelEn: 'Directorate HQ Faculty & Officers',
+      levelMr: 'संशोधन संचालनालय मुख्यालय अधिकारी',
+      titleEn: 'Associate Director (HQ), Deputy Directors (II–IV) & Research Editor',
+      titleMr: 'सहयोगी संशोधन संचालक (मुख्यालय), उप संशोधन संचालक (२–४) व संशोधन संपादक',
+      descEn: 'Central Directorate command at Rahuri comprising Dr. Balasaheb D. Patil (ADR Addl. Charge & DDR-II), Dr. Jitendra T. Dorge (DDR-III Addl. Charge), Dr. Bhaupatil K. Gavit (DDR-IV), and Dr. Sanjay M. Todmal (Research Editor).',
+      descMr: 'राहुरी मुख्यालयात डॉ. बाळासाहेब डी. पाटील (सहयोगी संशोधन संचालक व उप संशोधन संचालक-२), डॉ. जितेंद्र टी. दोरगे (उप संशोधन संचालक-३), डॉ. भाऊपाटील के. गवित (उप संशोधन संचालक-४) आणि डॉ. संजय एम. तोडमल (संशोधन संपादक).',
+      showDirectorateProfiles: true
     },
     {
       levelEn: 'Zonal Research Leadership',
@@ -208,11 +226,11 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
                   key={idx}
                   className="p-4 sm:p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-amber-300 transition-colors"
                 >
-                  <div className="flex items-start gap-3 min-w-0">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
                     <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-950 border border-orange-300 font-bold flex items-center justify-center shrink-0 text-sm">
                       {idx + 1}
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700">
                         {language === 'mr' ? lvl.levelMr : lvl.levelEn}
                       </span>
@@ -222,10 +240,41 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
                       <p className="text-xs sm:text-[13px] text-stone-600 mt-0.5 leading-relaxed font-medium">
                         {language === 'mr' ? lvl.descMr : lvl.descEn}
                       </p>
+
+                      {lvl.showDirectorateProfiles && (
+                        <div className="mt-3 pt-3 border-t border-stone-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                          {DOR_FACULTY_PROFILES.map((officer) => (
+                            <div
+                              key={officer.id}
+                              className="p-2.5 rounded-xl bg-amber-50/50 border border-amber-200/90 flex items-center gap-2.5"
+                            >
+                              <img
+                                src={officer.photo}
+                                alt={language === 'mr' ? officer.name.mr : officer.name.en}
+                                className="w-10 h-10 rounded-full object-cover object-top border border-amber-300 shrink-0 bg-stone-100"
+                                onError={(e) => {
+                                  (e.target as HTMLElement).style.display = 'none';
+                                }}
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="text-xs font-bold text-slate-900 truncate">
+                                  {language === 'mr' ? officer.name.mr : officer.name.en}
+                                </div>
+                                <div className="text-[11px] font-semibold text-orange-800 leading-tight line-clamp-2">
+                                  {language === 'mr' ? officer.designation.mr : officer.designation.en}
+                                </div>
+                                <div className="text-[10px] text-stone-600 font-medium mt-0.5 truncate">
+                                  Mob: {officer.mobile} · {officer.emails[0]}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div className="shrink-0 self-end md:self-center">
+                  <div className="shrink-0 self-end md:self-start pt-1">
                     <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 border border-stone-200">
                       Tier {idx + 1}
                     </span>
@@ -295,6 +344,21 @@ export const ResearchOrganizationalProfileView: React.FC<ResearchOrganizationalP
               <blockquote className="text-sm sm:text-base text-slate-800 leading-relaxed font-serif italic border-l-4 border-orange-500 pl-4 bg-amber-50/40 py-3 rounded-r-2xl">
                 “{language === 'mr' ? leadership.messageMr : leadership.messageEn}”
               </blockquote>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/research/directorate"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                >
+                  <Users className="w-4 h-4 text-amber-300" />
+                  <span>
+                    {language === 'mr'
+                      ? 'संशोधन संचालनालय अधिकारी व तज्ज्ञ वृंद पहा'
+                      : 'View Directorate Officers & Faculty'}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">

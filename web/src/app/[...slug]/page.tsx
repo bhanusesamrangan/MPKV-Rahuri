@@ -43,6 +43,7 @@ import { VcDeskView } from '@/views/Stakeholder/VcDeskView';
 // Specialized Research Views
 import { ResearchAtAGlanceView } from '@/views/Research/ResearchAtAGlanceView';
 import { ResearchOrganizationalProfileView } from '@/views/Research/ResearchOrganizationalProfileView';
+import { ResearchDirectorateView } from '@/views/Research/ResearchDirectorateView';
 import { ResearchThrustAreasView } from '@/views/Research/ResearchThrustAreasView';
 import { ResearchReviewMechanismView } from '@/views/Research/ResearchReviewMechanismView';
 import { ResearchSchemesView } from '@/views/Research/ResearchSchemesView';
@@ -310,8 +311,10 @@ export default async function CatchAllPage({ params }: PageProps) {
   // 14. Students Corner & Welfare Hub
   if (
     pageSlug === 'students' ||
+    pageSlug === 'student' ||
     pageSlug === 'student-corner' ||
     fullPath === 'students' ||
+    fullPath === 'student' ||
     fullPath === 'students/corner'
   ) {
     return <StudentsHubView pageData={page} />;
@@ -872,6 +875,16 @@ export default async function CatchAllPage({ params }: PageProps) {
     fullPath === 'research/researchorgprofile'
   ) {
     return <ResearchOrganizationalProfileView pageData={page} />;
+  }
+
+  // 22b. Directorate of Research Officers & Faculty (/research/directorate, /Research/dorFaculty)
+  if (
+    pageSlug === 'research-directorate' ||
+    fullPath === 'research/directorate' ||
+    fullPath === 'research/dorfaculty' ||
+    fullPath === 'research/dor-faculty'
+  ) {
+    return <ResearchDirectorateView pageData={page} />;
   }
 
   // 23. Research Thrust Areas

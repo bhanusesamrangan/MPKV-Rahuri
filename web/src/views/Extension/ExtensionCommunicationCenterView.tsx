@@ -114,7 +114,15 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
           { label: language === 'mr' ? 'कृषी संग्रहालय' : 'Central Museum', icon: Building2 },
           { label: language === 'mr' ? 'मोबाईल प्रदर्शन व्हॅन' : 'Mobile Exhibition Van', icon: Tv }
         ]}
-      />
+      >
+        <div className="hidden sm:flex items-center justify-center p-1.5 rounded-full bg-white/95 shadow-xl ring-4 ring-amber-300/30">
+          <img
+            src="/media/logos/phule_krishi_vahini_90_8_fm.png"
+            alt={language === 'mr' ? 'फुले कृषी वाहिनी ९०.८ एफएम बोधचिन्ह' : 'Phule Krishi Vahini 90.8 FM Official Logo'}
+            className="w-24 h-24 lg:w-28 lg:h-28 object-contain rounded-full"
+          />
+        </div>
+      </ExtensionHero>
 
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-6 sm:py-8 space-y-12">
 
@@ -122,28 +130,40 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
         <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-rose-950 via-stone-900 to-amber-950 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="space-y-4 max-w-3xl relative z-10">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold uppercase tracking-wider">
-                <Radio className="w-3.5 h-3.5 animate-pulse" />
-                <span>{language === 'mr' ? 'थेट प्रसारण: ९०.८ मेगाहर्ट्झ' : 'On-Air: 90.8 MHz FM'}</span>
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold">
-                {language === 'mr' ? 'फुले कृषी वाहिनी — शेतकरी मित्र' : 'Phule Krishi Vahini — Community Radio'}
-              </span>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-6 max-w-4xl relative z-10">
+            <div className="shrink-0 mx-auto sm:mx-0">
+              <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white p-1.5 shadow-2xl ring-4 ring-amber-400/35">
+                <img
+                  src="/media/logos/phule_krishi_vahini_90_8_fm.png"
+                  alt={language === 'mr' ? 'फुले कृषी वाहिनी ९०.८ एफएम' : 'Phule Krishi Vahini 90.8 FM Emblem'}
+                  className="w-full h-full object-contain rounded-full"
+                />
+              </div>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-black font-serif leading-tight">
-              {language === 'mr'
-                ? 'शेतकऱ्यांचा स्वतःचा आवाज — फुले कृषी वाहिनी ९०.८ एफएम'
-                : 'Phule Krishi Vahini 90.8 FM: The Voice of Farming Community'}
-            </h2>
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold uppercase tracking-wider">
+                  <Radio className="w-3.5 h-3.5 animate-pulse" />
+                  <span>{language === 'mr' ? 'थेट प्रसारण: ९०.८ मेगाहर्ट्झ' : 'On-Air: 90.8 MHz FM'}</span>
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold">
+                  {language === 'mr' ? 'फुले कृषी वाहिनी — शेतकरी मित्र' : 'Phule Krishi Vahini — Community Radio'}
+                </span>
+              </div>
 
-            <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed font-normal">
-              {language === 'mr'
-                ? 'माहिती व प्रसारण मंत्रालय, भारत सरकार यांच्या मान्यतेने स्थापित फुले कृषी वाहिनी ९०.८ एफएम दररोज सकाळी व संध्याकाळी अद्ययावत हवामान, बाजारभाव, शेती सल्ला, कीड रोग नियंत्रणाची तातडीची माहिती आणि शेतकऱ्यांच्या लोककलांचे प्रसारण करते.'
-                : 'Licensed by the Ministry of Information & Broadcasting, Government of India, Phule Krishi Vahini 90.8 FM broadcasts daily farmer-centric content within a 25 km radius of Rahuri, covering real-time pest advisories, weather updates, APMC market rates, and rural development dialogues.'}
-            </p>
+              <h2 className="text-2xl sm:text-4xl font-black font-serif leading-tight">
+                {language === 'mr'
+                  ? 'शेतकऱ्यांचा स्वतःचा आवाज — फुले कृषी वाहिनी ९०.८ एफएम'
+                  : 'Phule Krishi Vahini 90.8 FM: The Voice of Farming Community'}
+              </h2>
+
+              <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed font-normal">
+                {language === 'mr'
+                  ? 'माहिती व प्रसारण मंत्रालय, भारत सरकार यांच्या मान्यतेने स्थापित फुले कृषी वाहिनी ९०.८ एफएम दररोज सकाळी व संध्याकाळी अद्ययावत हवामान, बाजारभाव, शेती सल्ला, कीड रोग नियंत्रणाची तातडीची माहिती आणि शेतकऱ्यांच्या लोककलांचे प्रसारण करते.'
+                  : 'Licensed by the Ministry of Information & Broadcasting, Government of India, Phule Krishi Vahini 90.8 FM broadcasts daily farmer-centric content within a 25 km radius of Rahuri, covering real-time pest advisories, weather updates, APMC market rates, and rural development dialogues.'}
+              </p>
+            </div>
           </div>
 
           {/* Interactive Radio Player Card */}
@@ -167,12 +187,24 @@ export const ExtensionCommunicationCenterView: React.FC<ExtensionCommunicationCe
             </p>
 
             <button
+              type="button"
               onClick={() => setIsPlayingPreview(!isPlayingPreview)}
-              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-stone-950 font-black text-xs transition-transform hover:scale-105 shadow-md flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-stone-950 font-black text-xs transition-transform hover:scale-105 shadow-md flex items-center justify-center gap-2 cursor-pointer"
             >
               <Volume2 className="w-4 h-4" />
-              <span>{isPlayingPreview ? (language === 'mr' ? 'वाहिनी सुरू आहे...' : 'Listening...') : (language === 'mr' ? 'वाहिनी ट्यून करा' : 'Tune In Live Info')}</span>
+              <span>{isPlayingPreview ? (language === 'mr' ? 'वाहिनी बंद करा' : 'Stop Stream') : (language === 'mr' ? 'थेट प्रसारण ऐका' : 'Tune In Live Stream')}</span>
             </button>
+
+            {isPlayingPreview && (
+              <audio
+                controls
+                autoPlay
+                className="w-full h-9"
+                src="https://digitalradio.co.in:8020/stream"
+              >
+                Your browser does not support live streaming.
+              </audio>
+            )}
           </div>
         </div>
 

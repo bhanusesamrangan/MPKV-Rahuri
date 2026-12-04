@@ -126,21 +126,29 @@ export const Footer: React.FC = () => {
               </Link>
             </li>
             <li>
-              <Link href="/post-graduate-institute-rahuri" className="hover:text-amber-800 transition-colors flex items-center gap-1">
+              <a
+                href="https://ascaet.ac.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-amber-800 transition-colors inline-flex items-start gap-1"
+              >
                 <span className="text-slate-400">›</span>
-                <span>{language === 'mr' ? 'शासकीय पदव्युत्तर संस्था, राहुरी' : 'Government Post Graduate Institute, Rahuri'}</span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/dr-as-caet-rahuri" className="hover:text-amber-800 transition-colors flex items-center gap-1">
-                <span className="text-slate-400">›</span>
-                <span>{language === 'mr' ? 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी' : 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri'}</span>
-              </Link>
+                <span>
+                  {language === 'mr' ? 'डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी' : 'Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri'}
+                  <ExternalLink className="w-2.5 h-2.5 text-slate-400 inline-block ml-1 align-middle" />
+                </span>
+              </a>
             </li>
             <li>
               <Link href="/central-library-rahuri" className="hover:text-amber-800 transition-colors flex items-center gap-1">
                 <span className="text-slate-400">›</span>
                 <span>{language === 'mr' ? 'मध्यवर्ती विद्यापीठ ग्रंथालय' : 'Central University Library'}</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/students" className="hover:text-amber-800 transition-colors flex items-center gap-1">
+                <span className="text-slate-400">›</span>
+                <span>{language === 'mr' ? 'विद्यार्थी कक्ष' : 'Students Corner'}</span>
               </Link>
             </li>
             <li>
@@ -164,19 +172,19 @@ export const Footer: React.FC = () => {
             <li>
               <Link href="/seeds-availability" className="hover:text-amber-800 transition-colors flex items-center gap-1 font-medium text-slate-800">
                 <span className="text-amber-600">›</span>
-                <span>{language === 'mr' ? 'बियाणे उपलब्धता साठा' : 'Seed Stock'}</span>
+                <span>{language === 'mr' ? 'बियाणे उपलब्धता' : 'Seed Availability'}</span>
               </Link>
             </li>
             <li>
               <Link href="/nursery-stock" className="hover:text-amber-800 transition-colors flex items-center gap-1">
                 <span className="text-slate-400">›</span>
-                <span>{language === 'mr' ? 'मध्यवर्ती रोपवाटिका साठा' : 'Central Nursery Plant Stock'}</span>
+                <span>{language === 'mr' ? 'रोपे व कलम उपलब्धता' : 'Planting Material & Graft Availability'}</span>
               </Link>
             </li>
             <li>
               <Link href="/farm-implements" className="hover:text-amber-800 transition-colors flex items-center gap-1">
                 <span className="text-slate-400">›</span>
-                <span>{language === 'mr' ? 'विकसित शेती अवजारे' : 'Rahuri Developed Implements'}</span>
+                <span>{language === 'mr' ? 'मफुकृवि विकसित अवजारे' : 'MPKV Developed Implement'}</span>
               </Link>
             </li>
             <li>
@@ -223,11 +231,17 @@ export const Footer: React.FC = () => {
               <Phone className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span>{language === 'mr' ? 'दूरध्वनी:' : 'Phone:'} 02426-243208, 243215, 243366</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <a href="mailto:registrar.mpkv@nic.in" className="hover:text-amber-800 transition-colors">
-                registrar.mpkv@nic.in
-              </a>
+            <div className="flex items-start gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <a href="mailto:registrar.mpkv@nic.in" className="hover:text-amber-800 transition-colors">
+                  registrar.mpkv@nic.in
+                </a>
+                <span className="text-slate-300">|</span>
+                <a href="mailto:registrar@mpkv.ac.in" className="hover:text-amber-800 transition-colors">
+                  registrar@mpkv.ac.in
+                </a>
+              </div>
             </div>
 
             {/* Government Web Compliance Verification Badge */}

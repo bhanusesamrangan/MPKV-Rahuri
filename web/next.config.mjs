@@ -67,6 +67,16 @@ const nextConfig = {
         destination: '/agricultural-universities',
         permanent: true,
       },
+      {
+        source: '/student',
+        destination: '/students',
+        permanent: true,
+      },
+      {
+        source: '/Student',
+        destination: '/students',
+        permanent: true,
+      },
     ];
   },
 };

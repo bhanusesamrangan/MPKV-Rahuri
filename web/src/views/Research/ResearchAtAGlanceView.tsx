@@ -84,7 +84,7 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       badgeColor: 'bg-purple-100 text-purple-950 border-purple-300'
     },
     {
-      value: '557',
+      value: '60',
       labelMr: 'शेती अवजारे व यंत्रे',
       labelEn: 'Implements',
       subMr: 'शेती यांत्रिकीकरण व आधुनिक अवजारे',
@@ -460,15 +460,15 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
           mr: 'दृष्टीक्षेपात संशोधन — संशोधन संचालनालय, राहुरी'
         }}
         subtitle={{
-          en: 'Guiding Western Maharashtra through 27 research stations across 5 agro-climatic zones, 82 Non-Plan State schemes, 45 ICAR-AICRP projects, 342+ released varieties, 1,907+ agro technologies, 13 patents, and 557 farm implements.',
-          mr: 'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत २७ संशोधन केंद्रे, ८२ राज्य शासन योजना, ४५ अखिल भारतीय समन्वित प्रकल्प, ३४२+ सुधारित वाण, १९०७+ तंत्रज्ञान शिफारसी, १३ पेटंट्स आणि ५५७ शेती अवजारांच्या माध्यमातून कृषी क्रांती.'
+          en: 'Guiding Western Maharashtra through 27 research stations across 5 agro-climatic zones, 82 Non-Plan State schemes, 45 ICAR-AICRP projects, 342+ released varieties, 1,907+ agro technologies, 13 patents, and 60 farm implements.',
+          mr: 'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत २७ संशोधन केंद्रे, ८२ राज्य शासन योजना, ४५ अखिल भारतीय समन्वित प्रकल्प, ३४२+ सुधारित वाण, १९०७+ तंत्रज्ञान शिफारसी, १३ पेटंट्स आणि ६० शेती अवजारांच्या माध्यमातून कृषी क्रांती.'
         }}
         quickChips={[
           { label: language === 'mr' ? '२७ संशोधन केंद्रे' : '27 Research Stations', icon: MapPin },
           { label: language === 'mr' ? '३४२+ विकसित वाण' : '342+ Varieties', icon: Sprout },
           { label: language === 'mr' ? '१,९०७+ तंत्रज्ञान शिफारसी' : '1,907+ Agro Technologies', icon: CheckCircle2 },
           { label: language === 'mr' ? '१३ नोंदणीकृत पेटंट्स' : '13 Patents', icon: Award },
-          { label: language === 'mr' ? '५५७ शेती अवजारे' : '557 Implements', icon: Wrench }
+          { label: language === 'mr' ? '६० शेती अवजारे' : '60 Implements', icon: Wrench }
         ]}
       />
 
@@ -619,8 +619,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
 
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed text-justify font-medium">
               {language === 'mr'
-                ? 'जमीन, पाणी, हवामान आणि उपलब्ध साधनसामग्रीचा साकल्याने विचार करून कोरडवाहू शेती, सिंचित शेती तसेच उच्च तंत्रज्ञान शेतीसाठी अनुकूल तंत्रज्ञान विकसित करण्यावर विद्यापीठाने भर दिला आहे. गेल्या ५३ वर्षांत पेरणी, पुनर्लागवड, आंतरमशागत व काढणी सुलभ करण्यासाठी ५५७ शेती अवजारे व यंत्रे विकसित केली आहेत. तसेच शेतीपिके, चारापिके, भाजीपाला, फळपिके, शोभिवंत वनस्पती, नगदी पिके, मसाले व औषधी वनस्पतींचे ३४२ हून अधिक सुधारित व संकरित वाण प्रसारित केले आहेत. याशिवाय राष्ट्रीय पशु आनुवंशिक संसाधन ब्युरो (NBAGR, कर्नाल) कडे खिल्लार गाय, उस्मानाबादी व संगमनेरी शेळी, दख्खनी मेंढी, पंढरपुरी म्हैस या शुद्ध जातींची नोंदणी केली असून फुले त्रिवेणी ही तिहेरी संकरित गाय विकसित केली आहे. शेतकऱ्यांसाठी १९०७ हून अधिक पीक उत्पादन तंत्रज्ञान शिफारसी विकसित करण्यात आल्या आहेत.'
-                : 'Taking into consideration the availability of land, water, weather conditions, and existing resources, the university has concentrated its efforts to develop suitable technologies for dryland agriculture, irrigated farming, and hi-tech agriculture. The University has developed 557 Farm Implements and Machineries for sowing, transplanting, interculturing, and harvesting operations, and 342+ improved / F1 hybrid varieties across field crops, forages, vegetables, horticultural and ornamental crops, cash crops, spices, aromatic, and medicinal plants. The university has registered pure breeds of cattle (Khillar), goat (Osmanabadi & Sangamneri), sheep (Deccani), and buffalo (Pandharpuri) with NBAGR, Karnal, and developed the Phule Triveni triple-cross cattle breed. More than 1,907+ crop production technologies have been recommended for productivity improvement.'}
+                ? 'जमीन, पाणी, हवामान आणि उपलब्ध साधनसामग्रीचा साकल्याने विचार करून कोरडवाहू शेती, सिंचित शेती तसेच उच्च तंत्रज्ञान शेतीसाठी अनुकूल तंत्रज्ञान विकसित करण्यावर विद्यापीठाने भर दिला आहे. गेल्या ५३ वर्षांत पेरणी, पुनर्लागवड, आंतरमशागत व काढणी सुलभ करण्यासाठी ६० शेती अवजारे व यंत्रे विकसित केली आहेत. तसेच शेतीपिके, चारापिके, भाजीपाला, फळपिके, शोभिवंत वनस्पती, नगदी पिके, मसाले व औषधी वनस्पतींचे ३४२ हून अधिक सुधारित व संकरित वाण प्रसारित केले आहेत. याशिवाय राष्ट्रीय पशु आनुवंशिक संसाधन ब्युरो (NBAGR, कर्नाल) कडे खिल्लार गाय, उस्मानाबादी व संगमनेरी शेळी, दख्खनी मेंढी, पंढरपुरी म्हैस या शुद्ध जातींची नोंदणी केली असून फुले त्रिवेणी ही तिहेरी संकरित गाय विकसित केली आहे. शेतकऱ्यांसाठी १९०७ हून अधिक पीक उत्पादन तंत्रज्ञान शिफारसी विकसित करण्यात आल्या आहेत.'
+                : 'Taking into consideration the availability of land, water, weather conditions, and existing resources, the university has concentrated its efforts to develop suitable technologies for dryland agriculture, irrigated farming, and hi-tech agriculture. The University has developed 60 Farm Implements and Machineries for sowing, transplanting, interculturing, and harvesting operations, and 342+ improved / F1 hybrid varieties across field crops, forages, vegetables, horticultural and ornamental crops, cash crops, spices, aromatic, and medicinal plants. The university has registered pure breeds of cattle (Khillar), goat (Osmanabadi & Sangamneri), sheep (Deccani), and buffalo (Pandharpuri) with NBAGR, Karnal, and developed the Phule Triveni triple-cross cattle breed. More than 1,907+ crop production technologies have been recommended for productivity improvement.'}
             </p>
           </div>
 
@@ -701,8 +701,8 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
                     type="button"
                     onClick={() => setSelectedCropCategory(cat.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${selectedCropCategory === cat.id
-                        ? 'bg-emerald-800 text-white shadow-xs'
-                        : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                      ? 'bg-emerald-800 text-white shadow-xs'
+                      : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
                       }`}
                   >
                     {cat.label}

@@ -164,8 +164,12 @@ export const AudioCenterModal: React.FC<AudioCenterModalProps> = ({
           {activeTab === 'radio' && (
             <div className="space-y-4 text-center">
               <div className="p-5 bg-gradient-to-br from-red-50 to-amber-50 rounded-xl border border-red-200">
-                <div className="inline-flex p-3 rounded-full bg-red-100 text-red-600 mb-2">
-                  <Radio className="w-8 h-8 animate-pulse" />
+                <div className="inline-flex p-1 rounded-full bg-white shadow-md ring-2 ring-red-200 mb-3">
+                  <img
+                    src="/media/logos/phule_krishi_vahini_90_8_fm.png"
+                    alt={language === 'mr' ? 'फुले कृषी वाहिनी ९०.८ एफएम' : 'Phule Krishi Vahini 90.8 FM'}
+                    className="w-20 h-20 object-contain rounded-full"
+                  />
                 </div>
                 <h4 className="font-semibold text-slate-800 text-base sm:text-lg">
                   {language === 'mr' ? 'फुले कृषिवाहिनी (९०.८ FM)' : 'Phule Krishi Vahini 90.8 FM'}

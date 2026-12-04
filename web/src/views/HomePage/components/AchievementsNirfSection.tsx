@@ -18,6 +18,7 @@ import {
   FileText,
   Calendar,
   Building,
+  ExternalLink,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -39,6 +40,8 @@ interface RecognitionItem {
   description: { en: string; mr: string };
   details?: { en: string; mr: string };
   highlights: Array<{ en: string; mr: string }>;
+  pdfUrl?: string;
+  pdfLabel?: { en: string; mr: string };
   icon: any;
   styles: {
     yearBg: string;
@@ -107,17 +110,17 @@ export const AchievementsNirfSection: React.FC = () => {
         mr: 'दर्जेदार कृषि शिक्षण, आधुनिक प्रयोगशाळा, राष्ट्रीय मानकांनुसार अभ्यासक्रम व संशोधन कार्यासाठी आयसीएआर कडून "अ" श्रेणी सन्मान.'
       },
       details: {
-        en: 'The National Agricultural Education Accreditation Board (NAEAB) of the Indian Council of Agricultural Research, New Delhi, awarded MPKV Rahuri Grade "A" accreditation following an extensive institutional inspection. This certification affirms exemplary faculty caliber, state-of-the-art laboratory infrastructure, smart classroom facilities, and robust student placement credentials.',
-        mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR), नवी दिल्लीच्या राष्ट्रीय कृषि शिक्षण मान्यता मंडळाने विद्यापीठातील १४ घटक महाविद्यालये, प्रगत पदव्युत्तर संस्था (PGI) आणि संशोधन केंद्रांची सखोल तपासणी करून "अ" श्रेणी प्रदान केली आहे. यामुळे विद्यापीठातील पदव्यांना राष्ट्रीय व आंतरराष्ट्रीय स्तरावर सर्वोच्च अधिमान्यता प्राप्त झाली आहे.'
+        en: 'The National Agricultural Education Accreditation Board (NAEAB) of the Indian Council of Agricultural Research, New Delhi, awarded MPKV Rahuri Grade "A" accreditation (score 3.12/4.0) following an extensive institutional inspection. This certification affirms exemplary faculty caliber, state-of-the-art laboratory infrastructure, smart classroom facilities, and robust student placement credentials.',
+        mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR), नवी दिल्लीच्या राष्ट्रीय कृषि शिक्षण मान्यता मंडळाने विद्यापीठासह ६ घटक महाविद्यालये, प्रगत पदव्युत्तर संस्था (PGI) आणि संशोधन केंद्रांची सखोल तपासणी करून ३.१२/४.० गुणांसह "अ" श्रेणी प्रदान केली आहे. यामुळे विद्यापीठातील पदव्यांना राष्ट्रीय व आंतरराष्ट्रीय स्तरावर सर्वोच्च अधिमान्यता प्राप्त झाली आहे.'
       },
       highlights: [
         {
-          en: 'Accredits 14 constituent colleges, 4 zonal research stations, and Post Graduate Institute Rahuri.',
-          mr: 'विद्यापीठाची १४ घटक महाविद्यालये, ४ विभागीय संशोधन केंद्रे व पदव्युत्तर संस्था प्रमाणित.'
+          en: 'Accredits 6 constituent colleges along with university with 3.12/4.0 score.',
+          mr: 'विद्यापीठासह ६ घटक महाविद्यालये ३.१२/४.० गुणांसह प्रमाणित.'
         },
         {
-          en: 'Adheres to ICAR 5th Deans Committee recommendations for modern agricultural curricula.',
-          mr: 'भा.कृ.अनु.प. च्या ५ व्या अधिष्ठाता समितीच्या शिफारशींनुसार आधुनिक अभ्यासक्रमांचे संचलन.'
+          en: "Adheres to ICAR's Deans Committee/BSMA recommendations for modern agricultural curricula.",
+          mr: 'आधुनिक कृषी अभ्यासक्रमासाठी भा.कृ.अनु.प. च्या अधिष्ठाता समिती / बीएसएमए (BSMA) शिफारशींचे पालन.'
         },
         {
           en: 'Ensures national eligibility for ICAR fellowships, scholarships, and civil services.',
@@ -133,6 +136,52 @@ export const AchievementsNirfSection: React.FC = () => {
         border: 'border-emerald-200/90 hover:border-emerald-400',
         titleHover: 'group-hover:text-emerald-950',
         glow: 'hover:shadow-emerald-500/10'
+      }
+    },
+    {
+      id: 'nirf_ranking_2023',
+      year: language === 'mr' ? '२०२३' : '2023',
+      category: 'icar',
+      title: {
+        en: 'NIRF Ranking — Ranking under Agriculture & Allied Sectors: 36 (2023)',
+        mr: 'एनआयआरएफ (NIRF) मानांकन — कृषी व संलग्न क्षेत्रे प्रवर्गात देशात ३६ वे स्थान (२०२३)'
+      },
+      authority: {
+        en: 'National Institutional Ranking Framework (NIRF), Ministry of Education, Govt. of India',
+        mr: 'राष्ट्रीय संस्थात्मक मानांकन आराखडा (NIRF), शिक्षण मंत्रालय, भारत सरकार'
+      },
+      tag: language === 'mr' ? 'NIRF क्रम ३६' : 'NIRF Rank 36',
+      description: {
+        en: 'Secured All-India Rank 36 under the Agriculture & Allied Sectors category in NIRF India Rankings 2023.',
+        mr: 'भारत सरकारच्या शिक्षण मंत्रालयाच्या NIRF २०२३ मानांकनात कृषी व संलग्न क्षेत्रे प्रवर्गात महात्मा फुले कृषि विद्यापीठ, राहुरीने देशात ३६ वे स्थान प्राप्त केले.'
+      },
+      details: {
+        en: 'In the National Institutional Ranking Framework (NIRF) India Rankings 2023 released by the Ministry of Education, Government of India, Mahatma Phule Krishi Vidyapeeth (MPKV), Rahuri earned All-India Rank 36 under Agriculture & Allied Sectors. This national standing reflects strong performance across Teaching, Learning & Resources, Research & Professional Practice, Graduation Outcomes, Outreach & Inclusivity, and Peer Perception.',
+        mr: 'भारत सरकारच्या शिक्षण मंत्रालयामार्फत जाहीर करण्यात आलेल्या राष्ट्रीय संस्थात्मक मानांकन आराखडा (NIRF) २०२३ मध्ये कृषी व संलग्न क्षेत्रे (Agriculture & Allied Sectors) प्रवर्गात महात्मा फुले कृषि विद्यापीठ, राहुरीने देशात ३६ वे स्थान पटकावले. अध्यापन व संसाधने, संशोधन गुणवत्ता, विद्यार्थी फलित, विस्तार व सर्वसमावेशकता या राष्ट्रीय निकषांवर हे मानांकन प्रदान करण्यात आले.'
+      },
+      highlights: [
+        {
+          en: 'Ranked 36th in India under Agriculture & Allied Sectors in NIRF 2023.',
+          mr: 'NIRF २०२३ मध्ये कृषी व संलग्न क्षेत्रे प्रवर्गात देशात ३६ वे राष्ट्रीय मानांकन.'
+        },
+        {
+          en: 'Evaluated on national benchmarks of academic quality, research impact, and student outcomes.',
+          mr: 'शैक्षणिक गुणवत्ता, संशोधन कार्य व विद्यार्थी कामगिरीच्या राष्ट्रीय निकषांवर मूल्यांकन.'
+        },
+        {
+          en: 'Underscores MPKV Rahuri’s competitive standing among premier Indian agricultural universities.',
+          mr: 'देशातील अग्रगण्य कृषी विद्यापीठांमध्ये राहुरी विद्यापीठाचे भक्कम स्थान अधोरेखित.'
+        }
+      ],
+      icon: Trophy,
+      styles: {
+        yearBg: 'bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold',
+        tagBg: 'bg-blue-100 text-blue-950 border-blue-300',
+        iconBg: 'bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-xs',
+        cardBg: 'bg-white hover:bg-gradient-to-br hover:from-white hover:to-blue-50/50',
+        border: 'border-blue-200/90 hover:border-blue-400',
+        titleHover: 'group-hover:text-blue-950',
+        glow: 'hover:shadow-blue-500/10'
       }
     },
     {
@@ -275,11 +324,11 @@ export const AchievementsNirfSection: React.FC = () => {
     },
     {
       id: 'ppvfra_record',
-      year: '2016',
+      year: '2026',
       category: 'ppvfra',
       title: {
-        en: 'National Record for Maximum Extant Notified Varieties (36 Crop Varieties Registered with PPV & FRA)',
-        mr: 'पीपीव्ही व एफआरए नवी दिल्ली अंतर्गत सर्वाधिक ३६ अधिसूचित पीक वाणांची राष्ट्रीय विक्रमी नोंदणी'
+        en: 'National Record for Maximum Extant Notified Varieties (121 Varieties Registered with PPV & FRA)',
+        mr: 'पीपीव्ही व एफआरए नवी दिल्ली अंतर्गत सर्वाधिक १२१ पीक वाणांची राष्ट्रीय विक्रमी नोंदणी'
       },
       authority: {
         en: 'Protection of Plant Varieties & Farmers’ Rights Authority, Govt. of India',
@@ -287,27 +336,32 @@ export const AchievementsNirfSection: React.FC = () => {
       },
       tag: language === 'mr' ? 'राष्ट्रीय विक्रम' : 'National Record',
       description: {
-        en: 'MPKV holds the all-India national record among all agricultural universities for legal registration and protection of 36 farmer-centric extant varieties under the PPV & FRA Act 2001.',
-        mr: 'शेतकरी केंद्रित ३६ अधिसूचित वाणांची कायदेशीर नोंदणी व हक्क संरक्षण मिळवणारे महात्मा फुले कृषि विद्यापीठ हे देशातील सर्वोच्च विद्यापीठ ठरले.'
+        en: 'MPKV Rahuri holds the all-India national record among State Agricultural Universities for registering 121 plant varieties with PPV & FRA under the PPVFR Act, 2001.',
+        mr: 'पीपीव्हीएफआर कायदा २००१ अंतर्गत देशातील सर्व राज्य कृषी विद्यापीठांमध्ये सर्वाधिक १२१ पीक वाणांची नोंदणी करून महात्मा फुले कृषि विद्यापीठ हे देशातील सर्वोच्च विद्यापीठ ठरले.'
       },
       details: {
-        en: 'Under the statutory provisions of the Protection of Plant Varieties & Farmers\' Rights Act, MPKV completed rigorous DUS (Distinctiveness, Uniformity and Stability) testing for 36 notified crop varieties. This landmark achievement safeguards indigenous germplasm, ensures royalty protection, and secures farmers’ legal rights across Maharashtra and India.',
-        mr: 'वनस्पती वाण संरक्षण व शेतकरी हक्क कायदा २००१ च्या वैधानिक तरतुदींनुसार, मफुकृविने ३६ अधिसूचित पीक वाणांची DUS (वैशिष्ट्य, एकसारखेपणा व स्थिरता) चाचणी यशस्वीरीत्या पूर्ण केली. या ऐतिहासिक विक्रमामुळे महाराष्ट्रातील शेतकरी वाणांचे हक्क आणि जनुकीय संपदा सुरक्षित झाली आहे.'
+        en: 'Felicitated on 12 November 2026 at the 22nd Foundation Day & Silver Jubilee Year of PPVFR Act, 2001 in New Delhi, MPKV Rahuri achieved the highest registrations among SAUs over 25 years—121 university crop varieties (43 Cereals, 16 Pulses, 20 Oilseeds, 26 Cash crops, 1 Vegetable, 4 Fruits, 3 Other crops) plus 50 farmer varieties across 7 crops.',
+        mr: '१२ नोव्हेंबर २०२६ रोजी नवी दिल्ली येथे पीपीव्ही व एफआरए च्या २२ व्या स्थापना दिनानिमित्त व रौप्य महोत्सवी वर्षानिमित्त मफुकृवि राहुरीचा गौरव करण्यात आला. २५ वर्षांत सर्वाधिक १२१ विद्यापीठ पीक वाणांची (४३ तृणधान्ये, १६ कडधान्ये, २० तेलबिया, २६ नगदी पिके, १ भाजीपाला, ४ फळपिके व ३ इतर पिके) तसेच ५० शेतकरी वाणांची नोंदणी झाली आहे.'
       },
       highlights: [
         {
-          en: 'All-India National Record with 36 extant notified crop varieties registered.',
-          mr: '३६ अधिसूचित पीक वाणांची नोंदणी करून संपूर्ण भारतात सर्वोच्च राष्ट्रीय विक्रम प्रस्थापित.'
+          en: 'All-India National Record among SAUs with 121 crop varieties registered with PPV & FRA.',
+          mr: 'देशातील राज्य कृषी विद्यापीठांमध्ये सर्वाधिक १२१ पीक वाणांची नोंदणी करून राष्ट्रीय विक्रम प्रस्थापित.'
         },
         {
-          en: 'Covers staple crops: Sorghum (Phule Yashoda), Chickpea (Phule Digvijay), Sugarcane, and Pomegranate (Phule Bhagwa).',
-          mr: 'ज्वारी (फुले यशोदा), हरभरा (फुले दिग्विजय), ऊस व डाळिंब (फुले भगवा) अशा प्रमुख पिकांचा समावेश.'
+          en: 'Includes 43 Cereals, 16 Pulses, 20 Oilseeds, 26 Cash crops, 4 Fruits, 1 Vegetable, 3 Other crops & 50 farmer varieties.',
+          mr: '४३ तृणधान्ये, १६ कडधान्ये, २० तेलबिया, २६ नगदी पिके, ४ फळपिके, १ भाजीपाला, ३ इतर पिके व ५० शेतकरी वाणांचा समावेश.'
         },
         {
-          en: 'Ensures seed purity, legal intellectual property protection, and benefits to local growers.',
-          mr: 'वाणांची शुद्धता, बौद्धिक संपदा हक्क आणि शेतकरी बंधूंना थेट लाभ मिळवून देण्याची हमी.'
+          en: 'Felicitated at the 22nd Foundation Day & Silver Jubilee celebration of PPVFR Act, 2001 (12 Nov 2026, New Delhi).',
+          mr: 'पीपीव्हीएफआर कायदा २००१ च्या २२ व्या स्थापना दिनी व रौप्य महोत्सवी समारंभात (१२ नोव्हेंबर २०२६, नवी दिल्ली) सन्मानित.'
         }
       ],
+      pdfUrl: '/media/docs/ppvfra_121_varieties.pdf',
+      pdfLabel: {
+        en: 'Official Felicitation & Certificate (121 Varieties PDF)',
+        mr: 'अधिकृत सन्मानपत्र व माहितीपत्रक (१२१ वाण PDF)'
+      },
       icon: Medal,
       styles: {
         yearBg: 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black',
@@ -529,19 +583,19 @@ export const AchievementsNirfSection: React.FC = () => {
             <Trophy className="w-3.5 h-3.5 text-amber-700" />
             <span>{language === 'mr' ? 'राष्ट्रीय मान्यता, आयसीएआर व पुरस्कार' : 'National Honours, ICAR & Apex Recognitions'}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-            <span className="text-emerald-900 font-bold">PPVFRA · ICAR</span>
+            <span className="text-emerald-900 font-bold">PPVFRA · ICAR · NIRF</span>
           </div>
 
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[32px] font-bold text-slate-900 tracking-tight">
             {language === 'mr'
-              ? 'सर्वोच्च राष्ट्रीय सन्मान, आयसीएआर मानांकन व पीपीव्ही-एफआरए गौरव'
-              : 'Apex National Standing, ICAR Accreditations & PPVFRA Accolades'}
+              ? 'सर्वोच्च राष्ट्रीय सन्मान, आयसीएआर व एनआयआरएफ मानांकन'
+              : 'Apex National Standing, ICAR, NIRF & PPV & FRA Accolades'}
           </h2>
 
           <p className="text-slate-600 text-xs sm:text-sm md:text-[15px] max-w-2xl mx-auto leading-relaxed">
             {language === 'mr'
-              ? 'भारतीय कृषि अनुसंधान परिषद (ICAR) कडून "अ" श्रेणी मान्यता, पीपीव्ही व एफआरए नवी दिल्ली अंतर्गत ३६ पीक वाणांची राष्ट्रीय विक्रमी नोंदणी आणि उत्कृष्ट कृषी संशोधनासाठी प्राप्त सर्वोच्‍च सन्मान.'
-              : 'Accredited with Grade "A" by ICAR, National Record in PPV & FRA crop registrations, and apex accolades celebrating agricultural research, water conservation, and farmer welfare excellence.'}
+              ? 'भारतीय कृषि अनुसंधान परिषद (ICAR) कडून "अ" श्रेणी मान्यता, NIRF २०२३ कृषी व संलग्न क्षेत्रांत देशात ३६ वे मानांकन, आणि पीपीव्ही व एफआरए अंतर्गत १२१ पीक वाणांची राष्ट्रीय विक्रमी नोंदणी.'
+              : 'Accredited with Grade "A" by ICAR, ranked #36 in NIRF 2023 (Agriculture & Allied Sectors), and National Record with 121 PPV & FRA varieties registered celebrating research and farmer welfare excellence.'}
           </p>
         </div>
 
@@ -705,6 +759,14 @@ export const AchievementsNirfSection: React.FC = () => {
                 </button>
                 <button
                   type="button"
+                  onClick={() => openRecognitionById('nirf_ranking_2023')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-500/25 hover:bg-blue-500/40 backdrop-blur-md border border-blue-300/40 text-blue-100 text-xs font-bold transition-all cursor-pointer"
+                >
+                  <Trophy className="w-3.5 h-3.5 text-amber-300" />
+                  <span>{language === 'mr' ? 'NIRF २०२३ · क्रम ३६ (कृषी)' : 'NIRF Rank 36 · Agri & Allied (2023)'}</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => openRecognitionById('seed_research')}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-emerald-200 text-xs font-semibold transition-all cursor-pointer"
                 >
@@ -717,8 +779,8 @@ export const AchievementsNirfSection: React.FC = () => {
               <div>
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-tight">
                   {language === 'mr'
-                    ? 'आयसीएआर "अ" श्रेणी मानांकन व पीपीव्ही-एफआरए अंतर्गत ३६ पीक वाणांची राष्ट्रीय विक्रमी नोंदणी'
-                    : 'ICAR Grade "A" Standing & All-India Record for 36 Registered Crop Varieties (PPV & FRA)'}
+                    ? 'आयसीएआर "अ" श्रेणी मानांकन व पीपीव्ही-एफआरए अंतर्गत १२१ पीक वाणांची राष्ट्रीय विक्रमी नोंदणी'
+                    : 'ICAR Grade "A" Standing & All-India Record for 121 Registered Crop Varieties (PPV & FRA)'}
                 </h3>
                 <p className="text-xs sm:text-sm text-emerald-100/90 mt-2.5 leading-relaxed font-medium">
                   {language === 'mr'
@@ -763,7 +825,7 @@ export const AchievementsNirfSection: React.FC = () => {
                       {language === 'mr' ? 'पीपीव्ही व एफआरए राष्ट्रीय विक्रम' : 'PPV & FRA National Record'}
                     </div>
                     <div className="text-xs sm:text-[13px] font-bold text-white mt-0.5">
-                      {language === 'mr' ? '३६ अधिसूचित वाणांची नोंदणी' : '36 Crop Varieties Registered'}
+                      {language === 'mr' ? '१२१ पीक वाणांची नोंदणी' : '121 Varieties Registered'}
                     </div>
                   </div>
                 </button>
@@ -804,6 +866,34 @@ export const AchievementsNirfSection: React.FC = () => {
                       {language === 'mr' ? 'भाजीपाला, करडई व बाजरी देशात प्रथम' : 'Vegetables, Safflower & Bajra #1'}
                     </div>
                   </div>
+                </button>
+
+                {/* Pillar 5 (Full-Width Featured): NIRF Ranking 2023 */}
+                <button
+                  type="button"
+                  onClick={() => openRecognitionById('nirf_ranking_2023')}
+                  className="sm:col-span-2 w-full text-left p-3.5 rounded-2xl bg-gradient-to-r from-blue-500/20 via-indigo-500/15 to-emerald-500/15 backdrop-blur-md border border-blue-300/35 flex items-center justify-between gap-3 hover:bg-white/20 transition-all group/p5 cursor-pointer"
+                >
+                  <div className="flex items-start sm:items-center gap-3 min-w-0">
+                    <div className="p-2 rounded-xl bg-blue-400/20 text-amber-300 border border-blue-300/40 group-hover/p5:scale-105 transition-transform shrink-0">
+                      <Trophy className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[11px] text-blue-200 font-semibold">
+                        {language === 'mr'
+                          ? 'एनआयआरएफ (NIRF) मानांकन · भारत सरकार शिक्षण मंत्रालय'
+                          : 'NIRF Ranking · Ministry of Education, Govt. of India'}
+                      </div>
+                      <div className="text-xs sm:text-[13px] font-bold text-white mt-0.5">
+                        {language === 'mr'
+                          ? 'कृषी व संलग्न क्षेत्रे प्रवर्गात मानांकन — ३६ (२०२३)'
+                          : 'Ranking under Agriculture & Allied Sectors — 36 (2023)'}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="shrink-0 px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black shadow-xs">
+                    {language === 'mr' ? 'क्रम ३६' : 'Rank 36'}
+                  </span>
                 </button>
 
               </div>
@@ -851,7 +941,7 @@ export const AchievementsNirfSection: React.FC = () => {
             <div className="flex items-center gap-1.5 flex-wrap bg-white/90 p-1 rounded-2xl border border-stone-200 shadow-2xs text-xs">
               {[
                 { id: 'all' as const, label: { en: 'All Recognitions', mr: 'सर्व सन्मान' } },
-                { id: 'icar' as const, label: { en: 'ICAR Standing', mr: 'आयसीएआर' } },
+                { id: 'icar' as const, label: { en: 'ICAR & NIRF', mr: 'आयसीएआर व एनआयआरएफ' } },
                 { id: 'ppvfra' as const, label: { en: 'PPV & FRA', mr: 'पीपीव्ही-एफआरए' } },
                 { id: 'aicrp' as const, label: { en: 'AICRP Research', mr: 'संशोधन पुरस्कार' } },
                 { id: 'history' as const, label: { en: 'State Honours', mr: 'राज्य सन्मान' } },
@@ -870,25 +960,25 @@ export const AchievementsNirfSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Compact Horizontal 3-Column Connected Flow Chart (Latest → 2013) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-4">
+          {/* Compact Horizontal 5-Column Connected Flow Chart (2 Rows) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-5">
             {filteredRecognitions.map((item, idx) => {
               const Icon = item.icon;
               const stepLabel = String(idx + 1).padStart(2, '0');
-              const hasNextInRow = idx < filteredRecognitions.length - 1 && (idx % 3 !== 2);
-              const hasNextRowWrap = idx < filteredRecognitions.length - 1 && (idx % 3 === 2);
+              const hasNextInRow = idx < filteredRecognitions.length - 1 && (idx % 5 !== 4);
+              const hasNextRowWrap = idx < filteredRecognitions.length - 1 && (idx % 5 === 4);
 
               return (
                 <div key={item.id} className="relative flex flex-col">
-                  {/* Horizontal Flow Arrow to Next Node in Row (Desktop 3-col) */}
+                  {/* Horizontal Flow Arrow to Next Node in Row (Desktop 5-col) */}
                   {hasNextInRow && (
                     <div
                       aria-hidden="true"
-                      className="hidden lg:flex items-center justify-center absolute top-1/2 -translate-y-1/2 -right-7 w-7 z-20 pointer-events-none"
+                      className="hidden lg:flex items-center justify-center absolute top-1/2 -translate-y-1/2 -right-5 w-5 z-20 pointer-events-none"
                     >
-                      <div className="w-2.5 h-0.5 bg-emerald-400" />
-                      <div className="w-5 h-5 rounded-full bg-white border border-emerald-300 shadow-2xs flex items-center justify-center text-emerald-700 shrink-0">
-                        <ChevronRight className="w-3 h-3" />
+                      <div className="w-1.5 h-0.5 bg-emerald-400" />
+                      <div className="w-4 h-4 rounded-full bg-white border border-emerald-300 shadow-2xs flex items-center justify-center text-emerald-700 shrink-0">
+                        <ChevronRight className="w-2.5 h-2.5" />
                       </div>
                     </div>
                   )}
@@ -897,7 +987,7 @@ export const AchievementsNirfSection: React.FC = () => {
                   {hasNextRowWrap && (
                     <div
                       aria-hidden="true"
-                      className="hidden lg:flex flex-col items-center absolute -bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none"
+                      className="hidden lg:flex flex-col items-center absolute -bottom-[18px] left-1/2 -translate-x-1/2 z-20 pointer-events-none"
                     >
                       <div className="w-4 h-4 rounded-full bg-white border border-amber-300 shadow-2xs flex items-center justify-center text-amber-700">
                         <ChevronDown className="w-2.5 h-2.5" />
@@ -1072,7 +1162,27 @@ export const AchievementsNirfSection: React.FC = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 bg-stone-50 border-t border-stone-200 flex items-center justify-end">
+            <div className="px-6 py-4 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+              {selectedRecognition.pdfUrl ? (
+                <a
+                  href={selectedRecognition.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition-colors shadow-xs"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>
+                    {selectedRecognition.pdfLabel
+                      ? getBilingual(selectedRecognition.pdfLabel)
+                      : language === 'mr'
+                        ? 'अधिकृत दस्तऐवज पहा (PDF)'
+                        : 'View Official Document (PDF)'}
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              ) : (
+                <span />
+              )}
               <button
                 type="button"
                 onClick={() => setSelectedRecognition(null)}

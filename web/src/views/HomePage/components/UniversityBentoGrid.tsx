@@ -32,7 +32,7 @@ export const UniversityBentoGrid: React.FC = () => {
       image: '/media/images/3_20200108022721.jpg',
       imageAlt: 'Government Post Graduate Institute, Rahuri Campus Building at MPKV Rahuri',
       imageClass: 'object-center',
-      title: language === 'mr' ? 'शासकीय पदव्युत्तर संस्था व अभियांत्रिकी संकुल' : 'Government Post Graduate Institute & Engineering Colleges',
+      title: language === 'mr' ? 'कृषी शिक्षणातील उत्कृष्टतेचे संस्थात्मक जाळे' : 'Institutional Network for Excellence in Agricultural Education',
       desc: language === 'mr'
         ? 'शासकीय पदव्युत्तर संस्था (PGI), राहुरी येथे १० विषयांत M.Sc. व Ph.D. अध्यापन. डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी व घटक महाविद्यालये.'
         : 'Government Post Graduate Institute, Rahuri across 10 PG departments, Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri, and constituent colleges at Pune, Dhule & Kolhapur.',
@@ -52,8 +52,8 @@ export const UniversityBentoGrid: React.FC = () => {
       imageClass: 'object-center',
       title: language === 'mr' ? 'पीक पैदास, बियाणे तंत्रज्ञान व पेटंट्स' : 'Crop Breeding, Seed Heritage & Patents',
       desc: language === 'mr'
-        ? '२७०+ सुधारित वाण (फुले वरदान, समाधान, भगवा), PPV&FRA राष्ट्रीय विक्रमी नोंदणी व २७ संशोधन केंद्रे.'
-        : 'Over 270 notified crop varieties, national PPV&FRA record holder (36 registered varieties), and 27 stations.',
+        ? '२७०+ सुधारित वाण (फुले वरदान, समाधान, भगवा), PPV&FRA राष्ट्रीय विक्रमी नोंदणी (१२१ वाण) व २७ संशोधन केंद्रे.'
+        : 'Over 270 notified crop varieties, national PPV&FRA record holder (121 varieties registered), and 27 stations.',
       link: '/research/varieties',
       linkText: language === 'mr' ? 'वाण व तंत्रज्ञान' : 'View Varieties',
       styles: {

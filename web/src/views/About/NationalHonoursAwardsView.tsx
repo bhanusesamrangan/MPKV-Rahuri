@@ -10,7 +10,9 @@ import {
   ChevronRight,
   Crown,
   Droplets,
+  ExternalLink,
   FileBadge2,
+  FileText,
   Flame,
   Home,
   Medal,
@@ -161,7 +163,7 @@ export const NationalHonoursAwardsView: React.FC = () => {
       },
       {
         id: 'icar',
-        label: { en: 'ICAR Standing', mr: 'ICAR मानांकन' },
+        label: { en: 'ICAR & NIRF Standing', mr: 'ICAR व NIRF मानांकन' },
         count: NATIONAL_RECOGNITIONS.filter((i) => i.category === 'icar').length,
       },
       {
@@ -240,6 +242,7 @@ export const NationalHonoursAwardsView: React.FC = () => {
     icon: React.ReactNode;
     accentBorder: string;
     badgeBg: string;
+    spanFull?: boolean;
   }> = [
     {
       id: 'icar_accreditation',
@@ -252,9 +255,9 @@ export const NationalHonoursAwardsView: React.FC = () => {
     },
     {
       id: 'ppvfra_record',
-      stat: { en: '36 Varieties', mr: '३६ वाण विक्रम' },
+      stat: { en: '121 Varieties', mr: '१२१ वाण विक्रम' },
       title: { en: 'PPV & FRA All-India Record', mr: 'PPV & FRA राष्ट्रीय विक्रम' },
-      subtitle: { en: '2-Time National Winner • New Delhi', mr: 'दुहेरी राष्ट्रीय विजेता • नवी दिल्ली' },
+      subtitle: { en: 'Highest Among SAUs • New Delhi (2026)', mr: 'राज्य कृषी विद्यापीठांत सर्वोच्च • नवी दिल्ली (२०२६)' },
       icon: <Crown className="w-4 h-4 text-amber-700" />,
       accentBorder: 'border-l-amber-500 hover:border-amber-400',
       badgeBg: 'bg-amber-100 text-amber-950',
@@ -276,6 +279,22 @@ export const NationalHonoursAwardsView: React.FC = () => {
       icon: <Sprout className="w-4 h-4 text-teal-700" />,
       accentBorder: 'border-l-teal-600 hover:border-teal-400',
       badgeBg: 'bg-teal-100 text-teal-950',
+    },
+    {
+      id: 'nirf_ranking_2023',
+      stat: { en: 'Rank 36 (2023)', mr: 'क्रम ३६ (२०२३)' },
+      title: {
+        en: 'NIRF Ranking — Agriculture & Allied Sectors',
+        mr: 'NIRF मानांकन — कृषी व संलग्न क्षेत्रे प्रवर्ग',
+      },
+      subtitle: {
+        en: 'Ranking under Agriculture & Allied Sectors - 36 (2023) • Govt. of India',
+        mr: 'कृषी व संलग्न क्षेत्रे प्रवर्गात देशात ३६ वे स्थान (२०२३) • भारत सरकार',
+      },
+      icon: <Trophy className="w-4 h-4 text-blue-700" />,
+      accentBorder: 'border-l-blue-600 hover:border-blue-400',
+      badgeBg: 'bg-blue-100 text-blue-950',
+      spanFull: true,
     },
   ];
 
@@ -336,19 +355,21 @@ export const NationalHonoursAwardsView: React.FC = () => {
                 </h1>
                 <p className="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl font-medium">
                   {isMr
-                    ? 'ICAR "अ" श्रेणी राष्ट्रीय मानांकन, PPV&FRA वाण नोंदणीतील विक्रम आणि भारतीय कृषी संशोधन परिषदेच्या प्रकल्पांमधून प्राप्त २० मूळ प्रमाणपत्रे व पुरस्कारांची सचित्र नोंद.'
-                    : 'Celebrating MPKV Rahuri’s ICAR Grade "A" national accreditation, all-India PPV & FRA crop germplasm records, and 20 verified award certificates from ICAR, ICRISAT, CGIAR, FAI, and NHB.'}
+                    ? 'ICAR "अ" श्रेणी राष्ट्रीय मानांकन, NIRF २०२३ कृषी व संलग्न क्षेत्रांत देशात ३६ वे स्थान, PPV&FRA अंतर्गत १२१ पीक वाण नोंदणीचा विक्रम आणि २० मूळ प्रमाणपत्रे व पुरस्कारांची सचित्र नोंद.'
+                    : 'Celebrating MPKV Rahuri’s ICAR Grade "A" national accreditation, NIRF Rank 36 (2023) in Agriculture & Allied Sectors, all-India PPV & FRA record of 121 registered varieties, and 20 verified award certificates.'}
                 </p>
               </div>
 
-              {/* 4 Key Highlight Cards (Important Points) */}
+              {/* Key Highlight Cards (Important Points) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {heroHighlights.map((point) => (
                   <button
                     key={point.id}
                     type="button"
                     onClick={() => openRecognitionById(point.id)}
-                    className={`group text-left p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 ${point.accentBorder} shadow-2xs hover:shadow-md transition-all cursor-pointer`}
+                    className={`group text-left p-3.5 rounded-xl bg-white border border-stone-200 border-l-4 ${point.accentBorder} ${
+                      point.spanFull ? 'sm:col-span-2' : ''
+                    } shadow-2xs hover:shadow-md transition-all cursor-pointer`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="p-1.5 rounded-lg bg-stone-50 border border-stone-200">
@@ -747,9 +768,23 @@ export const NationalHonoursAwardsView: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-emerald-800">
-                    <span>{isMr ? 'सविस्तर सन्मानपत्र पहा' : 'View Full Citation'}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs font-bold text-emerald-800">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>{isMr ? 'सविस्तर सन्मानपत्र पहा' : 'View Full Citation'}</span>
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                    {item.pdfUrl && (
+                      <a
+                        href={item.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-bold transition-colors"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>{isMr ? 'अधिकृत PDF' : 'Official PDF'}</span>
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}
@@ -921,7 +956,7 @@ export const NationalHonoursAwardsView: React.FC = () => {
               </div>
             </div>
 
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -941,13 +976,36 @@ export const NationalHonoursAwardsView: React.FC = () => {
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedAward(null)}
-                className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer"
-              >
-                {isMr ? 'बंद करा' : 'Close'}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {selectedAward.pdfUrl && (
+                  <a
+                    href={selectedAward.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>
+                      {selectedAward.pdfLabel
+                        ? isMr
+                          ? selectedAward.pdfLabel.mr
+                          : selectedAward.pdfLabel.en
+                        : isMr
+                          ? 'अधिकृत दस्तऐवज पहा (PDF)'
+                          : 'View Official PDF'}
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedAward(null)}
+                  className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer"
+                >
+                  {isMr ? 'बंद करा' : 'Close'}
+                </button>
+              </div>
             </div>
           </div>
         </div>

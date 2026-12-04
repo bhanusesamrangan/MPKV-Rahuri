@@ -3,33 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  Wheat,
-  Sprout,
-  Dna,
-  Bug,
-  ShieldCheck,
-  Apple,
-  TrendingUp,
-  Users,
-  Beef,
-  Cpu,
-  BarChart3,
-  Tractor,
-  Droplets,
-  Mountain,
-  Cog,
-  Sun,
-  Leaf,
-  CloudSun,
-  FlaskConical,
-  Utensils,
-  Microscope,
-  Layers,
-  Award,
   ChevronRight,
-  ExternalLink,
   Building,
-  GraduationCap,
   FileDown,
   FileText,
   Printer
@@ -44,29 +19,23 @@ interface FacultyBranchViewProps {
   facultyType?: 'science' | 'engineering';
 }
 
-const ICON_MAP: Record<string, React.ElementType> = {
-  Wheat,
-  Sprout,
-  Dna,
-  Bug,
-  ShieldCheck,
-  Apple,
-  TrendingUp,
-  Users,
-  Beef,
-  Cpu,
-  BarChart3,
-  Tractor,
-  Droplets,
-  Mountain,
-  Cog,
-  Sun,
-  Leaf,
-  CloudSun,
-  FlaskConical,
-  Utensils,
-  Microscope,
-  Layers
+const DEPARTMENT_IMAGE_MAP: Record<string, string> = {
+  botany: '/media/images/departments/dept_botany.jpg',
+  biotech: '/media/images/departments/dept_biotech.jpg',
+  entomology: '/media/images/departments/dept_entomology.jpg',
+  extension: '/media/images/departments/dept_extension.jpg',
+  meteorology: '/media/images/departments/dept_meteorology.jpg',
+  agronomy: '/media/images/departments/dept_agronomy.jpg',
+  dairy: '/media/images/departments/dept_dairy.jpg',
+  biochemistry: '/media/images/departments/dept_biochemistry.jpg',
+  foodscience: '/media/images/departments/dept_foodscience.jpg',
+  horticulture: '/media/images/departments/dept_horticulture.jpg',
+  pathology: '/media/images/departments/dept_pathology.jpg',
+  soil: '/media/images/departments/dept_soil.jpg',
+  statistics: '/media/images/departments/dept_statistics.jpg',
+  engineering: '/media/images/departments/dept_engineering.jpg',
+  iwm: '/media/images/departments/dept_iwm.jpg',
+  economics: '/media/images/departments/dept_economics.jpg'
 };
 
 // Official syllabus / department files from https://mpkv.ac.in/Education/EduFaclatyScience
@@ -74,7 +43,7 @@ const SCIENCE_SYLLABUS = [
   { sr: 1, name: 'Agricultural Botany', file: 'https://mpkv.ac.in/Uploads/Education/20261117_154213_1197ded4821328ce9063b9c68c5c0354.pdf' },
   { sr: 2, name: 'Molecular Biology and Biotechnology', file: 'https://mpkv.ac.in/Uploads/Education/20261022_164041_cf4aa674da2200b202acbb7ac5fe9bbb.pdf' },
   { sr: 3, name: 'Agricultural Entomology', file: 'https://mpkv.ac.in/Uploads/Education/Agril.%20ENTO-converted-converted_20200303111528.pdf' },
-  { sr: 4, name: 'Agricultural Extension & Communication', file: 'https://mpkv.ac.in/Uploads/Education/Agricultural%20Extension%20&%20Communication_20210602125410.pdf' },
+  { sr: 4, name: 'Agril. Extension Education', file: '/media/docs/education/Agril_Extension_Education.pdf' },
   { sr: 5, name: 'Agricultural Meteorology', file: 'https://mpkv.ac.in/Uploads/Education/20260924_161047_c15898f7f38bc63a1426ffd442e10218.pdf' },
   { sr: 6, name: 'Agronomy', file: 'https://mpkv.ac.in/Uploads/Education/Agronomy_20210602042817.pdf' },
   { sr: 7, name: 'Animal Husbandry & Dairy Science', file: 'https://mpkv.ac.in/Uploads/Education/Animal%20Husbandry%20&%20Dairy%20Science_20210602042828.pdf' },
@@ -216,36 +185,72 @@ export const FacultyBranchView: React.FC<FacultyBranchViewProps> = ({ pageData, 
           </div>
 
           <div id="faculty-departments-printable">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {departments.map((dept: any, idx: number) => {
-              const Icon = ICON_MAP[dept.icon] || Building;
+              const deptImage = dept.image || DEPARTMENT_IMAGE_MAP[dept.id];
+              const deptSyllabus = !isEngg ? syllabusList[idx] : undefined;
+
               return (
                 <div
                   key={dept.id || idx}
-                  className="bg-white rounded-2xl border border-stone-200 p-6 shadow-xs hover:shadow-md hover:border-emerald-400 transition-all flex flex-col justify-between group"
+                  className="bg-white rounded-2xl border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 group-hover:bg-emerald-800 group-hover:text-amber-300 transition-colors">
-                        <Icon className="w-6 h-6" />
+                  <div>
+                    {/* Subtle, Low-Visibility Subject Image utilizing freed card header space */}
+                    {deptImage && (
+                      <div className="relative h-36 w-full overflow-hidden bg-white border-b border-stone-100">
+                        <img
+                          src={deptImage}
+                          alt={getBilingual(dept.name)}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center opacity-65 saturate-[0.95] group-hover:opacity-100 group-hover:saturate-100 transition-all duration-300"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-white to-transparent pointer-events-none group-hover:opacity-0 transition-opacity duration-300"
+                        />
+                        <span className="absolute top-2.5 right-3 px-2 py-0.5 rounded-full bg-white/85 text-[10px] font-bold text-stone-500 border border-stone-200/70">
+                          #{String(idx + 1).padStart(2, '0')}
+                        </span>
                       </div>
-                      <span className="text-xs font-black text-stone-300">
-                        #{idx + 1}
-                      </span>
+                    )}
+
+                    {/* Foreground Typography (no icon box) */}
+                    <div className="px-5 pt-4 space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-base sm:text-[17px] font-bold text-stone-900 group-hover:text-emerald-900 transition-colors leading-snug">
+                          {getBilingual(dept.name)}
+                        </h3>
+                        {!deptImage && (
+                          <span className="text-xs font-black text-stone-300 shrink-0">
+                            #{idx + 1}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-xs sm:text-[13px] text-stone-600 leading-relaxed">
+                        {getBilingual(dept.mandate)}
+                      </p>
                     </div>
-
-                    <h3 className="text-base sm:text-lg font-bold text-stone-900 group-hover:text-emerald-800 transition-colors leading-snug">
-                      {getBilingual(dept.name)}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                      {getBilingual(dept.mandate)}
-                    </p>
                   </div>
 
-                  <div className="pt-4 border-t border-stone-100 mt-4 flex items-center justify-between text-xs font-semibold text-emerald-800">
-                    <span>{isEngg ? 'B.Tech. / M.Tech. / Ph.D.' : 'B.Sc. / M.Sc. / Ph.D.'}</span>
-                    <span className="text-stone-400 font-normal">Active Department</span>
+                  <div className="mx-5 pt-3.5 pb-4 border-t border-stone-100 mt-4 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-stone-500">
+                      {isEngg ? 'B.Tech. / M.Tech. / Ph.D.' : 'B.Sc. / M.Sc. / Ph.D.'}
+                    </span>
+                    {deptSyllabus ? (
+                      <a
+                        href={deptSyllabus.file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-bold text-emerald-800 hover:text-emerald-950 hover:underline no-print"
+                      >
+                        <FileDown className="w-3.5 h-3.5" />
+                        <span>{language === 'mr' ? 'अभ्यासक्रम PDF' : 'Syllabus PDF'}</span>
+                      </a>
+                    ) : (
+                      <span className="text-stone-400 font-normal">Active Department</span>
+                    )}
                   </div>
                 </div>
               );

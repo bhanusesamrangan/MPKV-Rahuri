@@ -472,7 +472,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "en": "Official institutional portal section of Dr. Annasaheb Shinde Government College of Agricultural Engineering & Technology, Rahuri, under Education category.",
       "mr": "महात्मा फुले कृषि विद्यापीठाचे डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी अधिकृत माहिती पृष्ठ."
     },
-    "href": "/dr-as-caet-rahuri",
+    "href": "https://ascaet.ac.in/",
+    "external": true,
     "category": "academics",
     "categoryLabel": {
       "en": "Academics & Colleges",
@@ -2444,6 +2445,39 @@ export const SEARCH_INDEX: SearchItem[] = [
       "overview & profile",
       "organizational profile",
       "संस्थात्मक संरचना"
+    ]
+  },
+  {
+    "id": "page_research-directorate",
+    "title": {
+      "en": "Directorate of Research — Officers & Faculty",
+      "mr": "संशोधन संचालनालय — अधिकारी व तज्ज्ञ वृंद"
+    },
+    "subtitle": {
+      "en": "Overview & Profile • MPKV Rahuri",
+      "mr": "संशोधन संचालनालय • मफुकृवि राहुरी"
+    },
+    "description": {
+      "en": "Official directory of Associate Directors, Deputy Directors of Research, and Research Editor at Directorate of Research, MPKV Rahuri.",
+      "mr": "महात्मा फुले कृषि विद्यापीठाच्या संशोधन संचालनालयातील सहयोगी संचालक, उप संशोधन संचालक व संशोधन संपादक यांचा अधिकृत संपर्क कक्ष."
+    },
+    "href": "/research/directorate",
+    "category": "research",
+    "categoryLabel": {
+      "en": "Research & Schemes",
+      "mr": "संशोधन व योजना"
+    },
+    "keywords": [
+      "directorate of research",
+      "dorfaculty",
+      "associate director of research",
+      "deputy director of research",
+      "research editor",
+      "dr balasaheb patil",
+      "dr jitendra dorge",
+      "dr bhaupatil gavit",
+      "dr sanjay todmal",
+      "संशोधन संचालनालय"
     ]
   },
   {

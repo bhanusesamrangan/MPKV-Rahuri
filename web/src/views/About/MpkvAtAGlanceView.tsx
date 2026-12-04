@@ -397,12 +397,12 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
       tag: 'Seed Technology'
     },
     {
-      year: '2016',
-      title: { en: 'National Award for Maximum Extant Notified Varieties (36 Varieties)', mr: 'सर्वाधिक अधिसूचित वाण नोंदणी राष्ट्रीय पुरस्कार (३६ पीक वाण)' },
+      year: '2026',
+      title: { en: 'National Award for Maximum Extant Notified Varieties (121 Varieties Registered)', mr: 'सर्वाधिक अधिसूचित वाण नोंदणी राष्ट्रीय विक्रम (१२१ पीक वाण नोंदणी)' },
       by: { en: 'PPV & FRA, New Delhi', mr: 'वनस्पती वाण व शेतकरी हक्क संरक्षण प्राधिकरण (PPV & FRA), नवी दिल्ली' },
       desc: {
-        en: 'First prize across all Indian agricultural universities for registering 36 indigenous notified crop varieties safeguarding farmers’ rights.',
-        mr: 'देशात सर्वाधिक ३६ अधिसूचित पीक वाणांची यशस्वी नोंदणी करून शेतकरी हक्क संरक्षणात देशात प्रथम क्रमांक.'
+        en: 'All-India record among State Agricultural Universities with 121 registered varieties with PPV & FRA (including 36 extant notified varieties in 2016 and 50 farmer varieties across 7 crops).',
+        mr: 'देशातील राज्य कृषी विद्यापीठांमध्ये सर्वाधिक १२१ पीक वाणांची पीपीव्ही व एफआरए अंतर्गत नोंदणी करून अखिल भारतीय राष्ट्रीय विक्रम प्रस्थापित (रौप्य महोत्सवी सन्मान २०२६).'
       },
       tag: 'Plant Variety Protection'
     },

@@ -286,9 +286,10 @@ export const FarmerServicesRibbon: React.FC<FarmerServicesRibbonProps> = ({ cale
       id: 'radio',
       title: language === 'mr' ? 'फुले कृषी वाहिनी ९०.८ FM' : 'Phule Krishi Vahini 90.8 FM',
       subtitle: language === 'mr' ? 'मध्यवर्ती स्टुडिओ व कार्यक्रम वेळापत्रक' : 'Community Radio studio & schedule',
-      image: '/media/images/farmer-cards/radio.jpg',
-      imageAlt: 'Phule Krishi Vahini 90.8 FM community radio broadcast studio at MPKV Rahuri campus',
-      imagePosition: 'object-[38%_35%]',
+      image: '/media/logos/phule_krishi_vahini_90_8_fm.png',
+      imageAlt: 'Phule Krishi Vahini 90.8 FM Community Radio Station official logo — MPKV Rahuri',
+      imagePosition: 'object-center',
+      isLogo: true,
       link: '/extension/communication-center',
       isExternal: false,
       styles: {
@@ -447,11 +448,21 @@ export const FarmerServicesRibbon: React.FC<FarmerServicesRibbonProps> = ({ cale
                     className={`h-full rounded-2xl overflow-hidden ${tile.styles.cardBg} border ${tile.styles.border} transition-all duration-300 shadow-2xs hover:shadow-md flex items-stretch group cursor-pointer`}
                   >
                     {/* Flush Left Image Driven by Content Height */}
-                    <div className="relative w-24 sm:w-[100px] xl:w-[108px] min-h-[96px] shrink-0 overflow-hidden bg-stone-100">
+                    <div
+                      className={`relative w-24 sm:w-[100px] xl:w-[108px] min-h-[96px] shrink-0 overflow-hidden ${
+                        'isLogo' in tile && tile.isLogo
+                          ? 'bg-white border-r border-stone-100 flex items-center justify-center p-1.5'
+                          : 'bg-stone-100'
+                      }`}
+                    >
                       <img
                         src={tile.image}
                         alt={tile.imageAlt}
-                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className={
+                          'isLogo' in tile && tile.isLogo
+                            ? 'w-full h-full object-contain group-hover:scale-105 transition-transform duration-500'
+                            : 'absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500'
+                        }
                         loading="lazy"
                       />
                     </div>

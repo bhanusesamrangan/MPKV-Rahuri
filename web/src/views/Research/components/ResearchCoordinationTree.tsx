@@ -16,6 +16,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { DOR_FACULTY_PROFILES } from '@/data/researchDirectorateData';
 
 export const ResearchCoordinationTree: React.FC = () => {
   const { language } = useLanguage();
@@ -29,10 +30,10 @@ export const ResearchCoordinationTree: React.FC = () => {
       titleMr: '१. सहयोगी संशोधन संचालक (मुख्यालय, राहुरी)',
       color: 'bg-yellow-50 border-yellow-300 text-slate-800',
       badgeColor: 'bg-yellow-100 text-amber-900 border-yellow-300',
-      officerEn: 'Dy. Director of Res. - 03',
-      officerMr: 'उपसंचालक संशोधन - ०३',
-      detailsEn: 'Economics, Animal Science, Agricultural Engineering, Research Editor',
-      detailsMr: 'कृषी अर्थशास्त्र, पशुविज्ञान, कृषी अभियांत्रिकी, संशोधन संपादक'
+      officerEn: 'ADR, Dy. Directors & Editor',
+      officerMr: 'सहयोगी, उपसंचालक व संपादक',
+      detailsEn: 'Directorate HQ Officers: Associate Director, Deputy Directors II–IV & Research Editor',
+      detailsMr: 'संशोधन संचालनालय मुख्यालय अधिकारी: सहयोगी संचालक, उप संशोधन संचालक २–४ व संशोधन संपादक'
     },
     {
       id: 'ghat',
@@ -191,6 +192,49 @@ export const ResearchCoordinationTree: React.FC = () => {
                   <p className="text-[11px] sm:text-xs text-stone-700 mt-1.5 font-medium leading-relaxed">
                     {language === 'mr' ? zone.detailsMr : zone.detailsEn}
                   </p>
+
+                  {zone.id === 'hq' && (
+                    <div className="mt-3 pt-2.5 border-t border-amber-200/80 space-y-2">
+                      <div className="grid grid-cols-1 gap-1.5">
+                        {DOR_FACULTY_PROFILES.map((officer) => (
+                          <div
+                            key={officer.id}
+                            className="flex items-center gap-2.5 p-2 rounded-xl bg-white/95 border border-amber-200/90 shadow-2xs"
+                          >
+                            <img
+                              src={officer.photo}
+                              alt={language === 'mr' ? officer.name.mr : officer.name.en}
+                              className="w-8 h-8 rounded-full object-cover object-top border border-amber-300 shrink-0 bg-stone-100"
+                              onError={(e) => {
+                                (e.target as HTMLElement).style.display = 'none';
+                              }}
+                            />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-[11px] font-bold text-slate-900 truncate">
+                                {language === 'mr' ? officer.name.mr : officer.name.en}
+                              </div>
+                              <div className="text-[10px] font-semibold text-amber-900 truncate">
+                                {language === 'mr' ? officer.designation.mr : officer.designation.en}
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-semibold text-stone-600 shrink-0 hidden sm:inline">
+                              {officer.mobile}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                      <Link
+                        href="/research/directorate"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 hover:text-emerald-950 hover:underline"
+                      >
+                        <span>
+                          {language === 'mr'
+                            ? 'संपूर्ण संशोधन संचालनालय अधिकारी कक्ष पहा →'
+                            : 'Open Full Directorate Roster →'}
+                        </span>
+                      </Link>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
