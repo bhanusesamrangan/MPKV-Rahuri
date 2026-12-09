@@ -110,13 +110,13 @@ export const AchievementsNirfSection: React.FC = () => {
         mr: 'दर्जेदार कृषि शिक्षण, आधुनिक प्रयोगशाळा, राष्ट्रीय मानकांनुसार अभ्यासक्रम व संशोधन कार्यासाठी आयसीएआर कडून "अ" श्रेणी सन्मान.'
       },
       details: {
-        en: 'The National Agricultural Education Accreditation Board (NAEAB) of the Indian Council of Agricultural Research, New Delhi, awarded MPKV Rahuri Grade "A" accreditation (score 3.12/4.0) following an extensive institutional inspection. This certification affirms exemplary faculty caliber, state-of-the-art laboratory infrastructure, smart classroom facilities, and robust student placement credentials.',
-        mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR), नवी दिल्लीच्या राष्ट्रीय कृषि शिक्षण मान्यता मंडळाने विद्यापीठासह ६ घटक महाविद्यालये, प्रगत पदव्युत्तर संस्था (PGI) आणि संशोधन केंद्रांची सखोल तपासणी करून ३.१२/४.० गुणांसह "अ" श्रेणी प्रदान केली आहे. यामुळे विद्यापीठातील पदव्यांना राष्ट्रीय व आंतरराष्ट्रीय स्तरावर सर्वोच्च अधिमान्यता प्राप्त झाली आहे.'
+        en: 'The National Agricultural Education Accreditation Board (NAEAB) of ICAR, New Delhi (37th meeting, 26 September 2024; Notification F. No. 1/9/2024/EQAR/Edn.Accre. dated 16 October 2024) granted MPKV Rahuri and 6 constituent colleges Grade "A" accreditation with an overall score of 3.12 / 4.00 for five years (01/04/2023 to 31/03/2028).',
+        mr: 'भारतीय कृषि अनुसंधान परिषद (ICAR), नवी दिल्लीच्या राष्ट्रीय कृषि शिक्षण अधिस्वीकृती मंडळाने (NAEAB अधिसूचना क्र. F. No. 1/9/2024/EQAR/Edn.Accre., दि. १६ ऑक्टोबर २०२४) विद्यापीठासह ६ घटक महाविद्यालयांना ०१/०४/२०२३ ते ३१/०३/२०२८ या पाच वर्षांच्या कालावधीसाठी ३.१२ / ४.०० गुणांसह "अ" श्रेणी अधिस्वीकृती प्रदान केली आहे.'
       },
       highlights: [
         {
-          en: 'Accredits 6 constituent colleges along with university with 3.12/4.0 score.',
-          mr: 'विद्यापीठासह ६ घटक महाविद्यालये ३.१२/४.० गुणांसह प्रमाणित.'
+          en: 'Accredits 6 constituent colleges along with university with 3.12/4.0 score (01/04/2023 to 31/03/2028).',
+          mr: 'विद्यापीठासह ६ घटक महाविद्यालये ३.१२/४.० गुणांसह प्रमाणित (०१/०४/२०२३ ते ३१/०३/२०२८).'
         },
         {
           en: "Adheres to ICAR's Deans Committee/BSMA recommendations for modern agricultural curricula.",
@@ -127,6 +127,11 @@ export const AchievementsNirfSection: React.FC = () => {
           mr: 'विद्यार्थ्यांना राष्ट्रीय शिष्यवृत्ती, फेलोशिप व स्पर्धा परीक्षांमध्ये विशेष पात्रता सुनिश्चित.'
         }
       ],
+      pdfUrl: '/media/docs/icar_accreditation_notification.pdf',
+      pdfLabel: {
+        en: 'ICAR Grade "A" Accreditation Notification (PDF)',
+        mr: 'आयसीएआर "अ" श्रेणी अधिस्वीकृती अधिसूचना (PDF)'
+      },
       icon: ShieldCheck,
       styles: {
         yearBg: 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold',
