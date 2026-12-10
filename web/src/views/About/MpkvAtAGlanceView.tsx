@@ -182,8 +182,8 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
           mr: 'एआयसीटीई (AICTE) मान्यताप्राप्त डॉ. अण्णासाहेब शिंदे शासकीय कृषि अभियांत्रिकी व तंत्रज्ञान महाविद्यालय, राहुरी आणि शासकीय उद्यानविद्या महाविद्यालय, पुणे.'
         },
         {
-          en: '63 Affiliated Colleges governed academically across agriculture, engineering, food technology, biotechnology, and agri-business management.',
-          mr: 'कृषी, अभियांत्रिकी, अन्नतंत्रज्ञान, जैवतंत्रज्ञान व कृषी व्यवसाय व्यवस्थापनातील ६३ संलग्न महाविद्यालये.'
+          en: '64 Affiliated Colleges governed academically across agriculture, engineering, food technology, biotechnology, and agri-business management.',
+          mr: 'कृषी, अभियांत्रिकी, अन्नतंत्रज्ञान, जैवतंत्रज्ञान व कृषी व्यवसाय व्यवस्थापनातील ६४ संलग्न महाविद्यालये.'
         },
         {
           en: 'Combined Undergraduate Intake Capacity of 5,574 students across all faculties.',

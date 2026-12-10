@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   GraduationCap,
@@ -33,7 +33,14 @@ import fallbackDiplomaSchoolsData from '@/data/scraped/pages/education-diploma-s
 
 interface CoursesCurriculumViewProps {
   pageData: any;
-  subType?: 'diploma' | 'bachelors' | 'masters-doctoral' | 'diploma-schools' | 'certificate-courses';
+  subType?:
+    | 'diploma'
+    | 'bachelors'
+    | 'masters-doctoral'
+    | 'diploma-schools'
+    | 'agricultural-technical-schools'
+    | 'agricultural-polytechnics'
+    | 'certificate-courses';
 }
 
 export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pageData, subType = 'bachelors' }) => {
@@ -42,6 +49,11 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
   const [schoolCategory, setSchoolCategory] = useState<'all' | 'constituent-schools' | 'affiliated-schools' | 'constituent-poly' | 'affiliated-poly'>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [schoolViewMode, setSchoolViewMode] = useState<'table' | 'grid'>('table');
+
+  useEffect(() => {
+    setSchoolSearch('');
+    setSchoolCategory('all');
+  }, [subType]);
 
   const breadcrumbItems = pageData?.breadcrumb || [
     { title: { en: 'Education', mr: 'शिक्षण' }, href: '/education/at-a-glance' },
@@ -63,18 +75,20 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
   const isBachelors = subType === 'bachelors' || (pageData?.degrees && subType !== 'masters-doctoral');
   const isDiploma = subType === 'diploma';
   const isMastersDoctoral = subType === 'masters-doctoral';
-  const isDiplomaSchools = subType === 'diploma-schools';
+  const isTechSchools = subType === 'agricultural-technical-schools' || subType === 'diploma-schools';
+  const isPolytechnics = subType === 'agricultural-polytechnics';
+  const isInstitutionDirectory = isTechSchools || isPolytechnics;
   const isCertificate = subType === 'certificate-courses';
 
   // 1. Unique Hero theme mapping
   const heroTheme: HeroTheme =
-    subType === 'diploma'
+    subType === 'diploma' || isPolytechnics
       ? 'diploma'
       : subType === 'bachelors'
       ? 'bachelors'
       : subType === 'masters-doctoral'
       ? 'masters'
-      : subType === 'diploma-schools'
+      : isTechSchools
       ? 'schools'
       : 'certificate';
 
@@ -94,15 +108,21 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
         ]
       : subType === 'diploma'
       ? [
-          { label: language === 'mr' ? '२ व ३ वर्षे मुदतीचे अभ्यासक्रम' : '2 & 3 Year Diplomas' },
-          { label: language === 'mr' ? '८२ तंत्र विद्यालये व तंत्रनिकेतने' : '82 Approved Schools' },
-          { label: language === 'mr' ? '४,५६० वार्षिक प्रवेश क्षमता' : '4,560 Annual Capacity' }
+          { label: language === 'mr' ? '२ वर्षे (कृषि तंत्र) व ३ वर्षे (तंत्रनिकेतन)' : '2-Yr Tech Schools & 3-Yr Polytechnics' },
+          { label: language === 'mr' ? 'मराठी व इंग्रजी माध्यम अभ्यासक्रम' : 'Marathi & English Medium Curricula' },
+          { label: language === 'mr' ? 'पात्रता: १० वी (एसएससी) उत्तीर्ण' : 'Eligibility: 10th (SSC) Passed' }
         ]
-      : subType === 'diploma-schools'
+      : isTechSchools
       ? [
-          { label: language === 'mr' ? '९ घटक व ५७ संलग्न तंत्र विद्यालये' : '66 Agri. Tech. Schools (9 Const. + 57 Affil.)' },
-          { label: language === 'mr' ? '१ घटक व २१ संलग्न तंत्रनिकेतने' : '22 Agri. Polytechnics (1 Const. + 21 Affil.)' },
-          { label: language === 'mr' ? 'वार्षिक प्रवेश क्षमता: ५,०४० जागा' : 'Annual Intake: 5,040 Seats' }
+          { label: language === 'mr' ? '९ घटक व ५७ संलग्न तंत्र विद्यालये' : '66 Tech Schools (9 Const. + 57 Affil.)' },
+          { label: language === 'mr' ? '२ वर्षे मराठी माध्यम पदविका' : '2-Year Marathi Medium Diploma' },
+          { label: language === 'mr' ? 'पात्रता: १० वी (एसएससी) उत्तीर्ण' : 'Eligibility: 10th (SSC) Passed' }
+        ]
+      : isPolytechnics
+      ? [
+          { label: language === 'mr' ? '१ घटक व २१ संलग्न तंत्रनिकेतने' : '22 Polytechnics (1 Const. + 21 Affil.)' },
+          { label: language === 'mr' ? '३ वर्षे इंग्रजी माध्यम पदविका' : '3-Year English Medium Diploma' },
+          { label: language === 'mr' ? 'पात्रता: १० वी (इंग्रजीसह) उत्तीर्ण' : 'Eligibility: 10th (SSC) with English' }
         ]
       : [
           { label: language === 'mr' ? 'माळी प्रशिक्षण प्रमाणपत्र वर्ग' : 'Mali (Gardener) Training' },
@@ -147,38 +167,41 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
     'Agril. Engineering': 'bg-sky-50 text-sky-800 border-sky-200',
   };
 
-  // Complete Agricultural Technical Schools & Polytechnics from live EduDiplomaSchool
-  const diplomaSchoolsSource: any = pageData?.affiliatedSchools?.length ? pageData : fallbackDiplomaSchoolsData;
-  const schoolGroups = [
-    {
-      id: 'constituent-schools' as const,
-      title: { en: 'Constituent Agricultural Technical Schools', mr: 'घटक कृषि तंत्र विद्यालये' },
-      badge: { en: 'Constituent Tech School', mr: 'घटक विद्यालय' },
-      accent: 'bg-amber-50 text-amber-900 border-amber-200',
-      rows: (diplomaSchoolsSource?.constituentSchools || []) as any[],
-    },
-    {
-      id: 'affiliated-schools' as const,
-      title: { en: 'Affiliated Agricultural Technical Schools', mr: 'संलग्न कृषि तंत्र विद्यालये' },
-      badge: { en: 'Affiliated Tech School', mr: 'संलग्न विद्यालय' },
-      accent: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-      rows: (diplomaSchoolsSource?.affiliatedSchools || []) as any[],
-    },
-    {
-      id: 'constituent-poly' as const,
-      title: { en: 'Constituent Agricultural Polytechnic', mr: 'घटक कृषि तंत्रनिकेतन' },
-      badge: { en: 'Constituent Polytechnic', mr: 'घटक तंत्रनिकेतन' },
-      accent: 'bg-sky-50 text-sky-900 border-sky-200',
-      rows: (diplomaSchoolsSource?.constituentPolytechnics || []) as any[],
-    },
-    {
-      id: 'affiliated-poly' as const,
-      title: { en: 'Affiliated Agricultural Polytechnics', mr: 'संलग्न कृषि तंत्रनिकेतने' },
-      badge: { en: 'Affiliated Polytechnic', mr: 'संलग्न तंत्रनिकेतन' },
-      accent: 'bg-teal-50 text-teal-900 border-teal-200',
-      rows: (diplomaSchoolsSource?.affiliatedPolytechnics || []) as any[],
-    },
-  ];
+  // Strict split: Technical Schools page ONLY shows Schools; Polytechnics page ONLY shows Polytechnics
+  const diplomaSchoolsSource: any = fallbackDiplomaSchoolsData;
+  const schoolGroups = isPolytechnics
+    ? [
+        {
+          id: 'constituent-poly' as const,
+          title: { en: 'Constituent Agricultural Polytechnic', mr: 'घटक कृषि तंत्रनिकेतन' },
+          badge: { en: 'Constituent Polytechnic', mr: 'घटक तंत्रनिकेतन' },
+          accent: 'bg-sky-50 text-sky-900 border-sky-200',
+          rows: ((pageData?.constituentPolytechnics?.length ? pageData.constituentPolytechnics : diplomaSchoolsSource?.constituentPolytechnics) || []) as any[],
+        },
+        {
+          id: 'affiliated-poly' as const,
+          title: { en: 'Affiliated Agricultural Polytechnics', mr: 'संलग्न कृषि तंत्रनिकेतने' },
+          badge: { en: 'Affiliated Polytechnic', mr: 'संलग्न तंत्रनिकेतन' },
+          accent: 'bg-teal-50 text-teal-900 border-teal-200',
+          rows: ((pageData?.affiliatedPolytechnics?.length ? pageData.affiliatedPolytechnics : diplomaSchoolsSource?.affiliatedPolytechnics) || []) as any[],
+        },
+      ]
+    : [
+        {
+          id: 'constituent-schools' as const,
+          title: { en: 'Constituent Agricultural Technical Schools', mr: 'घटक कृषि तंत्र विद्यालये' },
+          badge: { en: 'Constituent Tech School', mr: 'घटक विद्यालय' },
+          accent: 'bg-amber-50 text-amber-900 border-amber-200',
+          rows: ((pageData?.constituentSchools?.length ? pageData.constituentSchools : diplomaSchoolsSource?.constituentSchools) || []) as any[],
+        },
+        {
+          id: 'affiliated-schools' as const,
+          title: { en: 'Affiliated Agricultural Technical Schools', mr: 'संलग्न कृषि तंत्र विद्यालये' },
+          badge: { en: 'Affiliated Tech School', mr: 'संलग्न विद्यालय' },
+          accent: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+          rows: ((pageData?.affiliatedSchools?.length ? pageData.affiliatedSchools : diplomaSchoolsSource?.affiliatedSchools) || []) as any[],
+        },
+      ];
 
   const totalDiplomaSchoolsCount = schoolGroups.reduce((acc, g) => acc + g.rows.length, 0);
 
@@ -401,11 +424,13 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                   <span>{language === 'mr' ? 'कनिष्ठ कृषि शिक्षण' : 'Lower Agricultural Education'}</span>
                 </div>
                 <h2 id="diploma-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
-                  {language === 'mr' ? 'पदविका अभ्यासक्रम व प्रवेश माहिती' : 'Agricultural Diploma Programmes'}
+                  {language === 'mr'
+                    ? 'पदविका (कृषि तंत्र विद्यालये / कृषि तंत्रनिकेतने)'
+                    : 'Diploma (Agril. Tech. Schools/Agril. Polytechnics)'}
                 </h2>
               </div>
               <button
-                onClick={() => printElement('diploma-courses-printable', language === 'mr' ? 'मफुकृवि पदविका अभ्यासक्रम तपशील' : 'MPKV Agricultural Diploma Programmes')}
+                onClick={() => printElement('diploma-courses-printable', language === 'mr' ? 'मफुकृवि पदविका अभ्यासक्रम तपशील' : 'MPKV Diploma (Agril. Tech. Schools/Agril. Polytechnics)')}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 hover:text-stone-900 font-semibold text-xs border border-stone-200 transition-colors shadow-2xs cursor-pointer shrink-0 self-start sm:self-auto no-print"
                 title={language === 'mr' ? 'पदविका तपशील प्रिंट करा' : 'Print Diploma Details'}
               >
@@ -416,23 +441,33 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
 
             <div id="diploma-courses-printable">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+              <div
+                id="agricultural-technical-schools"
+                className="scroll-mt-28 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-lime-50 text-lime-900 border border-lime-200">
-                      {language === 'mr' ? 'मराठी माध्यम' : 'Marathi Medium'}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-900 border border-emerald-200">
+                      {language === 'mr' ? 'कृषि तंत्र विद्यालये' : 'Agricultural Technical Schools'}
                     </span>
-                    <span className="text-xs font-bold text-emerald-800">
-                      {language === 'mr' ? '२ वर्षे (४ सत्रावधी)' : '2 Years (4 Semesters)'}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-lime-50 text-lime-900 border border-lime-200">
+                        {language === 'mr' ? 'मराठी माध्यम' : 'Marathi Medium'}
+                      </span>
+                      <span className="text-xs font-bold text-emerald-800">
+                        {language === 'mr' ? '२ वर्षे (४ सत्रावधी)' : '2 Years (4 Semesters)'}
+                      </span>
+                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-stone-900">
-                    {language === 'mr' ? 'कृषि तंत्रज्ञान पदविका' : 'Diploma in Agricultural Technology'}
+                    {language === 'mr'
+                      ? 'कृषि तंत्र विद्यालये — कृषि तंत्रज्ञान पदविका'
+                      : 'Agricultural Technical Schools — Diploma in Agricultural Technology'}
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                     {language === 'mr'
-                      ? '१० घटक व ७२ विनाअनुदानित कृषि तंत्र विद्यालयांतून चालविला जाणारा लोकप्रिय अभ्यासक्रम. पिके, कीड नियंत्रण, सेंद्रिय खते व फलोत्पादनाचे प्रत्यक्ष प्रात्यक्षिक शिक्षण.'
-                      : 'Conducted across 10 constituent and 72 non-grant Agricultural Technology Schools with intensive practical training on crop production, plant protection, and farm tools.'}
+                      ? '९ घटक व ५७ विनाअनुदानित कृषि तंत्र विद्यालयांतून चालविला जाणारा लोकप्रिय अभ्यासक्रम. पिके, कीड नियंत्रण, सेंद्रिय खते व फलोत्पादनाचे प्रत्यक्ष प्रात्यक्षिक शिक्षण.'
+                      : 'Conducted across Constituent and Affiliated Agricultural Technical Schools with intensive practical training on crop production, plant protection, and farm tools.'}
                   </p>
                 </div>
                 <div className="space-y-3 pt-5 border-t border-stone-100 mt-5">
@@ -440,35 +475,54 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                     <span className="text-stone-500">{language === 'mr' ? 'पात्रता निकष:' : 'Eligibility Criteria:'}</span>
                     <span className="font-bold text-stone-900">{language === 'mr' ? '१० वी (एसएससी) उत्तीर्ण' : '10th (SSC) Passed'}</span>
                   </div>
-                  <a
-                    href="https://mpkv.ac.in/StaticPdf/Diploma%20Course%20Curriculum.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs"
-                  >
-                    <FileDown className="w-4 h-4" />
-                    <span>{language === 'mr' ? 'अभ्यासक्रम डाउनलोड करा (PDF)' : 'Download Course Syllabus (PDF)'}</span>
-                  </a>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href="https://mpkv.ac.in/StaticPdf/Diploma%20Course%20Curriculum.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs"
+                    >
+                      <FileDown className="w-4 h-4 shrink-0" />
+                      <span>{language === 'mr' ? 'अभ्यासक्रम (PDF)' : 'Course Syllabus (PDF)'}</span>
+                    </a>
+                    <Link
+                      href="/education/agricultural-technical-schools"
+                      className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 font-bold text-xs transition-colors"
+                    >
+                      <span>{language === 'mr' ? 'कृषि तंत्र विद्यालये यादी' : 'Technical Schools Directory'}</span>
+                      <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                  </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+              <div
+                id="agricultural-polytechnics"
+                className="scroll-mt-28 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                      {language === 'mr' ? 'इंग्रजी माध्यम' : 'English Medium'}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200">
+                      {language === 'mr' ? 'कृषि तंत्रनिकेतने' : 'Agricultural Polytechnics'}
                     </span>
-                    <span className="text-xs font-bold text-emerald-800">
-                      {language === 'mr' ? '३ वर्षे (६ सत्रावधी)' : '3 Years (6 Semesters)'}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
+                        {language === 'mr' ? 'इंग्रजी माध्यम' : 'English Medium'}
+                      </span>
+                      <span className="text-xs font-bold text-emerald-800">
+                        {language === 'mr' ? '३ वर्षे (६ सत्रावधी)' : '3 Years (6 Semesters)'}
+                      </span>
+                    </div>
                   </div>
                   <h3 className="text-xl font-bold text-stone-900">
-                    {language === 'mr' ? 'कृषि तंत्रनिकेतन पदविका' : 'Diploma in Agricultural Polytechnic'}
+                    {language === 'mr'
+                      ? 'कृषि तंत्रनिकेतने — कृषि तंत्रनिकेतन पदविका'
+                      : 'Agricultural Polytechnics — Diploma in Agricultural Polytechnic'}
                   </h3>
                   <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                     {language === 'mr'
-                      ? 'काष्टी (मालेगाव) येथील घटक तंत्रनिकेतन व २१ विनाअनुदानित तंत्रनिकेतनांतून चालविला जाणारा ३ वर्षांचा प्रगत इंग्रजी माध्यम अभ्यासक्रम. कृषोद्योगातील तंत्रकुशल पदांसाठी सुसज्ज करणारा.'
-                      : 'Advanced three-year polytechnic course with English medium instruction conducted at Kashti and 21 unaided polytechnics preparing students for technical positions in agro-industries.'}
+                      ? 'काष्टी (मालेगाव) येथील घटक तंत्रनिकेतन व २१ विनाअनुदानित कृषि तंत्रनिकेतनांतून चालविला जाणारा ३ वर्षांचा प्रगत इंग्रजी माध्यम अभ्यासक्रम. कृषोद्योगातील तंत्रकुशल पदांसाठी सुसज्ज करणारा.'
+                      : 'Advanced three-year polytechnic course with English medium instruction conducted at Constituent and Affiliated Agricultural Polytechnics preparing students for technical positions in agro-industries.'}
                   </p>
                 </div>
                 <div className="space-y-3 pt-5 border-t border-stone-100 mt-5">
@@ -476,32 +530,50 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                     <span className="text-stone-500">{language === 'mr' ? 'पात्रता निकष:' : 'Eligibility Criteria:'}</span>
                     <span className="font-bold text-stone-900">{language === 'mr' ? '१० वी (एसएससी) उत्तीर्ण इंग्रजीसह' : '10th (SSC) with English'}</span>
                   </div>
-                  <a
-                    href="https://mpkv.ac.in/StaticPdf/Agriculture%20Polytechic.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-amber-800 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs"
-                  >
-                    <FileDown className="w-4 h-4" />
-                    <span>{language === 'mr' ? 'तंत्रनिकेतन अभ्यासक्रम (PDF)' : 'Download Polytechnic Syllabus (PDF)'}</span>
-                  </a>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href="https://mpkv.ac.in/StaticPdf/Agriculture%20Polytechic.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-amber-800 hover:bg-amber-700 text-white font-bold text-xs transition-colors shadow-xs"
+                    >
+                      <FileDown className="w-4 h-4 shrink-0" />
+                      <span>{language === 'mr' ? 'तंत्रनिकेतन अभ्यासक्रम (PDF)' : 'Polytechnic Syllabus (PDF)'}</span>
+                    </a>
+                    <Link
+                      href="/education/agricultural-polytechnics"
+                      className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 font-bold text-xs transition-colors"
+                    >
+                      <span>{language === 'mr' ? 'कृषि तंत्रनिकेतने यादी' : 'Polytechnics Directory'}</span>
+                      <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-lime-50 border border-lime-200 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-lime-50 border border-lime-200 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs sm:text-sm font-semibold text-lime-950">
                 {language === 'mr'
-                  ? 'विद्यापीठाच्या १० घटक व ७२ विनाअनुदानित तंत्र विद्यालयांची संपूर्ण माहिती व पत्ते पहा.'
-                  : 'View directory of 10 constituent and 72 non-grant Agricultural Technology Schools.'}
+                  ? 'विद्यापीठाच्या १० घटक व ७२ विनाअनुदानित कृषि तंत्र विद्यालये तसेच १ घटक व २१ विनाअनुदानित कृषि तंत्रनिकेतनांची संपूर्ण माहिती व पत्ते पहा.'
+                  : 'View directory of 10 constituent and 72 non-grant Agricultural Technology Schools, 1 constituent and 21 non-grant Agricultural Polytechnics.'}
               </span>
-              <Link
-                href="/education/diploma-schools"
-                className="text-xs sm:text-sm font-bold text-emerald-800 hover:underline flex items-center gap-1"
-              >
-                <span>{language === 'mr' ? 'तंत्र विद्यालये तपशील →' : 'Tech Schools Directory →'}</span>
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/education/agricultural-technical-schools"
+                  className="text-xs sm:text-sm font-bold text-emerald-800 hover:underline flex items-center gap-1"
+                >
+                  <span>{language === 'mr' ? 'कृषि तंत्र विद्यालये →' : 'Agricultural Technical Schools →'}</span>
+                </Link>
+                <span className="text-lime-300">|</span>
+                <Link
+                  href="/education/agricultural-polytechnics"
+                  className="text-xs sm:text-sm font-bold text-amber-900 hover:underline flex items-center gap-1"
+                >
+                  <span>{language === 'mr' ? 'कृषि तंत्रनिकेतने →' : 'Agricultural Polytechnics →'}</span>
+                </Link>
+              </div>
             </div>
           </section>
         )}
@@ -680,37 +752,105 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
           </section>
         )}
 
-        {/* === CASE D: DIPLOMA SCHOOLS & POLYTECHNICS === */}
-        {isDiplomaSchools && (
+        {/* === CASE D: DEDICATED PAGE FOR TECHNICAL SCHOOLS OR POLYTECHNICS (SEPARATE, NEVER MIXED) === */}
+        {isInstitutionDirectory && (
           <section aria-labelledby="schools-heading" className="space-y-8">
-            <div className="border-b border-stone-200 pb-4">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 tracking-wider uppercase mb-1">
-                <School className="w-3.5 h-3.5 text-amber-600" />
-                <span>
-                  {language === 'mr'
-                    ? `${totalDiplomaSchoolsCount} कृषि तंत्र विद्यालये व तंत्रनिकेतने`
-                    : `${totalDiplomaSchoolsCount} Agricultural Technical Schools & Polytechnics`}
-                </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 tracking-wider uppercase mb-1">
+                  <School className="w-3.5 h-3.5 text-amber-600" />
+                  <span>
+                    {isPolytechnics
+                      ? language === 'mr'
+                        ? `${totalDiplomaSchoolsCount} कृषि तंत्रनिकेतने (३ वर्षे इंग्रजी माध्यम)`
+                        : `${totalDiplomaSchoolsCount} Agricultural Polytechnics (3-Year English Medium)`
+                      : language === 'mr'
+                      ? `${totalDiplomaSchoolsCount} कृषि तंत्र विद्यालये (२ वर्षे मराठी माध्यम)`
+                      : `${totalDiplomaSchoolsCount} Agricultural Technical Schools (2-Year Marathi Medium)`}
+                  </span>
+                </div>
+                <h2 id="schools-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
+                  {isPolytechnics
+                    ? language === 'mr'
+                      ? 'कृषि तंत्रनिकेतने अधिकृत यादी व अभ्यासक्रम'
+                      : 'Agricultural Polytechnics Directory & Curriculum'
+                    : language === 'mr'
+                    ? 'कृषि तंत्र विद्यालये अधिकृत यादी व अभ्यासक्रम'
+                    : 'Agricultural Technical Schools Directory & Curriculum'}
+                </h2>
               </div>
-              <h2 id="schools-heading" className="text-2xl sm:text-3xl font-extrabold text-stone-900">
-                {language === 'mr'
-                  ? 'कृषि तंत्र विद्यालये व तंत्रनिकेतने यादी'
-                  : 'Agricultural Technical Schools & Polytechnics Directory'}
-              </h2>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={
+                    isPolytechnics
+                      ? 'https://mpkv.ac.in/StaticPdf/Agriculture%20Polytechic.pdf'
+                      : 'https://mpkv.ac.in/StaticPdf/Diploma%20Course%20Curriculum.pdf'
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>
+                    {isPolytechnics
+                      ? language === 'mr'
+                        ? 'तंत्रनिकेतन अभ्यासक्रम (PDF)'
+                        : 'Polytechnic Syllabus (PDF)'
+                      : language === 'mr'
+                      ? 'पदविका अभ्यासक्रम (PDF)'
+                      : 'Course Curriculum (PDF)'}
+                  </span>
+                </a>
+                <Link
+                  href={
+                    isPolytechnics
+                      ? '/education/agricultural-technical-schools'
+                      : '/education/agricultural-polytechnics'
+                  }
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs border border-stone-200 transition-colors"
+                >
+                  <span>
+                    {isPolytechnics
+                      ? language === 'mr'
+                        ? 'कृषि तंत्र विद्यालये पहा →'
+                        : 'View Technical Schools →'
+                      : language === 'mr'
+                      ? 'कृषि तंत्रनिकेतने पहा →'
+                      : 'View Polytechnics →'}
+                  </span>
+                </Link>
+              </div>
             </div>
 
-            {/* Official Mandate Note from https://mpkv.ac.in/Education/EduDiplomaSchool */}
+            {/* Dedicated Program Overview Card (no mixing) */}
             <div className="bg-amber-50/60 rounded-2xl border border-amber-200 p-6 sm:p-8 space-y-3">
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-stone-950">
-                {language === 'mr' ? 'ऐतिहासिक पार्श्वभूमी व उद्दिष्ट' : 'Mandate & Curriculum Overview'}
+                {isPolytechnics
+                  ? language === 'mr'
+                    ? '३ वर्षे (६ सत्रावधी) • इंग्रजी माध्यम'
+                    : '3 Years (6 Semesters) • English Medium'
+                  : language === 'mr'
+                  ? '२ वर्षे (४ सत्रावधी) • मराठी माध्यम'
+                  : '2 Years (4 Semesters) • Marathi Medium'}
               </span>
               <h3 className="text-base sm:text-lg font-bold text-stone-900">
-                {language === 'mr' ? 'महाराष्ट्रातील कृषि तंत्रज्ञान शिक्षणाची परंपरा' : 'Pioneering Agricultural Technical Education in Maharashtra'}
+                {isPolytechnics
+                  ? language === 'mr'
+                    ? 'कृषि तंत्रनिकेतन पदविका (Diploma in Agricultural Polytechnic)'
+                    : 'Diploma in Agricultural Polytechnic Programme'
+                  : language === 'mr'
+                  ? 'कृषि तंत्रज्ञान पदविका (Diploma in Agricultural Technology)'
+                  : 'Diploma in Agricultural Technology Programme'}
               </h3>
               <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                {language === 'mr'
-                  ? 'भारताच्या स्वातंत्र्यापूर्वी महाराष्ट्रात कृषि तंत्र शिक्षणाची सुरुवात झाली. सध्या विद्यापीठात ९ घटक आणि ५७ संलग्न कृषि तंत्र विद्यालये (प्रत्येकी ६० जागा) तसेच १ घटक आणि २१ संलग्न कृषि तंत्रनिकेतने कार्यरत असून त्यांची एकूण वार्षिक प्रवेश क्षमता ५,०४० विद्यार्थी आहे. बियाणे उत्पादन, सेंद्रिय शेती, कृषी प्रक्रिया व यंत्रे यांद्वारे ग्रामीण तरुणांना स्वयंरोजगार व कृषी उद्योजकतेसाठी सक्षम केले जाते.'
-                  : 'Agricultural technical education in Maharashtra began before independence to build skilled grass-root manpower. Currently, the University oversees 9 constituent and 57 affiliated Agricultural Technical Schools (66 total) along with 1 constituent and 21 affiliated Agricultural Polytechnics (22 total), with a combined annual intake of 5,040 students selected on district SSC merit lists.'}
+                {isPolytechnics
+                  ? language === 'mr'
+                    ? 'महात्मा फुले कृषि विद्यापीठाच्या कार्यक्षेत्रात १ घटक (काष्टी, मालेगाव) आणि २१ विनाअनुदानित कृषि तंत्रनिकेतने कार्यरत आहेत. इंग्रजी माध्यमातून ३ वर्षे (६ सत्रावधी) चालणाऱ्या या अभ्यासक्रमास १० वी (इंग्रजीसह) उत्तीर्ण विद्यार्थ्यांना प्रवेश दिला जातो व पुढे कृषी पदवी व कृषोद्योगातील तांत्रिक संधी उपलब्ध होतात.'
+                    : 'MPKV Rahuri administers 1 constituent Agricultural Polytechnic (Kashti, Malegaon) and 21 non-grant affiliated Agricultural Polytechnics. Offering a 3-year (6 semesters) English-medium Diploma in Agricultural Polytechnic for SSC (with English) graduates, it prepares skilled para-professionals for modern agro-industries and higher agricultural studies.'
+                  : language === 'mr'
+                  ? 'भारताच्या स्वातंत्र्यापूर्वी महाराष्ट्रात कृषि तंत्र शिक्षणाची सुरुवात झाली. सध्या विद्यापीठात ९ घटक आणि ५७ संलग्न कृषि तंत्र विद्यालये कार्यरत आहेत. २ वर्षे (४ सत्रावधी) मराठी माध्यमातील या अभ्यासक्रमाद्वारे बियाणे उत्पादन, सेंद्रिय शेती, फलोत्पादन, कृषी प्रक्रिया व यंत्रे यांद्वारे ग्रामीण तरुणांना स्वयंरोजगार व कृषी उद्योजकतेसाठी सक्षम केले जाते.'
+                  : 'Agricultural technical education in Maharashtra began before independence to build skilled grassroots manpower. Under MPKV Rahuri, 9 constituent and 57 affiliated Agricultural Technical Schools offer the 2-year (4 semesters) Marathi-medium Diploma in Agricultural Technology to SSC-passed students selected on district merit lists.'}
               </p>
             </div>
 
@@ -723,7 +863,15 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                     type="text"
                     value={schoolSearch}
                     onChange={(e) => setSchoolSearch(e.target.value)}
-                    placeholder={language === 'mr' ? 'विद्यालय, तालुका, जिल्हा, फोन किंवा ईमेल शोधा...' : 'Search school, polytechnic, town, phone, email...'}
+                    placeholder={
+                      isPolytechnics
+                        ? language === 'mr'
+                          ? 'तंत्रनिकेतन, तालुका, जिल्हा, फोन किंवा ईमेल शोधा...'
+                          : 'Search polytechnic, taluka, district, phone, email...'
+                        : language === 'mr'
+                        ? 'कृषि तंत्र विद्यालय, तालुका, जिल्हा, फोन किंवा ईमेल शोधा...'
+                        : 'Search technical school, taluka, district, phone, email...'
+                    }
                     className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500/30 bg-stone-50"
                   />
                 </div>
@@ -761,9 +909,20 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
 
                   <button
                     type="button"
-                    onClick={() => printElement('diploma-schools-printable', language === 'mr' ? 'मफुकृवि कृषि तंत्र विद्यालये व तंत्रनिकेतने यादी' : 'MPKV Agricultural Technical Schools & Polytechnics')}
+                    onClick={() =>
+                      printElement(
+                        'diploma-schools-printable',
+                        isPolytechnics
+                          ? language === 'mr'
+                            ? 'मफुकृवि कृषि तंत्रनिकेतने यादी'
+                            : 'MPKV Agricultural Polytechnics'
+                          : language === 'mr'
+                          ? 'मफुकृवि कृषि तंत्र विद्यालये यादी'
+                          : 'MPKV Agricultural Technical Schools'
+                      )
+                    }
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 hover:text-stone-900 font-semibold text-xs border border-stone-200 transition-colors shadow-2xs cursor-pointer no-print"
-                    title={language === 'mr' ? 'यादी प्रिंट करा' : 'Print Tech Schools'}
+                    title={language === 'mr' ? 'यादी प्रिंट करा' : 'Print Directory'}
                   >
                     <Printer className="w-3.5 h-3.5 text-stone-600" />
                     <span className="hidden sm:inline">{language === 'mr' ? 'प्रिंट' : 'Print'}</span>
@@ -801,7 +960,13 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                 <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center text-stone-500">
                   <School className="w-12 h-12 text-stone-300 mx-auto mb-3" />
                   <p className="text-base font-semibold">
-                    {language === 'mr' ? 'कोणतेही कृषि तंत्र विद्यालय सापडले नाही.' : 'No agricultural technical school or polytechnic matched your search.'}
+                    {isPolytechnics
+                      ? language === 'mr'
+                        ? 'कोणतेही कृषि तंत्रनिकेतन सापडले नाही.'
+                        : 'No agricultural polytechnic matched your search.'
+                      : language === 'mr'
+                      ? 'कोणतेही कृषि तंत्र विद्यालय सापडले नाही.'
+                      : 'No agricultural technical school matched your search.'}
                   </p>
                 </div>
               ) : schoolViewMode === 'table' ? (
@@ -823,7 +988,15 @@ export const CoursesCurriculumView: React.FC<CoursesCurriculumViewProps> = ({ pa
                           <thead className="bg-stone-100 text-stone-800 font-bold uppercase text-[11px] tracking-wider border-b border-stone-200">
                             <tr>
                               <th className="py-3 px-4 w-16 text-center">{language === 'mr' ? 'अ.क्र.' : 'Sr. No.'}</th>
-                              <th className="py-3 px-4">{language === 'mr' ? 'विद्यालय / तंत्रनिकेतनाचे नाव व पत्ता' : 'Name & Address'}</th>
+                              <th className="py-3 px-4">
+                                {isPolytechnics
+                                  ? language === 'mr'
+                                    ? 'कृषि तंत्रनिकेतनाचे नाव व पत्ता'
+                                    : 'Polytechnic Name & Address'
+                                  : language === 'mr'
+                                  ? 'कृषि तंत्र विद्यालयाचे नाव व पत्ता'
+                                  : 'School Name & Address'}
+                              </th>
                               <th className="py-3 px-4 text-center w-28">{language === 'mr' ? 'प्रवेश क्षमता' : 'Intake'}</th>
                               <th className="py-3 px-4">{language === 'mr' ? 'दूरध्वनी / मोबाईल' : 'Phone / Mobile No.'}</th>
                               <th className="py-3 px-4">{language === 'mr' ? 'ई-मेल' : 'E-mail'}</th>

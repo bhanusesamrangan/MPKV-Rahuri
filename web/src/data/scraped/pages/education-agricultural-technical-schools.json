@@ -1,0 +1,532 @@
+{
+  "slug": "education-agricultural-technical-schools",
+  "url": "https://mpkv.ac.in/Education/EduDiplomaSchool",
+  "route": "/education/agricultural-technical-schools",
+  "sourcePage": "Education/EduDiplomaSchool",
+  "title": {
+    "en": "Agricultural Technical Schools",
+    "mr": "कृषि तंत्र विद्यालये"
+  },
+  "menuId": "menu_education",
+  "parentMenu": {
+    "id": "menu_education",
+    "title": {
+      "en": "Education",
+      "mr": "शिक्षण"
+    }
+  },
+  "submenuGroup": {
+    "en": "Courses & Curricula",
+    "mr": "अभ्यासक्रम व पदव्या"
+  },
+  "breadcrumb": [
+    {
+      "title": {
+        "en": "Home",
+        "mr": "मुख्यपृष्ठ"
+      },
+      "href": "/"
+    },
+    {
+      "title": {
+        "en": "Education",
+        "mr": "शिक्षण"
+      },
+      "href": "/education/at-a-glance"
+    },
+    {
+      "title": {
+        "en": "Courses & Curricula",
+        "mr": "अभ्यासक्रम व पदव्या"
+      },
+      "href": "/education/diploma"
+    },
+    {
+      "title": {
+        "en": "Agricultural Technical Schools",
+        "mr": "कृषि तंत्र विद्यालये"
+      },
+      "href": "/education/agricultural-technical-schools"
+    }
+  ],
+  "hero": {
+    "title": {
+      "en": "Agricultural Technical Schools (ATS)",
+      "mr": "कृषि तंत्र विद्यालये (ATS)"
+    },
+    "subtitle": {
+      "en": "2-Year (4 Semesters) Marathi-medium Diploma in Agricultural Technology conducted across 9 constituent and 57 non-grant Agricultural Technical Schools.",
+      "mr": "9 घटक व 57 विनाअनुदानित कृषि तंत्र विद्यालयांतून चालविला जाणारा २ वर्षे मुदतीचा मराठी माध्यम कृषि तंत्रज्ञान पदविका अभ्यासक्रम."
+    },
+    "badge": {
+      "en": "9 Constituent | 57 Affiliated Schools | 2-Year Marathi Diploma",
+      "mr": "9 घटक | 57 संलग्न विद्यालये | २ वर्षे मराठी पदविका"
+    }
+  },
+  "constituentSchools": [
+    {
+      "sr": "1",
+      "name": "Agricultural Technical School, Puntamba, Tal. Rahata, Dist. Ahilyanagar- 423 107",
+      "intake": "60",
+      "phone": "(02423) 274224",
+      "email": "atspuntamba@gmail.com princagri.puntmba_mh@gov.in"
+    },
+    {
+      "sr": "2",
+      "name": "Agricultural Technical School, Manjari Farm, Tal. Haveli, Dist, Pune- 412 307",
+      "intake": "60",
+      "phone": "(020) 26996557",
+      "email": "atsmanjrifarm@gmail.com"
+    },
+    {
+      "sr": "3",
+      "name": "Agricultural Technical School, Borgaon, Tal. Borgaon, Dist. Satara- 416 419",
+      "intake": "60",
+      "phone": "(02162) 265227",
+      "email": "patsborgaon@yahoo.com"
+    },
+    {
+      "sr": "4",
+      "name": "Agricultural Technical School, Kasaba Bavada, Kolhapur, Tal. & Dist. Kolhapur- 416 006",
+      "intake": "60",
+      "phone": "(0231) 2601846",
+      "email": "psatskolhapur@gmail.com"
+    },
+    {
+      "sr": "5",
+      "name": "Agricultural Technical School, Kasabe Digraj, Tal. Miraj, Dist. Sangli- 416 305",
+      "intake": "60",
+      "phone": "(0233) 2427279",
+      "email": "atskdigraj1@gmail.com"
+    },
+    {
+      "sr": "6",
+      "name": "Agricultural Technical School, Solapur, Tal. & Dist. Solapur-413 002",
+      "intake": "60",
+      "phone": "(0217) 2373703",
+      "email": "atssolapur@yahoo.in"
+    },
+    {
+      "sr": "7",
+      "name": "Agricultural Technical School, Jalgaon, Tal. & Dist. Jalgaon-425 001",
+      "intake": "60",
+      "phone": "(0257) 2252950",
+      "email": "ktvjalgaon@gmail.com"
+    },
+    {
+      "sr": "8",
+      "name": "Agricultural Technical School, Dhule, Tal. & Dist. Dhule- 424 004",
+      "intake": "60",
+      "phone": "(02562) 230544",
+      "email": "atsdhule@gmail.com"
+    },
+    {
+      "sr": "9",
+      "name": "Agricultural Technical School, Malegaon Camp, Tal. Malegaon, Dist. Nashik- 423 105",
+      "intake": "60",
+      "phone": "(02554) 256459",
+      "email": "atsmalegaon1955@gmail.com"
+    }
+  ],
+  "affiliatedSchools": [
+    {
+      "sr": "1",
+      "name": "Agricultural Technical School, Supa, Tal. Parner, Dist. Ahilyanagar- 414 301",
+      "intake": "60",
+      "phone": "(02488) 213447 9890508499",
+      "email": "maheshdethe1991@gmail.com"
+    },
+    {
+      "sr": "2",
+      "name": "Agricultural Technical School, Dynaneshwar Nagar, Bhenda, Tal. Newasa, Dist. Ahilyanagar- 413 736",
+      "intake": "60",
+      "phone": "(02427) 255166 9637966141",
+      "email": "sopanmate111@gmail.com atsbhenda1995@gmail.com"
+    },
+    {
+      "sr": "3",
+      "name": "Agricultural Technical School, Takali Dhokeshwar, Tal. Parner, Dist. Ahilyanagar- 414 304",
+      "intake": "60",
+      "phone": "(02488) 282799 9552522169",
+      "email": "sampadaagripoly@gmail.com"
+    },
+    {
+      "sr": "4",
+      "name": "Agricultural Technical School, Mirajgaon, Tal. Karjat, Dist. Ahilyanagar- 414 401",
+      "intake": "60",
+      "phone": "(02489) 263253 / 263153 9730655024",
+      "email": "apsmirajgaon@gmail.com"
+    },
+    {
+      "sr": "5",
+      "name": "Agricultural Technical School, Sidhatek Berdi, Tal. Karjat, Dist. Ahilyanagar- 414 402",
+      "intake": "60",
+      "phone": "(02589) 270501 9921475555",
+      "email": "siddhivinayakagri2004@gmail.com"
+    },
+    {
+      "sr": "6",
+      "name": "Agricultural Technical School, Dolasane Pathar, Tal. Sangamner, Dist. Ahilyanagar- 422 605",
+      "intake": "60",
+      "phone": "(02425) 292923 7588094640",
+      "email": "ktndolasane@gmail.com"
+    },
+    {
+      "sr": "7",
+      "name": "Agricultural Technical School, Walunj, Tal. Ahilyanagar, Dist. Ahilyanagar- 414 005",
+      "intake": "60",
+      "phone": "(0241) 2675254 8766584118",
+      "email": "apswalunj@gmail.com"
+    },
+    {
+      "sr": "8",
+      "name": "Agricultural Technical School, Ghargaon, Tal. Shrigonda, Dist. Ahilyanagar- 413 728",
+      "intake": "60",
+      "phone": "(02487) 272526 9921475555",
+      "email": "sdskgvp@gmail.com bhujbalashok9@gmail.com"
+    },
+    {
+      "sr": "9",
+      "name": "Agricultural Technical School, Adinathnagar, Tal. Pathardi, Dist. Ahilyanagar- 414 102",
+      "intake": "60",
+      "phone": "(02428) 245445 9420637312",
+      "email": "atsadinathnagar@gmail.com"
+    },
+    {
+      "sr": "10",
+      "name": "Agricultural Technical School, Pandharewadi, Tal. Shrigonda, Dist. Ahilyanagar- 413 728",
+      "intake": "60",
+      "phone": "9921475555 9583729999",
+      "email": "pkmandavgan258@gmail.com"
+    },
+    {
+      "sr": "11",
+      "name": "Agricultural Technical School, Bavada, Tal. Indapur, Dist. Pune- 413 106",
+      "intake": "120",
+      "phone": "9860435091",
+      "email": "agripolytech.bavada@gmail.com"
+    },
+    {
+      "sr": "12",
+      "name": "Agricultural Technical School, Chincholi Morachi, Tal. Shirur, Dist. Pune- 412 218",
+      "intake": "60",
+      "phone": "9011296500",
+      "email": "sunilthorat777@gmail.com"
+    },
+    {
+      "sr": "13",
+      "name": "Agricultural Technical School, Chinchwad, Tal. Trimbakeshwar, Dist. Nashik- 422 204",
+      "intake": "60",
+      "phone": "7391045579",
+      "email": "agrichinchwad@gmail.com"
+    },
+    {
+      "sr": "14",
+      "name": "Agricultural Technical School, Daregaon, Tal. Malegaon, Dist. Nashik- 423104",
+      "intake": "60",
+      "phone": "9175092123",
+      "email": "ppkmktvdaregaon@yahoo.in"
+    },
+    {
+      "sr": "15",
+      "name": "Agricultural Technical School, Chandanpuri, Tal. Malegaon, Dist. Nashik- 423 212",
+      "intake": "60",
+      "phone": "9403155281",
+      "email": "atschandanpuri221@gmail.com"
+    },
+    {
+      "sr": "16",
+      "name": "Agricultural Technical School, Yeola, Tal. Yeola, Dist. Nashik- 423 401",
+      "intake": "60",
+      "phone": "9422603574/9561176700",
+      "email": "krushiyeola@gmail.com"
+    },
+    {
+      "sr": "17",
+      "name": "Agricultural Technical School, Babhulgaon, Tal. Yeola, Dist. Nashik- 423 401",
+      "intake": "60",
+      "phone": "9604502878",
+      "email": "ktvbabhulgaon@gmail.com"
+    },
+    {
+      "sr": "18",
+      "name": "Agricultural Technical School, Manur, Tal. Kalvan, Dist. Nashik- 423 501",
+      "intake": "60",
+      "phone": "8275586229",
+      "email": "kbhagritechmanur@gmail.com"
+    },
+    {
+      "sr": "19",
+      "name": "Agricultural Technical School, Saundane, Tal. Malegaon, Dist. Nashik- 423 208",
+      "intake": "60",
+      "phone": "9975360123",
+      "email": "ssktvsaundane2000@gmail.com"
+    },
+    {
+      "sr": "20",
+      "name": "Agricultural Technical School, Bolthan, Tal. Nandgaon, Dist. Nashik- 423 106",
+      "intake": "60",
+      "phone": "8605883763",
+      "email": "ckpagripolytech99@gmail.com"
+    },
+    {
+      "sr": "21",
+      "name": "Agricultural Technical School, Amalner, Tal. Amalner, Dist. Jalgaon- 425 401",
+      "intake": "60",
+      "phone": "8788896529",
+      "email": "navalbhaukrushiv@gmail.com"
+    },
+    {
+      "sr": "22",
+      "name": "Agricultural Technical School, Adawad, Tal. Chopada, Dist. Jalgaon- 425 303",
+      "intake": "60",
+      "phone": "9420228035",
+      "email": "ktvadavad@gmail.com"
+    },
+    {
+      "sr": "23",
+      "name": "Agricultural Technical School, Chandsar, Tal. Dharangaon, Dist. Jalgaon-425103",
+      "intake": "60",
+      "phone": "7499972887",
+      "email": "agriktnc@gmail.com"
+    },
+    {
+      "sr": "24",
+      "name": "Agricultural Technical School, Diksai, Tal. Jalgaon, Dist. Jalgaon- 425 002",
+      "intake": "60",
+      "phone": "8080500332",
+      "email": "ktnvdiksai@gmail.com"
+    },
+    {
+      "sr": "25",
+      "name": "Agricultural Technical School, Nimbhora, Tal. Raver, Dist. Jalgaon- 425 506",
+      "intake": "60",
+      "phone": "9923791075",
+      "email": "atsnimbhora@gmail.com"
+    },
+    {
+      "sr": "26",
+      "name": "Agricultural Technical School, Pilkhod, Tal. Chalisgaon, Dist. Jalgaon- 424 101",
+      "intake": "60",
+      "phone": "9850641551",
+      "email": "ktnpilkhod@gmail.com"
+    },
+    {
+      "sr": "27",
+      "name": "Agricultural Technical School, Muktainagar, Tal. Muktainagar, Dist. Jalgaon-425 306",
+      "intake": "60",
+      "phone": "9665446892",
+      "email": "a.p.muktainagar@gmail.com"
+    },
+    {
+      "sr": "28",
+      "name": "Agricultural Technical School, Chopada, Tal. Chopada, Dist. Jalgaon- 425 107",
+      "intake": "60",
+      "phone": "758853712",
+      "email": "agripolychopda@gmail.com"
+    },
+    {
+      "sr": "29",
+      "name": "Agricultural Technical School, Kolhe, Tal. Pachora, Dist. Jalgaon- 424 203",
+      "intake": "60",
+      "phone": "9359801031",
+      "email": "agribafna26@gmail.com"
+    },
+    {
+      "sr": "30",
+      "name": "Agricultural Technical School, Kingoan, Tal. Yaval, Dist. Jalgaon- 425 302",
+      "intake": "60",
+      "phone": "9730292961",
+      "email": "ktnkingaon@gmail.com"
+    },
+    {
+      "sr": "31",
+      "name": "Agricultural Technical School, Pal, Tal. Raver, Dist. Jalgaon-425 504",
+      "intake": "60",
+      "phone": "9860669198",
+      "email": "ktnpal2014@gmail.com"
+    },
+    {
+      "sr": "32",
+      "name": "Agricultural Technical School, Wakod, Tal. Jamner, Dist. Jalgaon- 424 206",
+      "intake": "120",
+      "phone": "8459597945",
+      "email": "gktnwakod@gmail.com"
+    },
+    {
+      "sr": "33",
+      "name": "Agricultural Technical School, Boradi, Tal. Shirpur, Dist. Dhule- 425 428",
+      "intake": "60",
+      "phone": "9623298943",
+      "email": "mahaheshwarimk@rediffmail.com"
+    },
+    {
+      "sr": "34",
+      "name": "Agricultural Technical School, Sakri, Tal. Dhule, Dist. Dhule-424 304",
+      "intake": "60",
+      "phone": "7620850126",
+      "email": "krushitantrasakri2000@gmail.com"
+    },
+    {
+      "sr": "35",
+      "name": "Agricultural Technical School, Mehergaon, Tal. Dhule, Dist. Dhule- 424 002",
+      "intake": "60",
+      "phone": "9420813083",
+      "email": "krishividyalaymehergaon@gmail.com"
+    },
+    {
+      "sr": "36",
+      "name": "Agricultural Technical School, Mandane, Tal. Shahada, Dist. Nandurbar- 425 444",
+      "intake": "60",
+      "phone": "9404577857",
+      "email": "waghsuresh78@yahoo.in"
+    },
+    {
+      "sr": "37",
+      "name": "Agricultural Technical School, Umarde, Tal. Nandurbar, Dist. Nandurbar- 425 412",
+      "intake": "60",
+      "phone": "9423564956",
+      "email": "ktniketanumarde@rediffmail.com"
+    },
+    {
+      "sr": "38",
+      "name": "Agricultural Technical School, Ranjani, Tal. Taloda, Dist. Nandurbar- 425 413",
+      "intake": "60",
+      "phone": "9423943391",
+      "email": "jainpravin022@gmail.com"
+    },
+    {
+      "sr": "39",
+      "name": "Agricultural Technical School, Barshi, Tal. Barshi, Dist. Solapur- 413 401",
+      "intake": "60",
+      "phone": "(02184) 229364 9405548727",
+      "email": "ktn2130barshi@gmail.com"
+    },
+    {
+      "sr": "40",
+      "name": "Agricultural Technical School, Gaudgaon, Tal. Barshi, Dist. Solapur- 413 406",
+      "intake": "60",
+      "phone": "7588797434",
+      "email": "kuldipsonawane036@gmail.com"
+    },
+    {
+      "sr": "41",
+      "name": "Agricultural Technical School, Kadlas, Tal. Sangola, Dist. Solapur- 413 309",
+      "intake": "60",
+      "phone": "9561436979",
+      "email": "agrikadlas@gmail.com"
+    },
+    {
+      "sr": "42",
+      "name": "Agricultural Technical School, Anagar, Tal. Mohol, Dist. Solapur- 413 214",
+      "intake": "60",
+      "phone": "9763217489",
+      "email": "anagarkrishi2001@gmail.com"
+    },
+    {
+      "sr": "43",
+      "name": "Agricultural Technical School, Akluj, Tal. Malshiras, Dist. Solapur- 413 301",
+      "intake": "60",
+      "phone": "9665369896",
+      "email": "agri.tech@rediffmail.com"
+    },
+    {
+      "sr": "44",
+      "name": "Agricultural Technical School, Borale, Tal. Mangalveda, Dist. Solapur- 413 305",
+      "intake": "60",
+      "phone": "9975799921",
+      "email": "kshrkborale@gmail.com"
+    },
+    {
+      "sr": "45",
+      "name": "Agricultural Technical School, Talsande, Tal. Hatkanangale, Dist. Kolhapur- 416 112",
+      "intake": "60",
+      "phone": "9420053397",
+      "email": "dypaptalsande@gmail.com"
+    },
+    {
+      "sr": "46",
+      "name": "Agricultural Technical School, Tarale, Tal. Radhanagari, Dist. Kolhapur- 416 211",
+      "intake": "60",
+      "phone": "9970728540",
+      "email": "krushipolytarale2016@gmail.com"
+    },
+    {
+      "sr": "47",
+      "name": "Agricultural Technical School, Parite, Tal. Karveer, Dist. Kolhapur- 416 211",
+      "intake": "60",
+      "phone": "9325009842",
+      "email": "prinagripolytechparite@gmail.com"
+    },
+    {
+      "sr": "48",
+      "name": "Agricultural Technical School, Rahimatpur, Tal. Koregaon, Dist. Satara- 415 511",
+      "intake": "60",
+      "phone": "9890912628",
+      "email": "sdmaps@rediffmail.com"
+    },
+    {
+      "sr": "49",
+      "name": "Agricultural Technical School, Karangali Aarala,Tal. Shirala, Dist. Sangali- 415 408",
+      "intake": "60",
+      "phone": "7709032483",
+      "email": "ushaarjun12@gmail.com"
+    },
+    {
+      "sr": "50",
+      "name": "Agricultural Technical School, Umadi, Tal. Jath, Dist. Sangali- 416 413",
+      "intake": "60",
+      "phone": "(02344) 228329 9511640840",
+      "email": "ujwalumadi@rediffmail.com"
+    },
+    {
+      "sr": "51",
+      "name": "Agricultural Technical School, Kaneri Math, Tal. Karveer, Dist. Kolhapur",
+      "intake": "60",
+      "phone": "9607079549",
+      "email": "ssatskaneri@gmail.com"
+    },
+    {
+      "sr": "52",
+      "name": "Agricultural Technical School, Nawalenagar, Tal. and Dist. Dhule",
+      "intake": "60",
+      "phone": "8087320419",
+      "email": "ktvnnavalnagar@gmail.com"
+    },
+    {
+      "sr": "53",
+      "name": "Agricultural Technical School, Padli Khurd, Tal. Karveer, Dist. Kolhapur",
+      "intake": "60",
+      "phone": "9975301817",
+      "email": "prinagripolytechpadali@gmail.com"
+    },
+    {
+      "sr": "54",
+      "name": "Agricultural Technical School, Khanapur, Tal. Khanapur, Dist. Sangli",
+      "intake": "60",
+      "phone": "9405063633",
+      "email": "rsmaneatdsk@gmail.com"
+    },
+    {
+      "sr": "55",
+      "name": "Agricultural Technical School, Vita, Tal. Khanapur, Dist. Sangli",
+      "intake": "60",
+      "phone": "9175831791",
+      "email": "adarshkrushivita@gmail.com"
+    },
+    {
+      "sr": "56",
+      "name": "Agricultural Technical School, Pathrai, Tal. and Dist. Nandurbar",
+      "intake": "60",
+      "phone": "9422288646",
+      "email": "adesndbr@gmail.com"
+    },
+    {
+      "sr": "57",
+      "name": "Agricultural Technical School, Chachadgaon, Tal. Dindori, Dist. Nashik",
+      "intake": "60",
+      "phone": "9960826617",
+      "email": "krishitantravidyalay@mvp.edu.in"
+    }
+  ]
+}

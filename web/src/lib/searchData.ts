@@ -658,18 +658,18 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     "id": "page_education-courses-diploma",
     "title": {
-      "en": "Diploma",
-      "mr": "पदविका"
+      "en": "Diploma (Agril. Tech. Schools/Agril. Polytechnics)",
+      "mr": "पदविका (कृषि तंत्र विद्यालये / कृषि तंत्रनिकेतने)"
     },
     "subtitle": {
-      "en": "Courses & Curriculum • MPKV Rahuri",
-      "mr": "Courses & Curriculum • मफुकृवि राहुरी"
+      "en": "Courses & Curricula • MPKV Rahuri",
+      "mr": "Courses & Curricula • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Diploma, under Education category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे पदविका अधिकृत माहिती पृष्ठ."
+      "en": "Diploma programmes across Agricultural Technical Schools (Diploma in Agricultural Technology, 2 Years) and Agricultural Polytechnics (3 Years) under MPKV Courses & Curricula.",
+      "mr": "मफुकृवि अभ्यासक्रम व पदव्या अंतर्गत कृषि तंत्र विद्यालये (२ वर्षे) व कृषि तंत्रनिकेतने (३ वर्षे) पदविका अभ्यासक्रम माहिती."
     },
-    "href": "/education-courses-diploma",
+    "href": "/education/diploma",
     "category": "academics",
     "categoryLabel": {
       "en": "Academics & Colleges",
@@ -678,9 +678,65 @@ export const SEARCH_INDEX: SearchItem[] = [
     "keywords": [
       "education courses diploma",
       "education",
-      "courses & curriculum",
+      "courses & curricula",
       "diploma",
+      "agricultural technical schools",
+      "agricultural polytechnics",
       "पदविका"
+    ]
+  },
+  {
+    "id": "page_education-agricultural-technical-schools",
+    "title": {
+      "en": "Agricultural Technical Schools",
+      "mr": "कृषि तंत्र विद्यालये"
+    },
+    "subtitle": {
+      "en": "Diploma (Agril. Tech. Schools) • MPKV Rahuri",
+      "mr": "पदविका (कृषि तंत्र विद्यालये) • मफुकृवि राहुरी"
+    },
+    "description": {
+      "en": "Dedicated directory and 2-year Marathi medium Diploma in Agricultural Technology syllabus across 9 constituent and 57 non-grant Agricultural Technical Schools.",
+      "mr": "९ घटक व ५७ विनाअनुदानित कृषि तंत्र विद्यालये यादी व २ वर्षे मराठी माध्यम अभ्यासक्रम."
+    },
+    "href": "/education/agricultural-technical-schools",
+    "category": "academics",
+    "categoryLabel": {
+      "en": "Academics & Colleges",
+      "mr": "शिक्षण व महाविद्यालये"
+    },
+    "keywords": [
+      "agricultural technical schools",
+      "agril tech schools",
+      "diploma in agricultural technology",
+      "कृषि तंत्र विद्यालये"
+    ]
+  },
+  {
+    "id": "page_education-agricultural-polytechnics",
+    "title": {
+      "en": "Agricultural Polytechnics",
+      "mr": "कृषि तंत्रनिकेतने"
+    },
+    "subtitle": {
+      "en": "Diploma (Agril. Polytechnics) • MPKV Rahuri",
+      "mr": "पदविका (कृषि तंत्रनिकेतने) • मफुकृवि राहुरी"
+    },
+    "description": {
+      "en": "Dedicated directory and 3-year English medium Diploma in Agricultural Polytechnic syllabus across 1 constituent and 21 non-grant Agricultural Polytechnics.",
+      "mr": "१ घटक व २१ विनाअनुदानित कृषि तंत्रनिकेतने यादी व ३ वर्षे इंग्रजी माध्यम अभ्यासक्रम."
+    },
+    "href": "/education/agricultural-polytechnics",
+    "category": "academics",
+    "categoryLabel": {
+      "en": "Academics & Colleges",
+      "mr": "शिक्षण व महाविद्यालये"
+    },
+    "keywords": [
+      "agricultural polytechnics",
+      "agril polytechnics",
+      "diploma in agricultural polytechnic",
+      "कृषि तंत्रनिकेतने"
     ]
   },
   {
@@ -765,34 +821,6 @@ export const SEARCH_INDEX: SearchItem[] = [
       "courses & curriculum",
       "master's & doctoral",
       "पदव्युत्तर व आचार्य पदवी"
-    ]
-  },
-  {
-    "id": "page_education-diploma-schools",
-    "title": {
-      "en": "Diploma (Agril. Tech. Schools)",
-      "mr": "कृषि तंत्र विद्यालये (पदविका)"
-    },
-    "subtitle": {
-      "en": "Courses & Curriculum • MPKV Rahuri",
-      "mr": "Courses & Curriculum • मफुकृवि राहुरी"
-    },
-    "description": {
-      "en": "Official institutional portal section of Diploma (Agril. Tech. Schools), under Education category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे कृषि तंत्र विद्यालये (पदविका) अधिकृत माहिती पृष्ठ."
-    },
-    "href": "/education-diploma-schools",
-    "category": "academics",
-    "categoryLabel": {
-      "en": "Academics & Colleges",
-      "mr": "शिक्षण व महाविद्यालये"
-    },
-    "keywords": [
-      "education diploma schools",
-      "education",
-      "courses & curriculum",
-      "diploma (agril. tech. schools)",
-      "कृषि तंत्र विद्यालये (पदविका)"
     ]
   },
   {
@@ -2962,6 +2990,35 @@ export const SEARCH_INDEX: SearchItem[] = [
     ]
   },
   {
+    "id": "page_student-diploma-eligibility",
+    "title": {
+      "en": "Diploma Eligibility",
+      "mr": "कृषि पदविका अभ्यासक्रम प्रवेश पात्रता"
+    },
+    "subtitle": {
+      "en": "Admission Eligibility • MPKV Rahuri",
+      "mr": "प्रवेश पात्रता निकष • मफुकृवि राहुरी"
+    },
+    "description": {
+      "en": "Official eligibility criteria for Diploma in Agricultural Technology (Marathi Medium, 2 Years) — Maharashtra State Board Std. 10th (SSC) or equivalent examination pass.",
+      "mr": "कृषि तंत्र पदविका (मराठी माध्यम, २ वर्षे) अभ्यासक्रम प्रवेश पात्रता — इयत्ता १० वी किंवा समकक्ष परीक्षा उत्तीर्ण."
+    },
+    "href": "/students/diploma-eligibility",
+    "category": "academics",
+    "categoryLabel": {
+      "en": "Students Corner",
+      "mr": "विद्यार्थी दालन"
+    },
+    "keywords": [
+      "diploma eligibility",
+      "eligibility diploma",
+      "कृषि पदविका अभ्यासक्रम प्रवेश पात्रता",
+      "कृषि तंत्र पदविका",
+      "10th ssc",
+      "students"
+    ]
+  },
+  {
     "id": "page_student-sports",
     "title": {
       "en": "Sports & Gymnasium",
@@ -2972,10 +3029,10 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "Welfare & Facilities • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Sports & Gymnasium, under Students category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे क्रीडा व व्यायामशाळा अधिकृत माहिती पृष्ठ."
+      "en": "Official MPKV Rahuri Sports, Gymnasium, Kridabhavan, Swimming Pool, NSS, 2002–2026 Sports Achievements, and 2025-26 Sports Circulars across 14 constituent and 86 affiliated colleges (21,802 students).",
+      "mr": "महात्मा फुले कृषि विद्यापीठाचे क्रीडाभवन, व्यायामशाळा, जलतरण तलाव, NSS, २००२–२०२६ क्रीडा यश व क्रीडा परिपत्रके."
     },
-    "href": "/student-sports",
+    "href": "/students/sports",
     "category": "academics",
     "categoryLabel": {
       "en": "Students Corner",
@@ -2986,6 +3043,13 @@ export const SEARCH_INDEX: SearchItem[] = [
       "students",
       "welfare & facilities",
       "sports & gymnasium",
+      "kridabhavan",
+      "aiu sport cal",
+      "football selection trials",
+      "national service scheme",
+      "nss",
+      "dr. v. r. awari",
+      "dr. b. g. rathod",
       "क्रीडा व व्यायामशाळा"
     ]
   },

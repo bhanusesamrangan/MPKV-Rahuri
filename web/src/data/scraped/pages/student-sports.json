@@ -11,7 +11,7 @@
     "en": "Welfare & Facilities",
     "mr": "विद्यार्थी सुविधा व कल्याण"
   },
-  "scrapedAt": "2026-11-27T05:22:00.499495+00:00",
+  "scrapedAt": "2026-12-10T09:05:00+00:00",
   "slug": "student-sports",
   "url": "https://mpkv.ac.in/Student/SportHome",
   "route": "/Student/SportHome",
@@ -49,19 +49,30 @@
       "mr": "विद्यापीठ क्रीडा संकुल, व्यायामशाळा व विद्यार्थी कल्याण"
     },
     "subtitle": {
-      "en": "Integrating physical vitality, inter-collegiate championships, 400m floodlit athletics tracks, NSS & gymnasium infrastructure across 09 constituent and 63 affiliated colleges.",
-      "mr": "९ घटक व ६३ संलग्न महाविद्यालयांमधील ५,५७४ विद्यार्थ्यांसाठी ४०० मी. धावपट्टी, प्रकाशझोतातील मैदाने, जलतरण तलाव, NSS व आधुनिक व्यायामशाळा."
+      "en": "Integrating physical vitality, inter-collegiate championships, 400m floodlit athletics tracks, NSS & gymnasium infrastructure across 14 constituent and 86 affiliated colleges.",
+      "mr": "१४ घटक व ८६ संलग्न महाविद्यालयांमधील २१,८०२ विद्यार्थ्यांसाठी ४०० मी. धावपट्टी, प्रकाशझोतातील मैदाने, जलतरण तलाव, NSS व आधुनिक व्यायामशाळा."
     },
     "badge": {
-      "en": "09 Constituent • 63 Affiliated • 5,574 Students",
-      "mr": "०९ घटक • ६३ संलग्न • ५,५७४ विद्यार्थी"
+      "en": "14 Constituent • 86 Affiliated • 21,802 Students (2025-26)",
+      "mr": "१४ घटक • ८६ संलग्न • २१,८०२ विद्यार्थी (२०२५-२६)"
+    },
+    "caption": {
+      "en": "Kridabhavan — MPKV Central Sports Complex & Grounds",
+      "mr": "क्रीडाभवन — मफुकृवि मध्यवर्ती क्रीडा संकुल व मैदाने"
     }
   },
-  "image": "/media/images/students/SportNew.jpg",
+  "image": "/media/images/students/Kridabhavan.jpeg",
+  "stats": {
+    "established": "1969",
+    "constituentColleges": "14",
+    "affiliatedColleges": "86",
+    "studentStrength": "21,802",
+    "academicYear": "2025-26"
+  },
   "aboutSport": {
     "paragraph1": {
-      "en": "The Mahatma Phule Krishi Vidyapeeth Rahuri was established in the year 1969 on the cordial Principle of integrating teaching, research and extension in Agricultural Sciences. The University presently has 09 constituent colleges and 63 affiliated colleges (Private colleges) imparting education for graduate and post graduates students in Agriculture, Horticulture, Agril. Engineering, Agril. Business Management, Agril Biotechnology, Food Science and Technology with an over all strength of 5574 students during the year 2018-19.",
-      "mr": "१९६९ मध्ये स्थापित महात्मा फुले कृषि विद्यापीठात सध्या ०९ घटक व ६३ संलग्न महाविद्यालयांमधून ५,५७४ विद्यार्थी शिक्षण घेत आहेत."
+      "en": "The Mahatma Phule Krishi Vidyapeeth Rahuri was established in the year 1969 on the cordial Principle of integrating teaching, research and extension in Agricultural Sciences. The University presently has 14 constituent colleges and 86 affiliated colleges (Private colleges) imparting education for graduate and post graduates students in Agriculture, Horticulture, Agril. Engineering, Agril. Business Management, Agril Biotechnology, Food Science and Technology with an over all strength of 21802 students during the year 2025-26.",
+      "mr": "१९६९ मध्ये स्थापित महात्मा फुले कृषि विद्यापीठात सध्या १४ घटक व ८६ संलग्न (खाजगी) महाविद्यालयांमधून कृषि, उद्यानविद्या, कृषि अभियांत्रिकी, कृषि व्यवसाय व्यवस्थापन, कृषि जैवतंत्रज्ञान व अन्न विज्ञान आणि तंत्रज्ञान या अभ्यासक्रमांतर्गत २१,८०२ विद्यार्थी (२०२५-२६) शिक्षण घेत आहेत."
     },
     "paragraph2": {
       "en": "Students Welfare Office is with a prime object for over all development of University students.",
@@ -88,17 +99,334 @@
       "Stage Facility for cultural programmes",
       "Green rooms for cultural programmes",
       "Lockers, Toilet, Bath room, Drinking Water"
+    ],
+    "boysPhotosHref": "/media/docs/students/sports_boys_gymnasium.pdf",
+    "girlsPhotosHref": "/media/docs/students/sports_girls_gymnasium.pdf",
+    "poolPhotosHref": "/media/docs/students/sports_swimming_pool.pdf"
+  },
+  "facilityGalleries": {
+    "boys": [
+      {
+        "id": "boys-kridabhavan",
+        "src": "/media/images/students/sports/boys_kridabhavan.jpg",
+        "title": { "en": "Boys Gymnasium (Kridabhavan)", "mr": "मुलांचे क्रीडा भवन व व्यायामशाळा" },
+        "tag": { "en": "Central Complex", "mr": "मुख्य संकुल" }
+      },
+      {
+        "id": "boys-running-track",
+        "src": "/media/images/students/sports/boys_running_track.jpg",
+        "title": { "en": "Running Track (400 m. 1x8 Lane)", "mr": "४०० मी. (१x८ लेन) धावपट्टी" },
+        "tag": { "en": "Athletics", "mr": "मैदानी स्पर्धा" }
+      },
+      {
+        "id": "boys-track-practice",
+        "src": "/media/images/students/sports/boys_track_practice.jpg",
+        "title": { "en": "Athletics Track & Practice Ground", "mr": "धावपट्टी व सराव मैदान" },
+        "tag": { "en": "Track & Field", "mr": "धावपट्टी सराव" }
+      },
+      {
+        "id": "boys-volleyball-ground",
+        "src": "/media/images/students/sports/boys_volleyball_ground.jpg",
+        "title": { "en": "Volleyball Ground (Floodlit)", "mr": "व्हॉलीबॉल मैदान (प्रकाशझोत)" },
+        "tag": { "en": "2 Courts", "mr": "२ कोर्ट्स" }
+      },
+      {
+        "id": "boys-volleyball-match",
+        "src": "/media/images/students/sports/boys_volleyball_match.jpg",
+        "title": { "en": "Inter-Collegiate Volleyball Championship", "mr": "आंतर-महाविद्यालयीन व्हॉलीबॉल स्पर्धा" },
+        "tag": { "en": "Championship", "mr": "स्पर्धा" }
+      },
+      {
+        "id": "boys-basketball-courts",
+        "src": "/media/images/students/sports/boys_basketball_courts.jpg",
+        "title": { "en": "Basketball Courts (Floodlit)", "mr": "बास्केटबॉल कोर्ट (प्रकाशझोत)" },
+        "tag": { "en": "2 Courts", "mr": "२ कोर्ट्स" }
+      },
+      {
+        "id": "boys-kabaddi-ground",
+        "src": "/media/images/students/sports/boys_kabaddi_ground.jpg",
+        "title": { "en": "Kabaddi Ground (2)", "mr": "कबड्डी मैदान (२)" },
+        "tag": { "en": "2 Grounds", "mr": "२ मैदाने" }
+      },
+      {
+        "id": "boys-kho-kho-ground",
+        "src": "/media/images/students/sports/boys_kho_kho_ground.jpg",
+        "title": { "en": "Kho-Kho Ground (2)", "mr": "खो-खो मैदान (२)" },
+        "tag": { "en": "2 Grounds", "mr": "२ मैदाने" }
+      },
+      {
+        "id": "boys-badminton-court",
+        "src": "/media/images/students/sports/boys_badminton_court.jpg",
+        "title": { "en": "Indoor Badminton Court (4)", "mr": "बॅडमिंटन कोर्ट (४)" },
+        "tag": { "en": "Indoor Arena", "mr": "इनडोअर हॉल" }
+      },
+      {
+        "id": "boys-table-tennis-hall",
+        "src": "/media/images/students/sports/boys_table_tennis_hall.jpg",
+        "title": { "en": "Table Tennis Hall", "mr": "टेबल टेनिस हॉल" },
+        "tag": { "en": "Indoor Arena", "mr": "इनडोअर हॉल" }
+      },
+      {
+        "id": "boys-football-ground",
+        "src": "/media/images/students/sports/boys_football_ground.jpg",
+        "title": { "en": "Football Ground", "mr": "फुटबॉल मैदान" },
+        "tag": { "en": "Outdoor Turf", "mr": "आउटडोअर मैदान" }
+      },
+      {
+        "id": "boys-gym-hall-1",
+        "src": "/media/images/students/sports/boys_gymnasium_hall_1.jpg",
+        "title": { "en": "Gymnasium Hall — Multi-Gym Station", "mr": "व्यायामशाळा — मल्टी-जिम केंद्र" },
+        "tag": { "en": "Strength Wing", "mr": "व्यायामशाळा" }
+      },
+      {
+        "id": "boys-gym-hall-2",
+        "src": "/media/images/students/sports/boys_gymnasium_hall_2.jpg",
+        "title": { "en": "Gymnasium Hall — Weight Training Machines", "mr": "व्यायामशाळा — आधुनिक यंत्रे" },
+        "tag": { "en": "Fitness", "mr": "फिटनेस" }
+      },
+      {
+        "id": "boys-gym-hall-3",
+        "src": "/media/images/students/sports/boys_gymnasium_hall_3.jpg",
+        "title": { "en": "Gymnasium Hall — Conditioning Zone", "mr": "व्यायामशाळा — कसरत विभाग" },
+        "tag": { "en": "Fitness", "mr": "फिटनेस" }
+      }
+    ],
+    "girls": [
+      {
+        "id": "girls-ladies-gymnasium",
+        "src": "/media/images/students/sports/girls_ladies_gymnasium.jpg",
+        "title": { "en": "Ladies Gymnasium (Mahila Kridabhavan)", "mr": "महिला क्रीडा भवन प्रवेशद्वार" },
+        "tag": { "en": "Girls Wing", "mr": "मुलींचे संकुल" }
+      },
+      {
+        "id": "girls-badminton-courts",
+        "src": "/media/images/students/sports/girls_badminton_courts.jpg",
+        "title": { "en": "Badminton Courts (2)", "mr": "बॅडमिंटन कोर्ट्स (२)" },
+        "tag": { "en": "Indoor Arena", "mr": "इनडोअर कोर्ट" }
+      },
+      {
+        "id": "girls-table-tennis-court",
+        "src": "/media/images/students/sports/girls_table_tennis_court.jpg",
+        "title": { "en": "Table Tennis Court (2 Tables)", "mr": "टेबल टेनिस कोर्ट (२ टेबल्स)" },
+        "tag": { "en": "Mahila Kridabhavan", "mr": "महिला क्रीडा भवन" }
+      },
+      {
+        "id": "girls-cultural-stage",
+        "src": "/media/images/students/sports/girls_cultural_stage.jpg",
+        "title": { "en": "Stage Facility for Cultural Programmes", "mr": "सांस्कृतिक कार्यक्रमांसाठी रंगमंच सुविधा" },
+        "tag": { "en": "Auditorium", "mr": "सांस्कृतिक दालन" }
+      },
+      {
+        "id": "girls-green-rooms",
+        "src": "/media/images/students/sports/girls_green_rooms.jpg",
+        "title": { "en": "Green Rooms for Cultural Programmes", "mr": "सांस्कृतिक कार्यक्रमांसाठी प्रसाधन कक्ष" },
+        "tag": { "en": "Backstage", "mr": "ग्रीन रूम" }
+      },
+      {
+        "id": "girls-lockers-gym-room",
+        "src": "/media/images/students/sports/girls_lockers_gym_room.jpg",
+        "title": { "en": "Lockers & Gymnasium Room", "mr": "लॉकर्स व व्यायाम कक्ष" },
+        "tag": { "en": "Amenities", "mr": "सुविधा" }
+      },
+      {
+        "id": "girls-gym-equipment-1",
+        "src": "/media/images/students/sports/girls_gym_equipment_1.jpg",
+        "title": { "en": "Gymnasium Equipments — Cardio Wing", "mr": "व्यायामशाळा उपकरणे — कार्डिओ विभाग" },
+        "tag": { "en": "Fitness", "mr": "व्यायाम साधने" }
+      },
+      {
+        "id": "girls-gym-equipment-2",
+        "src": "/media/images/students/sports/girls_gym_equipment_2.jpg",
+        "title": { "en": "Gymnasium Equipments — Multi-Station", "mr": "व्यायामशाळा उपकरणे — मल्टी-स्टेशन" },
+        "tag": { "en": "Fitness", "mr": "व्यायाम साधने" }
+      },
+      {
+        "id": "girls-drinking-water",
+        "src": "/media/images/students/sports/girls_drinking_water.jpg",
+        "title": { "en": "Drinking Water Facility in Gymnasium", "mr": "व्यायामशाळेतील पिण्याच्या पाण्याची सुविधा" },
+        "tag": { "en": "Amenities", "mr": "सुविधा" }
+      },
+      {
+        "id": "girls-green-room-hall",
+        "src": "/media/images/students/sports/girls_green_room_hall.jpg",
+        "title": { "en": "Green Rooms & Stage Wing in Gymnasium", "mr": "व्यायामशाळेतील ग्रीन रूम्स व प्रवेश मार्ग" },
+        "tag": { "en": "Cultural Wing", "mr": "सांस्कृतिक विभाग" }
+      }
+    ],
+    "pool": [
+      {
+        "id": "pool-entrance",
+        "src": "/media/images/students/sports/pool_entrance.jpg",
+        "title": { "en": "MPKV Swimming Pool Entrance (Jalatarana Talav)", "mr": "मफुकृवि जलतरण तलाव प्रवेशद्वार" },
+        "tag": { "en": "Aquatic Complex", "mr": "जलतरण संकुल" }
+      },
+      {
+        "id": "pool-deck-lanes",
+        "src": "/media/images/students/sports/pool_deck_lanes.jpg",
+        "title": { "en": "Competition Swimming Lanes & Deck", "mr": "जलतरण तलाव व स्पर्धात्मक लेन" },
+        "tag": { "en": "Swimming Pool", "mr": "जलतरण तलाव" }
+      },
+      {
+        "id": "pool-panoramic-view",
+        "src": "/media/images/students/sports/pool_panoramic_view.jpg",
+        "title": { "en": "University Swimming Pool Panoramic View", "mr": "विद्यापीठ जलतरण तलाव विहंगम दृश्य" },
+        "tag": { "en": "Aquatic Arena", "mr": "तलाव परिसर" }
+      },
+      {
+        "id": "pool-swimmers",
+        "src": "/media/images/students/sports/pool_swimmers.jpg",
+        "title": { "en": "University Swimming Squad & Training", "mr": "विद्यापीठ जलतरण संघ व प्रशिक्षण" },
+        "tag": { "en": "Training", "mr": "सराव" }
+      }
     ]
   },
+  "achievements": [
+    {
+      "id": "ach-2025-26",
+      "year": "2025-26",
+      "title": {
+        "en": "Students Achievements 2025-26",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २०२५-२६"
+      },
+      "href": "/media/docs/students/sports_achievement_2025_26.pdf"
+    },
+    {
+      "id": "ach-2024-25",
+      "year": "2024-25",
+      "title": {
+        "en": "Students Achievements 2024-25",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २०२४-२५"
+      },
+      "href": "/media/docs/students/sports_achievement_2024_25.pdf"
+    },
+    {
+      "id": "ach-2023-24",
+      "year": "2023-24",
+      "title": {
+        "en": "Students Achievements 2023-24",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २०२३-२४"
+      },
+      "href": "/media/docs/students/sports_achievement_2023_24.pdf"
+    },
+    {
+      "id": "ach-2022-23",
+      "year": "2022-23",
+      "title": {
+        "en": "Students Achievements 2022-23",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २०२२-२३"
+      },
+      "href": "/media/docs/students/sports_achievement_2022_23.pdf"
+    },
+    {
+      "id": "ach-2019-20",
+      "year": "2019-20",
+      "title": {
+        "en": "Students Achievements 2019-20",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २०१९-२०"
+      },
+      "href": "/media/docs/students/sports_achievement_2019_20.pdf"
+    },
+    {
+      "id": "ach-2018-19",
+      "year": "2018-19",
+      "title": {
+        "en": "Students Achievements 2018-19",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २०१८-१९"
+      },
+      "href": "/media/docs/students/sports_achievement_2018_19.pdf"
+    },
+    {
+      "id": "ach-2002-2018",
+      "year": "2002-2018",
+      "title": {
+        "en": "Students Achievements 2002-2018",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २००२-२०१८"
+      },
+      "href": "/media/docs/students/sports_achievement_2002_2018.pdf"
+    }
+  ],
+  "nss": {
+    "title": {
+      "en": "National Service Scheme",
+      "mr": "राष्ट्रीय सेवा योजना (NSS)"
+    },
+    "href": "/media/docs/students/sports_nss.pdf"
+  },
+  "circulars": [
+    {
+      "sr": 1,
+      "title": {
+        "en": "Football Selection Trials",
+        "mr": "फुटबॉल निवड चाचणी (Football Selection Trials)"
+      },
+      "href": "/media/docs/students/sports_football_selection_trials.pdf"
+    },
+    {
+      "sr": 2,
+      "title": {
+        "en": "AIU Sport Cal",
+        "mr": "AIU क्रीडा दिनदर्शिका (AIU Sport Cal)"
+      },
+      "href": "/media/docs/students/sports_aiu_cal_2026_27.pdf"
+    },
+    {
+      "sr": 3,
+      "title": {
+        "en": "Special Permission Sports",
+        "mr": "क्रीडा विशेष परवानगी (Special Permission Sports)"
+      },
+      "href": "/media/docs/students/sports_special_permission.pdf"
+    },
+    {
+      "sr": 4,
+      "title": {
+        "en": "क्रीडा वेळापत्रक",
+        "mr": "क्रीडा वेळापत्रक"
+      },
+      "href": "/media/docs/students/sports_krida_velapatrak.pdf"
+    },
+    {
+      "sr": 5,
+      "title": {
+        "en": "AGM-Online",
+        "mr": "AGM-Online कार्यवृत्तांत"
+      },
+      "href": "/media/docs/students/sports_agm_online_minutes.pdf"
+    },
+    {
+      "sr": 6,
+      "title": {
+        "en": "Revision of Officiating Charges",
+        "mr": "पंच मानधन सुधारणा (Revision of Officiating Charges)"
+      },
+      "href": "/media/docs/students/sports_revision_officiating_charges_2025_26.pdf"
+    },
+    {
+      "sr": 7,
+      "title": {
+        "en": "Annual Report of Sport Activity 2018-19",
+        "mr": "क्रीडा उपक्रम वार्षिक अहवाल २०१८-१९"
+      },
+      "href": "/media/docs/students/sports_annual_report_2018_19.pdf"
+    },
+    {
+      "sr": 8,
+      "title": {
+        "en": "Inter Collegiate Sports Event Time Table & Team manager Event wise list 2019-20",
+        "mr": "आंतर-महाविद्यालयीन क्रीडा स्पर्धा वेळापत्रक व संघ व्यवस्थापक यादी २०१९-२०"
+      },
+      "href": "/media/docs/students/sports_intercollegiate_timetable_2019_20.pdf"
+    }
+  ],
   "documents": [
     {
-      "id": "achievements",
-      "tag": "Achievements",
+      "id": "achievements-2025-26",
+      "tag": "Achievements • 2025-26",
       "title": {
-        "en": "Students Achievements",
-        "mr": "विद्यार्थ्यांचे क्रीडा यश"
+        "en": "Students Achievements 2025-26",
+        "mr": "विद्यार्थ्यांचे क्रीडा यश २०२५-२६"
       },
-      "href": "/media/docs/students/sports_students_achievement.pdf"
+      "href": "/media/docs/students/sports_achievement_2025_26.pdf"
     },
     {
       "id": "nss",
@@ -110,22 +438,22 @@
       "href": "/media/docs/students/sports_nss.pdf"
     },
     {
-      "id": "timetable",
-      "tag": "Circular #1 • 2019-20",
+      "id": "aiu-cal",
+      "tag": "Circular • 2026-27",
       "title": {
-        "en": "Inter Collegiate Sports Event Time Table & Team manager Event wise list 2019-20",
-        "mr": "आंतर-महाविद्यालयीन क्रीडा स्पर्धा वेळापत्रक व संघ व्यवस्थापक यादी २०१९-२०"
+        "en": "AIU Sport Cal",
+        "mr": "AIU क्रीडा दिनदर्शिका"
       },
-      "href": "/media/docs/students/sports_intercollegiate_timetable_2019_20.pdf"
+      "href": "/media/docs/students/sports_aiu_cal_2026_27.pdf"
     },
     {
-      "id": "annual-report",
-      "tag": "Circular #2 • 2018-19",
+      "id": "krida-velapatrak",
+      "tag": "Circular",
       "title": {
-        "en": "Annual Report of Sport Activity 2018-19",
-        "mr": "क्रीडा उपक्रम वार्षिक अहवाल २०१८-१९"
+        "en": "क्रीडा वेळापत्रक",
+        "mr": "क्रीडा वेळापत्रक"
       },
-      "href": "/media/docs/students/sports_annual_report_2018_19.pdf"
+      "href": "/media/docs/students/sports_krida_velapatrak.pdf"
     },
     {
       "id": "boys-photos",
@@ -157,20 +485,20 @@
   ],
   "officers": [
     {
-      "name": "Dr. M. R. Chauhan",
+      "name": "Dr. V. R. Awari",
       "designation": {
         "en": "Students' Welfare Officer",
         "mr": "विद्यार्थी कल्याण अधिकारी"
       },
-      "phone": "0246-243250 / 243274"
+      "phone": "0246-243250/243274"
     },
     {
-      "name": "Prof. D. M. Gaikwad",
+      "name": "Dr. B. G. Rathod",
       "designation": {
         "en": "Sport Officer",
         "mr": "क्रीडा अधिकारी"
       },
-      "phone": "0246-243250 / 243274"
+      "phone": "0246-243250/243274"
     }
   ]
 }

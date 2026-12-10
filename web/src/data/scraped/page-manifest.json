@@ -4160,6 +4160,43 @@
       "mediaCount": 15
     },
     {
+      "slug": "student-diploma-eligibility",
+      "menuId": "menu_students",
+      "parentMenu": "Students",
+      "submenuGroup": "Admission Eligibility",
+      "title": {
+        "en": "Diploma Eligibility",
+        "mr": "कृषि पदविका अभ्यासक्रम प्रवेश पात्रता"
+      },
+      "route": "/students/diploma-eligibility",
+      "breadcrumb": [
+        {
+          "title": {
+            "en": "Home",
+            "mr": "मुख्यपृष्ठ"
+          },
+          "href": "/"
+        },
+        {
+          "title": {
+            "en": "Students",
+            "mr": "विद्यार्थी"
+          },
+          "href": "/students"
+        },
+        {
+          "title": {
+            "en": "Diploma Eligibility",
+            "mr": "पदविका पात्रता"
+          },
+          "href": "/students/diploma-eligibility"
+        }
+      ],
+      "tableCount": 1,
+      "noticeCount": 0,
+      "mediaCount": 1
+    },
+    {
       "slug": "student-circulars",
       "menuId": "menu_students",
       "parentMenu": "Students",
@@ -4598,6 +4635,28 @@
       "tableCount": 0,
       "noticeCount": 0,
       "mediaCount": 15
+    },
+    {
+      "slug": "education-agricultural-technical-schools",
+      "menuId": "menu_education",
+      "parentMenu": "Education",
+      "submenuGroup": "Courses & Curricula",
+      "title": {
+        "en": "Agricultural Technical Schools",
+        "mr": "कृषि तंत्र विद्यालये"
+      },
+      "route": "/education/agricultural-technical-schools"
+    },
+    {
+      "slug": "education-agricultural-polytechnics",
+      "menuId": "menu_education",
+      "parentMenu": "Education",
+      "submenuGroup": "Courses & Curricula",
+      "title": {
+        "en": "Agricultural Polytechnics",
+        "mr": "कृषि तंत्रनिकेतने"
+      },
+      "route": "/education/agricultural-polytechnics"
     }
   ],
   "updatedAt": "2026-11-24T11:25:53.600Z"

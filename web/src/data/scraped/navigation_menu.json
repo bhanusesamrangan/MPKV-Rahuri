@@ -205,17 +205,33 @@
       {
         "id": "edu_group_3",
         "title": {
-          "en": "Courses & Curriculum",
+          "en": "Courses & Curricula",
           "mr": "अभ्यासक्रम व पदव्या"
         },
         "is_group": true,
         "children": [
           {
             "title": {
-              "en": "Diploma",
-              "mr": "पदविका"
+              "en": "Diploma (Agril. Tech. Schools/Agril. Polytechnics)",
+              "mr": "पदविका (कृषि तंत्र विद्यालये / कृषि तंत्रनिकेतने)"
             },
-            "href": "/education/diploma"
+            "href": "/education/diploma",
+            "children": [
+              {
+                "title": {
+                  "en": "Agricultural Technical Schools",
+                  "mr": "कृषि तंत्र विद्यालये"
+                },
+                "href": "/education/agricultural-technical-schools"
+              },
+              {
+                "title": {
+                  "en": "Agricultural Polytechnics",
+                  "mr": "कृषि तंत्रनिकेतने"
+                },
+                "href": "/education/agricultural-polytechnics"
+              }
+            ]
           },
           {
             "title": {
@@ -230,13 +246,6 @@
               "mr": "पदव्युत्तर व आचार्य पदवी"
             },
             "href": "/education/masters-doctoral"
-          },
-          {
-            "title": {
-              "en": "Diploma (Agril. Tech. Schools)",
-              "mr": "कृषि तंत्र विद्यालये (पदविका)"
-            },
-            "href": "/education/diploma-schools"
           },
           {
             "title": {
@@ -761,7 +770,7 @@
               "en": "Diploma Eligibility",
               "mr": "पदविका पात्रता"
             },
-            "href": "/education/diploma"
+            "href": "/students/diploma-eligibility"
           }
         ]
       }

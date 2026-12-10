@@ -36,23 +36,23 @@
     },
     {
       "title": {
-        "en": "Courses & Curriculum",
+        "en": "Courses & Curricula",
         "mr": "अभ्यासक्रम व पदव्या"
       },
       "href": "/education/diploma"
     },
     {
       "title": {
-        "en": "Diploma",
-        "mr": "पदविका"
+        "en": "Diploma (Agril. Tech. Schools/Agril. Polytechnics)",
+        "mr": "पदविका (कृषि तंत्र विद्यालये / कृषि तंत्रनिकेतने)"
       },
       "href": "/education/diploma"
     }
   ],
   "hero": {
     "title": {
-      "en": "Agricultural Diploma Programmes",
-      "mr": "कृषि पदविका अभ्यासक्रम"
+      "en": "Diploma (Agril. Tech. Schools/Agril. Polytechnics)",
+      "mr": "पदविका (कृषि तंत्र विद्यालये / कृषि तंत्रनिकेतने)"
     },
     "subtitle": {
       "en": "Hands-on practical diploma courses equipping rural youth with modern agricultural technologies, machinery handling, and farm management skills.",

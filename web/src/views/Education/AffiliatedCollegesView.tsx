@@ -96,9 +96,9 @@ export const AffiliatedCollegesView: React.FC<AffiliatedCollegesViewProps> = ({ 
     en: 'Non-grant affiliated Agriculture and Allied colleges across Western Maharashtra offering degree programmes under MPKV Rahuri.',
     mr: 'मफुकृवि राहुरीच्या शैक्षणिक संलग्नतेखाली पदवी अभ्यासक्रम चालविणारी पश्चिम महाराष्ट्रातील विनाअनुदानित संलग्न महाविद्यालये.'
   };
-  const heroBadge = {
-    en: 'Official Directory • MPKV Affiliated Colleges',
-    mr: 'अधिकृत यादी • संलग्न महाविद्यालये'
+  const heroBadge = resolvedData?.hero?.badge || {
+    en: '64 Non-Grant Affiliated Colleges | 6 Degree Streams',
+    mr: '६४ विनाअनुदानित संलग्न महाविद्यालये | ६ पदवी शाखा'
   };
 
   // Parse raw scraped tables (matching exact live https://mpkv.ac.in/Education/EduAffiletedClg)
@@ -210,7 +210,7 @@ export const AffiliatedCollegesView: React.FC<AffiliatedCollegesViewProps> = ({ 
         badge={heroBadge}
         theme="affiliated"
         quickChips={[
-          { label: language === 'mr' ? '६६ विनाअनुदानित संलग्न महाविद्यालये (धोरण)' : '66 Unaided Affiliated Colleges' },
+          { label: language === 'mr' ? '६४ विनाअनुदानित संलग्न महाविद्यालये' : '64 Unaided Affiliated Colleges' },
           { label: language === 'mr' ? `${parsedColleges.length} यादीबद्ध पदवी महाविद्यालये` : `${parsedColleges.length} Listed UG Campuses` },
           { label: language === 'mr' ? 'बारामती येथे पदव्युत्तर व MBA (कृषि)' : 'PG & MBA (Agri.) at Baramati' }
         ]}
@@ -226,8 +226,8 @@ export const AffiliatedCollegesView: React.FC<AffiliatedCollegesViewProps> = ({ 
           </div>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed font-medium">
             {language === 'mr'
-              ? 'सध्या विद्यापीठा अंतर्गत कृषि व संलग्न विषयांमध्ये विनाअनुदानित तत्त्वावर पदवी अभ्यासक्रम चालविणारी ६६ संलग्न महाविद्यालये कार्यरत आहेत. त्यामध्ये कृषि, उद्यानविद्या व कृषि व्यवसाय व्यवस्थापन महाविद्यालयांची प्रवेश क्षमता ६०, कृषि अभियांत्रिकी व अन्नतंत्रज्ञान महाविद्यालयांची ४० आणि कृषि जैवतंत्रज्ञान महाविद्यालयांची ५० विद्यार्थी इतकी आहे (काही महाविद्यालयांमध्ये अतिरिक्त तुकड्या मंजूर आहेत).'
-              : 'At present University has 66 unaided affiliated Agriculture and Allied colleges offering degree programmes in Agriculture and Allied subjects on non-grant basis with intake capacity of 60 students in Agriculture, Horticulture and Agri. Business Management colleges; 40 students in Agril. Engineering and Food Technology; 50 students in Agril. Biotechnology and some of the colleges have additional division.'}
+              ? 'सध्या विद्यापीठा अंतर्गत कृषि व संलग्न विषयांमध्ये विनाअनुदानित तत्त्वावर पदवी अभ्यासक्रम चालविणारी ६४ संलग्न महाविद्यालये कार्यरत आहेत. त्यामध्ये कृषि, उद्यानविद्या व कृषि व्यवसाय व्यवस्थापन महाविद्यालयांची प्रवेश क्षमता ६०, कृषि अभियांत्रिकी व अन्नतंत्रज्ञान महाविद्यालयांची ४० आणि कृषि जैवतंत्रज्ञान महाविद्यालयांची ५० विद्यार्थी इतकी आहे (काही महाविद्यालयांमध्ये अतिरिक्त तुकड्या मंजूर आहेत).'
+              : 'At present University has 64 unaided affiliated Agriculture and Allied colleges offering degree programmes in Agriculture and Allied subjects on non-grant basis with intake capacity of 60 students in Agriculture, Horticulture and Agri. Business Management colleges; 40 students in Agril. Engineering and Food Technology; 50 students in Agril. Biotechnology and some of the colleges have additional division.'}
           </p>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed font-medium">
             {language === 'mr'

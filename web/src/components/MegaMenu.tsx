@@ -216,21 +216,27 @@ export const MegaMenu: React.FC = () => {
 
   const menuItems = Array.isArray(navMenuData) ? navMenuData : ((navMenuData as any).menu_items || []);
 
-  // Handle smooth anchor scrolling when clicking a homepage section link (/#section-id) while already on '/'
+  // Handle smooth anchor scrolling when clicking an anchor link (e.g. /#section-id or /path#section-id) on the current route
   const handleAnchorLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
     onDone?: () => void
   ) => {
     if (onDone) onDone();
-    if (href.startsWith('/#') && pathname === '/') {
-      const targetId = href.slice(2);
-      const el = document.getElementById(targetId);
-      if (el) {
-        e.preventDefault();
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (typeof window !== 'undefined') {
-          window.history.replaceState(null, '', href);
+    const hashIdx = href.indexOf('#');
+    if (hashIdx !== -1) {
+      const targetPath = href.slice(0, hashIdx) || '/';
+      const targetId = href.slice(hashIdx + 1);
+      const cleanPath = (pathname || '').replace(/\/$/, '') || '/';
+      const cleanTargetPath = targetPath.replace(/\/$/, '') || '/';
+      if (cleanPath === cleanTargetPath && targetId) {
+        const el = document.getElementById(targetId);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (typeof window !== 'undefined') {
+            window.history.replaceState(null, '', href);
+          }
         }
       }
     }
@@ -538,6 +544,24 @@ export const MegaMenu: React.FC = () => {
                                           <ArrowRight className="w-3.5 h-3.5 text-emerald-700 opacity-0 group-hover/link:opacity-100 group-hover/link:translate-x-1 transition-all flex-shrink-0 mt-0.5" />
                                         </Link>
                                       )}
+                                      {leaf.children && leaf.children.length > 0 && (
+                                        <ul className="mt-1 ml-3 pl-2.5 border-l-2 border-emerald-200/80 space-y-0.5">
+                                          {leaf.children.map((subLeaf: any, sIdx: number) => (
+                                            <li key={sIdx}>
+                                              <Link
+                                                href={subLeaf.href}
+                                                onClick={(e) => handleAnchorLinkClick(e, subLeaf.href, () => setActiveDropdown(null))}
+                                                className="group/sub flex items-center justify-between gap-1.5 text-[11.5px] xl:text-xs py-1 px-2 rounded-lg text-slate-600 hover:bg-emerald-50/70 hover:text-emerald-950 transition-colors"
+                                              >
+                                                <span className="font-medium group-hover/sub:font-semibold leading-snug flex-1 min-w-0 break-words">
+                                                  {getBilingual(subLeaf.title)}
+                                                </span>
+                                                <ArrowRight className="w-3 h-3 text-emerald-700 opacity-0 group-hover/sub:opacity-100 transition-opacity flex-shrink-0" />
+                                              </Link>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      )}
                                     </li>
                                   );
                                 })}
@@ -741,24 +765,46 @@ export const MegaMenu: React.FC = () => {
                                         <ExternalLink className="w-2.5 h-2.5 text-white/40 flex-shrink-0 ml-1" />
                                       </a>
                                     ) : (
-                                      <Link
-                                        key={lIdx}
-                                        href={leaf.href}
-                                        onClick={(e) =>
-                                          handleAnchorLinkClick(e, leaf.href, () => {
-                                            setIsMobileOpen(false);
-                                            setExpandedCategory(null);
-                                            setExpandedGroup(null);
-                                          })
-                                        }
-                                        className={`flex items-center justify-between px-2 py-1 rounded-md text-[11px] sm:text-xs transition-colors ${isLeafActive
-                                          ? 'bg-emerald-500/30 text-white font-semibold'
-                                          : 'text-white/85 hover:bg-white/10 hover:text-white'
-                                          }`}
-                                      >
-                                        <span className="line-clamp-1">{getBilingual(leaf.title)}</span>
-                                        <ArrowRight className="w-2.5 h-2.5 text-white/40 flex-shrink-0 ml-1" />
-                                      </Link>
+                                      <React.Fragment key={lIdx}>
+                                        <Link
+                                          href={leaf.href}
+                                          onClick={(e) =>
+                                            handleAnchorLinkClick(e, leaf.href, () => {
+                                              setIsMobileOpen(false);
+                                              setExpandedCategory(null);
+                                              setExpandedGroup(null);
+                                            })
+                                          }
+                                          className={`flex items-center justify-between px-2 py-1 rounded-md text-[11px] sm:text-xs transition-colors ${isLeafActive
+                                            ? 'bg-emerald-500/30 text-white font-semibold'
+                                            : 'text-white/85 hover:bg-white/10 hover:text-white'
+                                            }`}
+                                        >
+                                          <span className="line-clamp-1">{getBilingual(leaf.title)}</span>
+                                          <ArrowRight className="w-2.5 h-2.5 text-white/40 flex-shrink-0 ml-1" />
+                                        </Link>
+                                        {leaf.children && leaf.children.length > 0 && (
+                                          <div className="ml-3 pl-2 border-l border-emerald-400/35 space-y-0.5">
+                                            {leaf.children.map((subLeaf: any, sIdx: number) => (
+                                              <Link
+                                                key={sIdx}
+                                                href={subLeaf.href}
+                                                onClick={(e) =>
+                                                  handleAnchorLinkClick(e, subLeaf.href, () => {
+                                                    setIsMobileOpen(false);
+                                                    setExpandedCategory(null);
+                                                    setExpandedGroup(null);
+                                                  })
+                                                }
+                                                className="flex items-center justify-between px-2 py-1 rounded-md text-[11px] text-emerald-100/90 hover:bg-white/10 hover:text-white transition-colors"
+                                              >
+                                                <span className="line-clamp-1">{getBilingual(subLeaf.title)}</span>
+                                                <ArrowRight className="w-2.5 h-2.5 text-white/40 flex-shrink-0 ml-1" />
+                                              </Link>
+                                            ))}
+                                          </div>
+                                        )}
+                                      </React.Fragment>
                                     );
                                   })}
                                 </div>

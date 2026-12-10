@@ -77,8 +77,9 @@ import { LibraryOffCampusView } from '@/views/Library/LibraryOffCampusView';
 import { LibraryNewsEventsView } from '@/views/Library/LibraryNewsEventsView';
 import { LibraryContactView } from '@/views/Library/LibraryContactView';
 
-// Specialized Students Views (9 Unique Pages)
+// Specialized Students Views (10 Unique Pages)
 import { StudentAdmissionView } from '@/views/Students/StudentAdmissionView';
+import { StudentDiplomaEligibilityView } from '@/views/Students/StudentDiplomaEligibilityView';
 import { StudentSportsView } from '@/views/Students/StudentSportsView';
 import { StudentHostelsView } from '@/views/Students/StudentHostelsView';
 import { StudentCircularsView } from '@/views/Students/StudentCircularsView';
@@ -231,7 +232,7 @@ export default async function CatchAllPage({ params }: PageProps) {
     fullPath === 'education/diploma' ||
     fullPath === 'education/educoursediploma'
   ) {
-    return <CoursesCurriculumView pageData={page} subType="diploma" />;
+    return <CoursesCurriculumView key="diploma" pageData={page} subType="diploma" />;
   }
 
   // 8. Bachelors
@@ -240,7 +241,7 @@ export default async function CatchAllPage({ params }: PageProps) {
     fullPath === 'education/bachelors' ||
     fullPath === 'education/educoursebachlor'
   ) {
-    return <CoursesCurriculumView pageData={page} subType="bachelors" />;
+    return <CoursesCurriculumView key="bachelors" pageData={page} subType="bachelors" />;
   }
 
   // 9. Masters & Doctoral
@@ -254,16 +255,28 @@ export default async function CatchAllPage({ params }: PageProps) {
     fullPath === 'education/educoursemaster' ||
     fullPath === 'education/educoursedoctoral'
   ) {
-    return <CoursesCurriculumView pageData={page} subType="masters-doctoral" />;
+    return <CoursesCurriculumView key="masters-doctoral" pageData={page} subType="masters-doctoral" />;
   }
 
-  // 10. Diploma (Agril. Tech Schools)
+  // 10. Agricultural Technical Schools (Dedicated Page)
   if (
+    pageSlug === 'education-agricultural-technical-schools' ||
     pageSlug === 'education-diploma-schools' ||
+    fullPath === 'education/agricultural-technical-schools' ||
+    fullPath === 'agricultural-technical-schools' ||
     fullPath === 'education/diploma-schools' ||
     fullPath === 'education/edudiplomaschool'
   ) {
-    return <CoursesCurriculumView pageData={page} subType="diploma-schools" />;
+    return <CoursesCurriculumView key="agricultural-technical-schools" pageData={page} subType="agricultural-technical-schools" />;
+  }
+
+  // 10b. Agricultural Polytechnics (Dedicated Page)
+  if (
+    pageSlug === 'education-agricultural-polytechnics' ||
+    fullPath === 'education/agricultural-polytechnics' ||
+    fullPath === 'agricultural-polytechnics'
+  ) {
+    return <CoursesCurriculumView key="agricultural-polytechnics" pageData={page} subType="agricultural-polytechnics" />;
   }
 
   // 11. Certificate Courses
@@ -320,7 +333,15 @@ export default async function CatchAllPage({ params }: PageProps) {
     return <StudentsHubView pageData={page} />;
   }
 
-  // 14b. Specialized Students Submenu & Internal Pages (9 Unique Designs)
+  // 14b. Specialized Students Submenu & Internal Pages (10 Unique Designs)
+  if (
+    pageSlug === 'student-diploma-eligibility' ||
+    fullPath === 'students/diploma-eligibility' ||
+    fullPath === 'student/diploma-eligibility'
+  ) {
+    return <StudentDiplomaEligibilityView pageData={page} />;
+  }
+
   if (
     pageSlug === 'student-admission-procedure' ||
     fullPath === 'students/admission' ||

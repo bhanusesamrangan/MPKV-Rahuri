@@ -1,0 +1,81 @@
+{
+  "menuId": "menu_students",
+  "parentMenu": {
+    "id": "menu_students",
+    "title": {
+      "en": "Students",
+      "mr": "विद्यार्थी"
+    }
+  },
+  "submenuGroup": {
+    "en": "Admission Eligibility",
+    "mr": "प्रवेश पात्रता निकष"
+  },
+  "scrapedAt": "2026-12-10T08:55:00+00:00",
+  "slug": "student-diploma-eligibility",
+  "url": "https://mpkv.ac.in/StaticPdf/EligibilityDiploma.pdf",
+  "route": "/students/diploma-eligibility",
+  "sourcePage": "StaticPdf/EligibilityDiploma.pdf",
+  "title": {
+    "en": "Diploma Eligibility",
+    "mr": "पदविका पात्रता"
+  },
+  "breadcrumb": [
+    {
+      "title": {
+        "en": "Home",
+        "mr": "मुख्यपृष्ठ"
+      },
+      "href": "/"
+    },
+    {
+      "title": {
+        "en": "Students",
+        "mr": "विद्यार्थी"
+      },
+      "href": "/students"
+    },
+    {
+      "title": {
+        "en": "Diploma Eligibility",
+        "mr": "पदविका पात्रता"
+      },
+      "href": "/students/diploma-eligibility"
+    }
+  ],
+  "hero": {
+    "badge": {
+      "en": "Students Corner • Admission Eligibility",
+      "mr": "विद्यार्थी दालन • प्रवेश पात्रता निकष"
+    },
+    "title": {
+      "en": "Agricultural Diploma Course Admission Eligibility",
+      "mr": "कृषि पदविका अभ्यासक्रम प्रवेश पात्रता"
+    },
+    "subtitle": {
+      "en": "Official university admission eligibility criteria prescribed for the 2-year Marathi medium Diploma in Agricultural Technology across MPKV Rahuri.",
+      "mr": "महात्मा फुले कृषि विद्यापीठ, राहुरी अंतर्गत २ वर्षांच्या कृषि तंत्र पदविका (मराठी माध्यम) अभ्यासक्रमासाठी अधिकृत प्रवेश पात्रता निकष."
+    }
+  },
+  "officialPdf": "/media/docs/students/eligibility_diploma.pdf",
+  "criteria": [
+    {
+      "srNo": {
+        "en": "1",
+        "mr": "१"
+      },
+      "course": {
+        "en": "Diploma in Agricultural Technology (Marathi Medium)",
+        "mr": "कृषि तंत्र पदविका (मराठी माध्यम)"
+      },
+      "duration": {
+        "en": "2 Years",
+        "mr": "२ वर्ष"
+      },
+      "eligibility": {
+        "en": "Candidate must have passed the Secondary School Certificate Examination (Std. 10th or equivalent examination) of the Maharashtra State Board of Secondary and Higher Secondary Education.",
+        "mr": "उमेदवार महाराष्ट्रातील माध्यमिक व उच्च माध्यमिक शालांत परिक्षा मंडळाची माध्यमिक शालांत परिक्षा (इयत्ता १० वी किंवा समकक्ष परिक्षा उत्तीर्ण)"
+      }
+    }
+  ]
+}

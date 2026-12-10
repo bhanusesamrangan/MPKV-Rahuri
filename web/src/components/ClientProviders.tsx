@@ -19,9 +19,6 @@ export default function ClientProviders({ children }: { children: React.ReactNod
         {/* Instant zero-delay scroll to top manager on any page navigation */}
         <InstantPageScrollManager />
 
-        {/* Global Print and Excel Export options for all tables across the portal */}
-        <GlobalTablePrintExcelEnhancer />
-
         {/* Aesthetic MPKV Logo Preloader on initial open/refresh */}
         <SitePreloader />
 
@@ -45,6 +42,9 @@ export default function ClientProviders({ children }: { children: React.ReactNod
 
           {/* Floating Scroll to Top Action Button */}
           <ScrollToTop />
+
+          {/* Global Print and Excel Export options for all tables across the portal (mounted after main content so hydration completes cleanly) */}
+          <GlobalTablePrintExcelEnhancer />
         </div>
       </AccessibilityProvider>
     </LanguageProvider>

@@ -1,0 +1,224 @@
+{
+  "slug": "education-agricultural-polytechnics",
+  "url": "https://mpkv.ac.in/Education/EduCourseDiploma",
+  "route": "/education/agricultural-polytechnics",
+  "sourcePage": "Education/EduCourseDiploma",
+  "title": {
+    "en": "Agricultural Polytechnics",
+    "mr": "कृषि तंत्रनिकेतने"
+  },
+  "menuId": "menu_education",
+  "parentMenu": {
+    "id": "menu_education",
+    "title": {
+      "en": "Education",
+      "mr": "शिक्षण"
+    }
+  },
+  "submenuGroup": {
+    "en": "Courses & Curricula",
+    "mr": "अभ्यासक्रम व पदव्या"
+  },
+  "breadcrumb": [
+    {
+      "title": {
+        "en": "Home",
+        "mr": "मुख्यपृष्ठ"
+      },
+      "href": "/"
+    },
+    {
+      "title": {
+        "en": "Education",
+        "mr": "शिक्षण"
+      },
+      "href": "/education/at-a-glance"
+    },
+    {
+      "title": {
+        "en": "Courses & Curricula",
+        "mr": "अभ्यासक्रम व पदव्या"
+      },
+      "href": "/education/diploma"
+    },
+    {
+      "title": {
+        "en": "Agricultural Polytechnics",
+        "mr": "कृषि तंत्रनिकेतने"
+      },
+      "href": "/education/agricultural-polytechnics"
+    }
+  ],
+  "hero": {
+    "title": {
+      "en": "Agricultural Polytechnics",
+      "mr": "कृषि तंत्रनिकेतने"
+    },
+    "subtitle": {
+      "en": "3-Year (6 Semesters) English-medium Diploma in Agricultural Polytechnic offered across 1 constituent and 21 non-grant Agricultural Polytechnics.",
+      "mr": "1 घटक व 21 विनाअनुदानित कृषि तंत्रनिकेतनांतून चालविला जाणारा ३ वर्षे मुदतीचा इंग्रजी माध्यम कृषि तंत्रनिकेतन पदविका अभ्यासक्रम."
+    },
+    "badge": {
+      "en": "1 Constituent | 21 Affiliated Polytechnics | 3-Year English Diploma",
+      "mr": "1 घटक | 21 संलग्न तंत्रनिकेतने | ३ वर्षे इंग्रजी पदविका"
+    }
+  },
+  "constituentPolytechnics": [
+    {
+      "sr": "1",
+      "name": "Agriculture Polytechnic, Kashti Tal. Malegaon Dist. Nashik-423 206",
+      "intake": "40",
+      "phone": "9423784535",
+      "email": "agripolytechnickashti@gmail.com"
+    }
+  ],
+  "affiliatedPolytechnics": [
+    {
+      "sr": "1",
+      "name": "Agriculture Polytechnic, Baramati, Tal. Baramati, Dist. Pune- 413 102",
+      "intake": "80",
+      "phone": "(02112)-25518/255618 9921587143",
+      "email": "agripolybaramati@rediffmail.com"
+    },
+    {
+      "sr": "2",
+      "name": "Agriculture Polytechnic, Maldad, Tal. Sangamner, Dist. Ahilyanagar- 422 608",
+      "intake": "40",
+      "phone": "9075559119/9766200211/9689986359",
+      "email": "shramshaktipoly@gmail.com"
+    },
+    {
+      "sr": "3",
+      "name": "Agriculture Polytechnic, Loni, Tal. Rahata, Dist. Ahilyanagar- 413 713",
+      "intake": "40",
+      "phone": "(02422)-273684 8766880966",
+      "email": "iads@pravara.in"
+    },
+    {
+      "sr": "4",
+      "name": "Agriculture Polytechnic, Jamgaon, Tal. Parner, Dist. Ahilyanagar- 414 103",
+      "intake": "40",
+      "phone": "(02488)-273225 9850223637",
+      "email": "jamgaon.mmsnr@gmail.com"
+    },
+    {
+      "sr": "5",
+      "name": "Agriculture Polytechnic, Narayangaon, Tal. Junnar, Dist. Pune- 410 504",
+      "intake": "40",
+      "phone": "9860492070/9730804768",
+      "email": "maliprashikshan@rediffmail.com principalgmkrishi@gmail.com"
+    },
+    {
+      "sr": "6",
+      "name": "Agriculture Polytechnic, Ekhatpur, Tal. Sangola, Dist. Solapur- 413 307",
+      "intake": "40",
+      "phone": "9766827249/8459572193",
+      "email": "krushiekhatpur@gmail.com"
+    },
+    {
+      "sr": "7",
+      "name": "Agriculture Polytechnic, Wadala, Tal. North Solapur, Dist. Solapur- 413 222",
+      "intake": "40",
+      "phone": "9960200109",
+      "email": "lokagridiploma@gmail.com"
+    },
+    {
+      "sr": "8",
+      "name": "Agriculture Polytechnic, Phaltan, Tal. Phaltan, Dist. Satara- 415 523",
+      "intake": "40",
+      "phone": "9881265972",
+      "email": "psiaphn@gmail.com"
+    },
+    {
+      "sr": "9",
+      "name": "Agriculture Polytechnic, Khandala, Tal. Khandala, Dist. Satara- 412 801",
+      "intake": "40",
+      "phone": "9850118728",
+      "email": "rdkapkhandala@gmail.com"
+    },
+    {
+      "sr": "10",
+      "name": "Agriculture Polytechnic, Aatpadi, Tal. Aatpadi, Dist. Sangali- 415 301",
+      "intake": "40",
+      "phone": "(02343)-220562 9890808952",
+      "email": "manganga.krishi@gmail.com"
+    },
+    {
+      "sr": "11",
+      "name": "Agriculture Polytechnic, Gargoti, Tal. Bhudargad, Dist. Kolhapur- 416 209",
+      "intake": "40",
+      "phone": "7350573464",
+      "email": "krushitngrt@gmail.com"
+    },
+    {
+      "sr": "12",
+      "name": "Agriculture Polytechnic, Wakod, Tal. Jamner, Dist. Jalgaon- 425 201",
+      "intake": "80",
+      "phone": "8308035989",
+      "email": "gktnwakod@gmail.com"
+    },
+    {
+      "sr": "13",
+      "name": "Agriculture Polytechnic, Chachadgaon, Tal.- Dindori, Dist. Nashik",
+      "intake": "40",
+      "phone": "(053) 2574511 2573422",
+      "email": "ndmvpsamajnashik@yahoo.co.in"
+    },
+    {
+      "sr": "14",
+      "name": "Agriculture Polytechnic, Dhanore, Tal. Yeola, Dist. Nashik",
+      "intake": "40",
+      "phone": "02559-225001",
+      "email": "eduyeola@gmail.com"
+    },
+    {
+      "sr": "15",
+      "name": "Agriculture Polytechnic, Mirajgaon, Tal. Karjat, Dist. Ahilyanagar",
+      "intake": "40",
+      "phone": "7057932125",
+      "email": "agripolytechnicmirajgaon2026@gmail.com"
+    },
+    {
+      "sr": "16",
+      "name": "Agriculture Polytechnic, Takli Dhokeshwar, Tal. Parner, Dist. Ahilyanagar",
+      "intake": "40",
+      "phone": "9552522169/9309863406",
+      "email": "sampadaagripoly@gmail.com"
+    },
+    {
+      "sr": "17",
+      "name": "Agriculture Polytechnic, Parite, Dist. Kolhapur",
+      "intake": "40",
+      "phone": "9579722510",
+      "email": "prinagripolytechparite@gmail.com"
+    },
+    {
+      "sr": "18",
+      "name": "Agriculture Polytechnic, Malwadi (Bota), Tal. Sangamner, Dist. Ahilyanagar",
+      "intake": "40",
+      "phone": "7588094642/8421210457",
+      "email": "ktndolasane@gmail.com"
+    },
+    {
+      "sr": "19",
+      "name": "Agriculture Polytechnic, Banpuri, Tal. Patan, Dist. Satara",
+      "intake": "40",
+      "phone": "9975233273/9975096075",
+      "email": "mokashiagridiploma@gmail.com"
+    },
+    {
+      "sr": "20",
+      "name": "Agriculture Polytechnic, Dattawad-Ghosarwad, Tal. Shirol, Dist. Kolhapur",
+      "intake": "40",
+      "phone": "8530578108",
+      "email": "agripolytech123@gmail.com"
+    },
+    {
+      "sr": "21",
+      "name": "Agriculture Polytechnic, Kagal, Tal. Kagal, Dist. Kolhapur",
+      "intake": "40",
+      "phone": "9890584623",
+      "email": "principalapkagal@gmail.com"
+    }
+  ]
+}
