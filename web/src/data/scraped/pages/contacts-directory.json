@@ -3,7 +3,7 @@
   "url": "https://mpkv.ac.in/Officers/Contacts",
   "route": "/Officers/Contacts",
   "sourcePage": "contacts-directory",
-  "scrapedAt": "2026-11-27T06:19:37.344113+00:00",
+  "scrapedAt": "2026-12-17T10:48:00+00:00",
   "menuId": "menu_contacts",
   "parentMenu": {
     "id": "menu_contacts",
@@ -38,12 +38,12 @@
       "mr": "विद्यापीठ अधिकृत संपर्क व मदत कक्ष"
     },
     "subtitle": {
-      "en": "Direct campus telephone directory for ATIC, Seed Availability, Admissions, Planting Material, Guest Houses, Farm Machinery, Fertilizers, Security & Administration.",
-      "mr": "ॲटिक (ATIC), बियाणे उपलब्धता, प्रवेश प्रक्रिया, रोपवाटिका, अतिथीगृहे, अवजारे, खते, सुरक्षा व प्रशासन कार्यालयांचे थेट दूरध्वनी क्रमांक."
+      "en": "Direct campus mobile helplines & official email directory for Seed Sale Center, Nursery / Planting Material, ATIC, FIM, Admission, Security Office, Bio-fertilizers & Phule Micrograde, Guest House & Administration.",
+      "mr": "बियाणे विक्री केंद्र, रोपवाटिका / लागवड साहित्य, ॲटिक (ATIC), FIM, प्रवेश प्रक्रिया, सुरक्षा कार्यालय, जैविक खते व फुले मायक्रोग्रेड, अतिथीगृह व प्रशासन विभागांचे थेट मोबाईल क्रमांक व ई-मेल."
     },
     "badge": {
-      "en": "STD Code: 02426 • 9 Direct Desks",
-      "mr": "STD कोड: ०२४२६ • ९ थेट संपर्क कक्ष"
+      "en": "9 Direct Desks • Mobile & Email Helplines",
+      "mr": "९ थेट संपर्क कक्ष • मोबाईल व ई-मेल"
     }
   },
   "address": {
@@ -64,10 +64,11 @@
         "en": "ATIC (Agricultural Technology Information Centre)",
         "mr": "ॲटिक (कृषी तंत्रज्ञान माहिती केंद्र)"
       },
-      "rawContact": "02426-243861",
+      "rawContact": "9405267867",
       "numbers": [
-        "02426-243861"
+        "9405267867"
       ],
+      "emails": [],
       "internalHref": "/extension/atic",
       "note": {
         "en": "Single-window farm advisory, publications & query desk",
@@ -78,31 +79,35 @@
       "srNo": 2,
       "category": "Farmer & Seeds",
       "particulars": {
-        "en": "Seed Availability",
-        "mr": "बियाणे उपलब्धता"
+        "en": "Seed Sale Center",
+        "mr": "बियाणे विक्री केंद्र (Seed Sale Center)"
       },
-      "rawContact": "02426-243345, 243279, 243051",
+      "rawContact": "9762576399, csseed.mpkv@yahoo.co.in",
       "numbers": [
-        "02426-243345",
-        "02426-243279",
-        "02426-243051"
+        "9762576399"
+      ],
+      "emails": [
+        "csseed.mpkv@yahoo.co.in"
       ],
       "internalHref": "/seeds-availability",
       "note": {
         "en": "Central Seed Processing Plant & certified seed procurement",
-        "mr": "मध्यवर्ती बियाणे प्रक्रिया केंद्र व प्रमाणित बियाणे"
+        "mr": "मध्यवर्ती बियाणे विक्री केंद्र व प्रमाणित बियाणे उपलब्धता"
       }
     },
     {
       "srNo": 3,
       "category": "Academics & Admin",
       "particulars": {
-        "en": "Admission Process",
-        "mr": "प्रवेश प्रक्रिया"
+        "en": "Admission",
+        "mr": "प्रवेश प्रक्रिया (Admission)"
       },
-      "rawContact": "02426-243215",
+      "rawContact": "9422084338, dracdmpkv2013@rediffmail.com",
       "numbers": [
-        "02426-243215"
+        "9422084338"
+      ],
+      "emails": [
+        "dracdmpkv2013@rediffmail.com"
       ],
       "internalHref": "/students/admission",
       "note": {
@@ -114,17 +119,21 @@
       "srNo": 4,
       "category": "Farmer & Seeds",
       "particulars": {
-        "en": "Planting Material",
-        "mr": "रोपे व कलमे (लागवड साहित्य)"
+        "en": "Nursery / Planting Material",
+        "mr": "रोपवाटिका / लागवड साहित्य (Nursery / Planting Material)"
       },
-      "rawContact": "02426-243338",
+      "rawContact": "7588591476, 8329628725, hortfarmnurserympkv@gmail.com",
       "numbers": [
-        "02426-243338"
+        "7588591476",
+        "8329628725"
+      ],
+      "emails": [
+        "hortfarmnurserympkv@gmail.com"
       ],
       "internalHref": "/nursery-stock",
       "note": {
-        "en": "Central Nursery, Seed Department & grafted fruit saplings",
-        "mr": "मध्यवर्ती रोपवाटिका, बियाणे विभाग व कलमे"
+        "en": "Central Nursery, Horticulture Farm & grafted fruit saplings",
+        "mr": "मध्यवर्ती रोपवाटिका, उद्यानविद्या प्रक्षेत्र व कलमे"
       }
     },
     {
@@ -134,10 +143,11 @@
         "en": "Security Office",
         "mr": "सुरक्षा कार्यालय"
       },
-      "rawContact": "02426-243271",
+      "rawContact": "9423437732",
       "numbers": [
-        "02426-243271"
+        "9423437732"
       ],
+      "emails": [],
       "internalHref": "",
       "note": {
         "en": "Central Campus vigilance & campus security desk",
@@ -148,29 +158,35 @@
       "srNo": 6,
       "category": "Farmer & Seeds",
       "particulars": {
-        "en": "Farm Machinery",
-        "mr": "कृषी अवजारे व यंत्रे"
+        "en": "FIM (Farm Implements & Machinery)",
+        "mr": "कृषी अवजारे व यंत्रे (FIM)"
       },
-      "rawContact": "02426-243219",
+      "rawContact": "9823702197, fimmpkv@gmail.com",
       "numbers": [
-        "02426-243219"
+        "9823702197"
+      ],
+      "emails": [
+        "fimmpkv@gmail.com"
       ],
       "internalHref": "/farm-implements",
       "note": {
         "en": "Agricultural Engineering implements & machinery workshop",
-        "mr": "कृषी अभियांत्रिकी अवजारे व यंत्र निर्मिती"
+        "mr": "कृषी अभियांत्रिकी अवजारे व यंत्र निर्मिती केंद्र"
       }
     },
     {
       "srNo": 7,
       "category": "Farmer & Seeds",
       "particulars": {
-        "en": "Fertilizers",
-        "mr": "खते व सूक्ष्म अन्नद्रव्ये"
+        "en": "Bio-fertilizers & Phule Micrograde",
+        "mr": "जैविक खते व फुले मायक्रोग्रेड (Bio-fertilizers & Phule Micrograde)"
       },
-      "rawContact": "02426-243231",
+      "rawContact": "7709754233, hodppam.mpkv@gmail.com",
       "numbers": [
-        "02426-243231"
+        "7709754233"
+      ],
+      "emails": [
+        "hodppam.mpkv@gmail.com"
       ],
       "internalHref": "/farmer/bio-fertilizers",
       "note": {
@@ -182,13 +198,15 @@
       "srNo": 8,
       "category": "Campus & Security",
       "particulars": {
-        "en": "Guest Houses",
-        "mr": "विद्यापीठ अतिथीगृहे"
+        "en": "Guest House",
+        "mr": "विद्यापीठ अतिथीगृह (Guest House)"
       },
-      "rawContact": "02426-243358, 243235",
+      "rawContact": "8275440326, arofm01@gmail.com",
       "numbers": [
-        "02426-243358",
-        "02426-243235"
+        "8275440326"
+      ],
+      "emails": [
+        "arofm01@gmail.com"
       ],
       "internalHref": "/guest-house",
       "note": {
@@ -207,6 +225,7 @@
       "numbers": [
         "02426-243366"
       ],
+      "emails": [],
       "internalHref": "/administration",
       "note": {
         "en": "Central Registrar Office & general administrative enquiries",

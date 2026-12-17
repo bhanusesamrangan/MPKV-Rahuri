@@ -327,8 +327,8 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       icon: Globe2,
       descEn: 'Preserving wild landraces, traditional heirloom seeds, and pure livestock breeds (Khillar, Osmanabadi, Deccani).',
       descMr: 'स्थानिक दुर्मीळ बियाणे, रानभाज्या आणि शुद्ध देशी पशुधनाच्या जातींचे (खिल्लार, उस्मानाबादी, दख्खनी) संवर्धन.',
-      tagsEn: ['342+ Varieties Genetic Vault', 'Indigenous Breeds (Khillar, Osmanabadi)', 'Wild Landraces & Traditional Seeds'],
-      tagsMr: ['३४२+ वाणांचे जनुक बँक संरक्षण', 'देशी पशुधन (खिल्लार, उस्मानाबादी)', 'रानभाज्या व पारंपरिक बियाणे संवर्धन'],
+      tagsEn: ['342 Varieties Genetic Vault', 'Indigenous Breeds (Khillar, Osmanabadi)', 'Wild Landraces & Traditional Seeds'],
+      tagsMr: ['३४२ वाणांचे जनुक बँक संरक्षण', 'देशी पशुधन (खिल्लार, उस्मानाबादी)', 'रानभाज्या व पारंपरिक बियाणे संवर्धन'],
       targetMetricEn: 'Registry: 1,500+ Landrace Accessions Conserved',
       targetMetricMr: 'नोंदणी: १,५००+ स्थानिक वाण व जनुकीय नमुने',
       leadUnitsEn: 'Botany Section & Livestock Research Station',
@@ -453,12 +453,12 @@ export const ResearchThrustAreasView: React.FC<ResearchThrustAreasViewProps> = (
       pointsEn: [
         'Carbon-neutral Integrated Farming System (IFS) models adopted across 10 Western Maharashtra districts.',
         '100% digital trace of breeder seed multiplications with FPOs and seed cooperatives.',
-        'Comprehensive genetic registry and digital gene bank for all 342+ released varieties.'
+        'Comprehensive genetic registry and digital gene bank for all 342 released varieties.'
       ],
       pointsMr: [
         'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत कार्बन-तटस्थ एकात्मिक शेती पद्धती मॉडेल्सचा अवलंब.',
         'शेतकरी उत्पादक कंपन्यांसोबत (FPOs) मूलभूत बियाणे वितरणाचे १००% डिजिटल ट्रॅकिंग.',
-        'विद्यापीठाच्या सर्व ३४२+ अधिक वाणांचे डिजिटल जनुक बँक व बौद्धिक संपदा संरक्षण.'
+        'विद्यापीठाच्या सर्व ३४२ वाणांचे डिजिटल जनुक बँक व बौद्धिक संपदा संरक्षण.'
       ]
     }
   ];

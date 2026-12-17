@@ -6,6 +6,7 @@ import {
   Home,
   ChevronRight,
   Phone,
+  Mail,
   MapPin,
   Search,
   Copy,
@@ -26,6 +27,7 @@ interface DeskItem {
   particulars: { en: string; mr: string };
   rawContact: string;
   numbers: string[];
+  emails?: string[];
   internalHref?: string;
   note: { en: string; mr: string };
 }
@@ -55,6 +57,7 @@ export const ContactsView: React.FC<{ pageData: any }> = ({ pageData }) => {
         d.particulars.en.toLowerCase().includes(q) ||
         d.particulars.mr.includes(q) ||
         d.rawContact.toLowerCase().includes(q) ||
+        (d.emails || []).some((em) => em.toLowerCase().includes(q)) ||
         d.note.en.toLowerCase().includes(q);
       return okCat && okQ;
     });
@@ -158,7 +161,7 @@ export const ContactsView: React.FC<{ pageData: any }> = ({ pageData }) => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={language === 'mr' ? 'विभाग किंवा नंबर शोधा...' : 'Search desk or phone...'}
+              placeholder={language === 'mr' ? 'विभाग, मोबाईल किंवा ई-मेल शोधा...' : 'Search desk, phone or email...'}
               className="pl-10 pr-4 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm w-full md:w-64 focus:outline-emerald-700"
             />
           </div>
@@ -201,11 +204,39 @@ export const ContactsView: React.FC<{ pageData: any }> = ({ pageData }) => {
                         <span>{num}</span>
                       </a>
                       <button
+                        type="button"
                         onClick={() => copyNum(num)}
                         title="Copy number"
-                        className="text-stone-400 hover:text-emerald-800 ml-1"
+                        className="text-stone-400 hover:text-emerald-800 ml-1 cursor-pointer"
                       >
                         {copiedTxt === num ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  ))}
+
+                  {(d.emails || []).map((em) => (
+                    <div
+                      key={em}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-200/90 max-w-full"
+                    >
+                      <a
+                        href={`mailto:${em}`}
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-amber-950 hover:text-amber-700 break-all"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                        <span>{em}</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => copyNum(em)}
+                        title="Copy email"
+                        className="text-stone-400 hover:text-amber-900 ml-1 shrink-0 cursor-pointer"
+                      >
+                        {copiedTxt === em ? (
                           <Check className="w-3.5 h-3.5 text-emerald-600" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />

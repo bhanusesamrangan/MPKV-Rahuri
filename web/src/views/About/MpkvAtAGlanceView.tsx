@@ -84,7 +84,7 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
       badgeBg: 'bg-sky-100 text-sky-900 border-sky-300'
     },
     {
-      value: '270+',
+      value: '342',
       unit: language === 'mr' ? 'वाण' : 'Varieties',
       label: { en: 'High-Yielding Crop Varieties', mr: 'उच्चोत्पादक पीक वाण विकसित' },
       sub: { en: '1,577+ Technologies & 39 Implements', mr: '१,५७७+ तंत्रज्ञान शिफारशी व ३९ कृषी अवजारे' },
@@ -221,8 +221,8 @@ export const MpkvAtAGlanceView: React.FC<MpkvAtAGlanceViewProps> = ({ pageData }
           mr: '४ राज्यस्तरीय पीक विशेष केंद्रे: पाडेगाव (ऊस), महाबळेश्वर (गहू तांबेरा), जळगाव (कापूस), पिंपळगाव बसवंत (कांदा व द्राक्ष).'
         },
         {
-          en: '270+ improved high-yielding crop varieties and hybrids released for field crops, horticulture, and commercial agriculture.',
-          mr: 'अन्नधान्य, कडधान्ये, गळीत धान्ये, ऊस, फळझाडे व भाजीपाला पिकांचे २७० हून अधिक सुधारित व संकरित वाण प्रसारित.'
+          en: '342 improved high-yielding crop varieties and hybrids released for field crops, horticulture, and commercial agriculture.',
+          mr: 'अन्नधान्य, कडधान्ये, गळीत धान्ये, ऊस, फळझाडे व भाजीपाला पिकांचे ३४२ सुधारित व संकरित वाण प्रसारित.'
         },
         {
           en: '1,577+ scientific research recommendations and farm technologies endorsed by Joint AGRESCO for farming communities.',

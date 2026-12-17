@@ -46,14 +46,14 @@ export const UniversityBentoGrid: React.FC = () => {
     },
     {
       id: 'research',
-      kicker: language === 'mr' ? 'संशोधन • २७०+ वाण व १३+ पेटंट्स' : 'Research • 270+ Varieties & Patents',
+      kicker: language === 'mr' ? 'संशोधन • ३४२ वाण व १३+ पेटंट्स' : 'Research • 342 Varieties & Patents',
       image: '/media/images/crop_breeding_mpkv.jpg',
       imageAlt: 'Phule Revati Sorghum Panicles — MPKV Rahuri Crop Breeding & Seed Heritage',
       imageClass: 'object-center',
       title: language === 'mr' ? 'पीक पैदास, बियाणे तंत्रज्ञान व पेटंट्स' : 'Crop Breeding, Seed Heritage & Patents',
       desc: language === 'mr'
-        ? '२७०+ सुधारित वाण (फुले वरदान, समाधान, भगवा), PPV&FRA राष्ट्रीय विक्रमी नोंदणी (१२१ वाण) व २७ संशोधन केंद्रे.'
-        : 'Over 270 notified crop varieties, national PPV&FRA record holder (121 varieties registered), and 27 stations.',
+        ? '३४२ सुधारित वाण (फुले वरदान, समाधान, भगवा), PPV&FRA राष्ट्रीय विक्रमी नोंदणी (१२१ वाण) व २७ संशोधन केंद्रे.'
+        : '342 notified crop varieties, national PPV&FRA record holder (121 varieties registered), and 27 stations.',
       link: '/research/varieties',
       linkText: language === 'mr' ? 'वाण व तंत्रज्ञान' : 'View Varieties',
       styles: {
@@ -153,7 +153,7 @@ export const UniversityBentoGrid: React.FC = () => {
       label: language === 'mr' ? '५ कृषी हवामान विभागांत विस्तार' : 'Across 5 Agro-Climatic Zones',
     },
     {
-      value: language === 'mr' ? '२७०+ वाण' : '270+ Varieties',
+      value: language === 'mr' ? '३४२ वाण' : '342 Varieties',
       label: language === 'mr' ? '१,५७७+ तंत्रज्ञान व ३९ अवजारे' : '1,577+ Tech & 39 Implements',
     },
   ];

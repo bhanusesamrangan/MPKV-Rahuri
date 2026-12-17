@@ -35,6 +35,8 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { ResearchBreadcrumb } from './components/ResearchBreadcrumb';
 import { ResearchHero } from './components/ResearchHero';
+import { VarietiesHeaderSlider } from './components/VarietiesHeaderSlider';
+import { AgriAppsShowcase } from '@/views/HomePage/components/AgriAppsShowcase';
 
 interface ResearchAtAGlanceViewProps {
   pageData?: any;
@@ -57,7 +59,7 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
       badgeColor: 'bg-emerald-100 text-emerald-950 border-emerald-300'
     },
     {
-      value: '342+',
+      value: '342',
       labelMr: 'विकसित पीक वाण',
       labelEn: 'Varieties',
       subMr: 'सुधारित व संकरित पीक वाण',
@@ -460,16 +462,17 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
           mr: 'दृष्टीक्षेपात संशोधन — संशोधन संचालनालय, राहुरी'
         }}
         subtitle={{
-          en: 'Guiding Western Maharashtra through 27 research stations across 5 agro-climatic zones, 82 Non-Plan State schemes, 45 ICAR-AICRP projects, 342+ released varieties, 1,907+ agro technologies, 13 patents, and 60 farm implements.',
-          mr: 'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत २७ संशोधन केंद्रे, ८२ राज्य शासन योजना, ४५ अखिल भारतीय समन्वित प्रकल्प, ३४२+ सुधारित वाण, १९०७+ तंत्रज्ञान शिफारसी, १३ पेटंट्स आणि ६० शेती अवजारांच्या माध्यमातून कृषी क्रांती.'
+          en: 'Guiding Western Maharashtra through 27 research stations across 5 agro-climatic zones, 82 Non-Plan State schemes, 45 ICAR-AICRP projects, 342 released varieties, 1,907+ agro technologies, 13 patents, and 60 farm implements.',
+          mr: 'पश्चिम महाराष्ट्रातील १० जिल्ह्यांत २७ संशोधन केंद्रे, ८२ राज्य शासन योजना, ४५ अखिल भारतीय समन्वित प्रकल्प, ३४२ सुधारित वाण, १९०७+ तंत्रज्ञान शिफारसी, १३ पेटंट्स आणि ६० शेती अवजारांच्या माध्यमातून कृषी क्रांती.'
         }}
         quickChips={[
           { label: language === 'mr' ? '२७ संशोधन केंद्रे' : '27 Research Stations', icon: MapPin },
-          { label: language === 'mr' ? '३४२+ विकसित वाण' : '342+ Varieties', icon: Sprout },
+          { label: language === 'mr' ? '३४२ विकसित वाण' : '342 Varieties', icon: Sprout },
           { label: language === 'mr' ? '१,९०७+ तंत्रज्ञान शिफारसी' : '1,907+ Agro Technologies', icon: CheckCircle2 },
           { label: language === 'mr' ? '१३ नोंदणीकृत पेटंट्स' : '13 Patents', icon: Award },
           { label: language === 'mr' ? '६० शेती अवजारे' : '60 Implements', icon: Wrench }
         ]}
+        rightSlot={<VarietiesHeaderSlider varieties={allLiveVarieties} />}
       />
 
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-6 sm:py-8 space-y-12">
@@ -956,6 +959,11 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
 
         </div>
 
+      </div>
+
+      {/* Advance Digital Agriculture — Same Showcase Section as Home Page */}
+      <div id="advance-digital-agriculture" className="w-full scroll-mt-24">
+        <AgriAppsShowcase />
       </div>
     </div>
   );

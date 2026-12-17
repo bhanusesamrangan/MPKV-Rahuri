@@ -486,8 +486,8 @@ export const ResearchPatentsView: React.FC<ResearchPatentsViewProps> = () => {
             </h3>
             <p className="text-xs sm:text-sm text-stone-700 max-w-2xl leading-relaxed font-medium">
               {language === 'mr'
-                ? '३५ विकसित शेती अवजारे व ३४२+ अधिकृत पीक वाणांची संपूर्ण यादी.'
-                : 'Browse our catalog of 35 engineered agricultural implements and 342+ released crop varieties.'}
+                ? '३५ विकसित शेती अवजारे व ३४२ अधिकृत पीक वाणांची संपूर्ण यादी.'
+                : 'Browse our catalog of 35 engineered agricultural implements and 342 released crop varieties.'}
             </p>
           </div>
 
@@ -503,7 +503,7 @@ export const ResearchPatentsView: React.FC<ResearchPatentsViewProps> = () => {
               href="/research/varieties"
               className="px-5 py-2.5 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm transition-all border border-emerald-300 shadow-2xs inline-flex items-center gap-2"
             >
-              <span>{language === 'mr' ? 'पीक वाण (३४२+)' : 'Crop Varieties (342+)'}</span>
+              <span>{language === 'mr' ? 'पीक वाण (३४२)' : 'Crop Varieties (342)'}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

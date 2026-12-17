@@ -205,18 +205,18 @@ export const ResearchVarietiesView: React.FC<ResearchVarietiesViewProps> = ({ pa
 
       <ResearchHero
         theme="varieties"
-        badge={{ en: '342+ Released Varieties Catalog', mr: '३४२+ अधिकृत विकसित पीक वाण' }}
+        badge={{ en: '342 Released Varieties Catalog', mr: '३४२ अधिकृत विकसित पीक वाण' }}
         title={{
           en: 'Released Crop Varieties — Official Variety Bulletins',
           mr: 'विकसित पीक वाण — अधिकृत माहितीपत्रक व शिफारसीत वाण'
         }}
         subtitle={{
-          en: 'Comprehensive repository of over 342 high-yielding, pest-tolerant crop varieties and hybrids released by MPKV Rahuri with verified Marathi and English bulletins.',
-          mr: 'म.फु.कृ.वि. राहुरीने विकसित केलेल्या ३४२ हून अधिक सुधारित व संकरित पीक वाणांचे अधिकृत मराठी व इंग्रजी माहितीपत्रक.'
+          en: 'Comprehensive repository of 342 high-yielding, pest-tolerant crop varieties and hybrids released by MPKV Rahuri with verified Marathi and English bulletins.',
+          mr: 'म.फु.कृ.वि. राहुरीने विकसित केलेल्या ३४२ सुधारित व संकरित पीक वाणांचे अधिकृत मराठी व इंग्रजी माहितीपत्रक.'
         }}
         quickChips={[
           { label: language === 'mr' ? '१४ मुख्य पीक वर्ग' : '14 Crop Categories', icon: Sprout },
-          { label: language === 'mr' ? '३४२+ सुधारित वाण' : '342+ Released Varieties', icon: Award },
+          { label: language === 'mr' ? '३४२ सुधारित वाण' : '342 Released Varieties', icon: Award },
           { label: language === 'mr' ? 'मराठी व इंग्रजी पुस्तिका' : 'Marathi & English Bulletins', icon: Download }
         ]}
       />

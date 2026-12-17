@@ -44,6 +44,7 @@ interface ResearchHeroProps {
   badge?: { en: string; mr: string } | string;
   theme?: ResearchHeroTheme;
   quickChips?: QuickChip[];
+  rightSlot?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -225,6 +226,7 @@ export const ResearchHero: React.FC<ResearchHeroProps> = ({
   subtitle,
   theme = 'glance',
   quickChips = [],
+  rightSlot,
   children
 }) => {
   const { getBilingual } = useLanguage();
@@ -246,42 +248,48 @@ export const ResearchHero: React.FC<ResearchHeroProps> = ({
       <div className={`absolute -top-24 -left-24 w-72 h-72 rounded-full blur-3xl pointer-events-none ${cfg.glow1}`} />
       <div className={`absolute -bottom-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none ${cfg.glow2}`} />
 
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-4 sm:py-5.5 space-y-2">
-        {/* Hero Title & Subtitle */}
-        <div className="space-y-1.5 max-w-4xl">
-          <h1
-            id="hero-title"
-            className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-[1.45] drop-shadow-xs"
-          >
-            {displayTitle}
-          </h1>
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-[50px] py-4 sm:py-6">
+        <div className={rightSlot ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-center' : 'space-y-2'}>
+          <div className={rightSlot ? 'lg:col-span-7 space-y-2.5' : 'space-y-2'}>
+            {/* Hero Title & Subtitle */}
+            <div className="space-y-1.5 max-w-4xl">
+              <h1
+                id="hero-title"
+                className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-[1.45] drop-shadow-xs"
+              >
+                {displayTitle}
+              </h1>
 
-          {displaySubtitle && (
-            <p className={`text-xs sm:text-sm md:text-[14px] leading-relaxed font-normal max-w-3xl ${cfg.subtitleText}`}>
-              {displaySubtitle}
-            </p>
-          )}
-        </div>
+              {displaySubtitle && (
+                <p className={`text-xs sm:text-sm md:text-[14px] leading-relaxed font-normal max-w-3xl ${cfg.subtitleText}`}>
+                  {displaySubtitle}
+                </p>
+              )}
+            </div>
 
-        {/* Quick Chips Matrix */}
-        {quickChips.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            {quickChips.map((chip, idx) => {
-              const ChipIcon = chip.icon || CheckCircle2;
-              return (
-                <div
-                  key={idx}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-xs border border-white/15 text-white/95 text-[11px] sm:text-xs font-semibold"
-                >
-                  <ChipIcon className={`w-3 h-3 ${cfg.chipIconColor} shrink-0`} />
-                  <span>{chip.label}</span>
-                </div>
-              );
-            })}
+            {/* Quick Chips Matrix */}
+            {quickChips.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                {quickChips.map((chip, idx) => {
+                  const ChipIcon = chip.icon || CheckCircle2;
+                  return (
+                    <div
+                      key={idx}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-xs border border-white/15 text-white/95 text-[11px] sm:text-xs font-semibold"
+                    >
+                      <ChipIcon className={`w-3 h-3 ${cfg.chipIconColor} shrink-0`} />
+                      <span>{chip.label}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {children && <div className="pt-1">{children}</div>}
           </div>
-        )}
 
-        {children && <div className="pt-1">{children}</div>}
+          {rightSlot && <div className="lg:col-span-5">{rightSlot}</div>}
+        </div>
       </div>
     </section>
   );

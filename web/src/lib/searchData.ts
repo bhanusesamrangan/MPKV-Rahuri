@@ -442,8 +442,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "Contacts • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Contacts, under Contacts category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे संपर्क अधिकृत माहिती पृष्ठ."
+      "en": "Direct MPKV Rahuri mobile helplines and emails for Seed Sale Center, Nursery / Planting Material, ATIC, FIM, Admission, Security Office, Bio-fertilizers & Phule Micrograde, and Guest House.",
+      "mr": "बियाणे विक्री केंद्र, रोपवाटिका / लागवड साहित्य, ॲटिक, FIM, प्रवेश, सुरक्षा कार्यालय, जैविक खते व फुले मायक्रोग्रेड व अतिथीगृह संपर्क क्रमांक व ई-मेल."
     },
     "href": "/contacts-directory",
     "category": "services",
@@ -454,7 +454,15 @@ export const SEARCH_INDEX: SearchItem[] = [
     "keywords": [
       "contacts directory",
       "contacts",
-      "contacts",
+      "seed sale center",
+      "csseed.mpkv@yahoo.co.in",
+      "hortfarmnurserympkv@gmail.com",
+      "fimmpkv@gmail.com",
+      "dracdmpkv2013@rediffmail.com",
+      "hodppam.mpkv@gmail.com",
+      "arofm01@gmail.com",
+      "9762576399",
+      "9405267867",
       "संपर्क"
     ]
   },
@@ -2290,8 +2298,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "Overview & Profile • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Research at a Glance, under Research category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे दृष्टीक्षेपात संशोधन अधिकृत माहिती पृष्ठ."
+      "en": "MPKV Rahuri Research at a Glance — 27 Research Stations, 342 Varieties, 1,907+ Agro Technologies, 13 Patents, 62 Apps, and Advance Digital Agriculture (CAAST-CSAWM, Drones, AI & AWS Irrigation).",
+      "mr": "दृष्टीक्षेपात संशोधन — २७ संशोधन केंद्रे, ३४२ वाण, १९०७+ तंत्रज्ञान, १३ पेटंट्स, ६२ अ‍ॅप्स आणि प्रगत डिजिटल शेती (CAAST-CSAWM, ड्रोन, AI व AWS सिंचन)."
     },
     "href": "/research-at-a-glance",
     "category": "research",
@@ -2303,7 +2311,12 @@ export const SEARCH_INDEX: SearchItem[] = [
       "research at a glance",
       "research",
       "overview & profile",
-      "research at a glance",
+      "advance digital agriculture",
+      "digital agriculture",
+      "caast-csawm",
+      "drone rpto",
+      "precision farming",
+      "प्रगत डिजिटल शेती",
       "दृष्टीक्षेपात संशोधन"
     ]
   },
@@ -2715,8 +2728,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "Technology & Releases • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Official institutional portal section of Crop Varieties Released, under Research category.",
-      "mr": "महात्मा फुले कृषि विद्यापीठाचे विकसित पीक वाण अधिकृत माहिती पृष्ठ."
+      "en": "Official catalog of 342 crop varieties released by MPKV Rahuri across 14 crop categories.",
+      "mr": "महात्मा फुले कृषि विद्यापीठाने विकसित केलेल्या ३४२ पीक वाणांचे अधिकृत माहिती पृष्ठ."
     },
     "href": "/research-varieties",
     "category": "research",
@@ -2729,6 +2742,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "research",
       "technology & releases",
       "crop varieties released",
+      "342 varieties",
+      "३४२ वाण",
       "विकसित पीक वाण"
     ]
   },
