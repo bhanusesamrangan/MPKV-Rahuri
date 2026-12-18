@@ -449,6 +449,31 @@
             "href": "/research/patents"
           }
         ]
+      },
+      {
+        "id": "res_group_services",
+        "title": {
+          "en": "Services",
+          "mr": "सेवा"
+        },
+        "is_group": true,
+        "children": [
+          {
+            "title": {
+              "en": "Product Testing",
+              "mr": "उत्पादन चाचणी"
+            },
+            "href": "https://dorpt.mpkv.ac.in",
+            "is_external": true
+          },
+          {
+            "title": {
+              "en": "Agricultural Knowledge Management Unit (AKMU)",
+              "mr": "कृषी ज्ञान व्यवस्थापन केंद्र (AKMU)"
+            },
+            "href": "/akmu-introduction"
+          }
+        ]
       }
     ]
   },

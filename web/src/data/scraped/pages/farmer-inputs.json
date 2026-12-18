@@ -127,8 +127,15 @@
       "pdfs": [
         {
           "label": {
-            "en": "Bio-Pesticides Rate & Guide PDF",
-            "mr": "जैविक कीटकनाशके दरपत्रक व माहिती PDF"
+            "en": "Bio-Pesticides Product Catalog, Labels & Centres (Bio-Pesticides-3.pdf)",
+            "mr": "जैविक कीटकनाशके संपूर्ण माहिती, लेबल्स व केंद्रे (PDF)"
+          },
+          "href": "/media/docs/farmer/bio_pesticides_catalog.pdf"
+        },
+        {
+          "label": {
+            "en": "Bio-Pesticides Rate & Stock Availability PDF",
+            "mr": "जैविक कीटकनाशके दरपत्रक व साठा उपलब्धता PDF"
           },
           "href": "/media/docs/farmer/bio_pesticides.pdf"
         }

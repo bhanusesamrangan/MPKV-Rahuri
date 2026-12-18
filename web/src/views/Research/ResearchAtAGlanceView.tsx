@@ -36,7 +36,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { ResearchBreadcrumb } from './components/ResearchBreadcrumb';
 import { ResearchHero } from './components/ResearchHero';
 import { VarietiesHeaderSlider } from './components/VarietiesHeaderSlider';
-import { AgriAppsShowcase } from '@/views/HomePage/components/AgriAppsShowcase';
 
 interface ResearchAtAGlanceViewProps {
   pageData?: any;
@@ -959,11 +958,6 @@ export const ResearchAtAGlanceView: React.FC<ResearchAtAGlanceViewProps> = ({ pa
 
         </div>
 
-      </div>
-
-      {/* Advance Digital Agriculture — Same Showcase Section as Home Page */}
-      <div id="advance-digital-agriculture" className="w-full scroll-mt-24">
-        <AgriAppsShowcase />
       </div>
     </div>
   );

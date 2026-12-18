@@ -19,9 +19,25 @@ import {
   Beaker,
   IndianRupee,
   Clock,
+  Bug,
+  MapPin,
+  Percent,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { FarmerBreadcrumb } from './components/FarmerBreadcrumb';
+import {
+  BIO_PESTICIDES_CHART1_PRODUCTS,
+  BIO_PESTICIDES_PDF_DIRECTORY,
+  BIO_PESTICIDES_PRECAUTIONS,
+  BIO_PESTICIDES_CENTRES,
+  BIO_FERTILIZER_RATES,
+  BIO_FERTILIZER_METHODS,
+  BIO_FERTILIZER_BENEFITS,
+  BIO_FERTILIZER_TRICHODERMA_METHODS,
+  PHULE_SUPER_BIOMIX_PROTOCOLS,
+  BIO_FERTILIZER_CENTRES,
+  BioPesticideProduct,
+} from '@/data/farmerInputsCatalogData';
 
 interface ProductItem {
   id: string;
@@ -106,6 +122,127 @@ export const FarmerInputsView: React.FC<{ pageData: any; focusProduct?: string }
 
   const getTxt = (v: any) => (typeof v === 'string' ? v : language === 'mr' ? v?.mr || v?.en || '' : v?.en || '');
 
+  const renderCentresCard = (titleEn: string, titleMr: string, centres: Array<{ en: string; mr: string }>) => (
+    <div className="lg:col-span-7 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 space-y-2">
+      <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-950">
+        <MapPin className="w-4 h-4 text-emerald-700" />
+        <span>{language === 'mr' ? titleMr : titleEn}</span>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700">
+        {centres.map((c, idx) => (
+          <div key={idx} className="flex items-start gap-1.5">
+            <span className="text-emerald-700 font-bold">{idx + 1}.</span>
+            <span>{getTxt(c)}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderPdfLinks = (pdfs: ProductItem['pdfs'], twoCol = false) =>
+    pdfs.length > 0 ? (
+      <div
+        className={`pt-4 border-t border-stone-200 ${
+          twoCol ? 'grid grid-cols-1 sm:grid-cols-2 gap-3' : 'space-y-2.5'
+        }`}
+      >
+        {pdfs.map((pdf, pIdx) => (
+          <div
+            key={pIdx}
+            className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-[#f2f7fb] border border-sky-200/80"
+          >
+            <span className="text-xs font-bold text-slate-800">{getTxt(pdf.label)}</span>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={pdf.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0c4a6e] hover:bg-sky-800 text-white text-xs font-bold"
+              >
+                <ExternalLink className="w-3 h-3" />
+                <span>{language === 'mr' ? 'पहा' : 'View'}</span>
+              </a>
+              <a
+                href={pdf.href}
+                download
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold"
+              >
+                <Download className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : null;
+
+  const renderBioPesticideCard = (item: BioPesticideProduct) => (
+    <div
+      key={item.id}
+      className="rounded-2xl border border-stone-200/90 bg-white hover:border-emerald-400 hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
+    >
+      <div>
+        {item.image ? (
+          <button
+            type="button"
+            onClick={() => setZoomPoster({ src: item.image!, title: getTxt(item.name) })}
+            className="group relative w-full h-56 bg-white border-b border-stone-100 overflow-hidden cursor-zoom-in block"
+          >
+            <img
+              src={item.image}
+              alt={getTxt(item.name)}
+              className="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
+            />
+            <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold shadow-xs">
+              {getTxt(item.price)}
+            </span>
+          </button>
+        ) : (
+          <div className="relative w-full h-48 bg-gradient-to-br from-[#eef6f0] via-[#e4f0e8] to-[#d8e8dd] border-b border-stone-100 flex flex-col items-center justify-center p-4 text-center">
+            <div className="p-3.5 rounded-2xl bg-white/90 border border-emerald-200 text-emerald-800 shadow-xs mb-2">
+              <Bug className="w-8 h-8" />
+            </div>
+            <div className="text-sm font-extrabold text-emerald-950">{getTxt(item.name)}</div>
+            <div className="text-[11px] font-semibold text-emerald-800 italic mt-0.5">
+              {item.scientificName}
+            </div>
+            <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold shadow-xs">
+              {getTxt(item.price)}
+            </span>
+          </div>
+        )}
+
+        <div className="p-4 space-y-2">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h4 className="text-base font-extrabold text-slate-900 leading-snug">
+                {getTxt(item.name)}
+              </h4>
+              <p className="text-[11px] font-semibold text-emerald-800 italic">
+                {item.scientificName} • {item.formulation}
+              </p>
+            </div>
+            <span className="shrink-0 px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-[10px] font-bold text-slate-700">
+              {getTxt(item.shelfLife)}
+            </span>
+          </div>
+
+          <div className="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-[11px] font-semibold text-emerald-950 leading-snug">
+            {getTxt(item.targetPests)}
+          </div>
+
+          <p className="text-xs text-slate-600 leading-relaxed">{getTxt(item.shortInfo)}</p>
+        </div>
+      </div>
+
+      <div className="px-4 pb-4 pt-2 border-t border-stone-100 text-[11px] text-slate-700 bg-stone-50/60">
+        <span className="font-bold text-slate-900">
+          {language === 'mr' ? 'प्रमाण: ' : 'Dosage: '}
+        </span>
+        <span>{getTxt(item.dosage)}</span>
+      </div>
+    </div>
+  );
+
   return (
     <div className="w-full min-h-screen bg-[#f2f7fb] text-slate-800">
       <FarmerBreadcrumb currentTitle={{ en: 'Agro Inputs & MPKV Products', mr: 'कृषि निविष्ठा व विद्यापीठ उत्पादने' }} />
@@ -180,6 +317,463 @@ export const FarmerInputsView: React.FC<{ pageData: any; focusProduct?: string }
         {/* PRODUCT BROCHURE & POSTER DECK */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {visibleProducts.map((pr) => {
+            if (pr.id === 'bio-fertilizers') {
+              const biomixPhoto = '/media/images/farmer/phule_super_biomix.jpg';
+              return (
+                <div
+                  key={pr.id}
+                  className="md:col-span-2 bg-white rounded-3xl border border-indigo-200 shadow-sm overflow-hidden"
+                >
+                  {/* Top Featured Ribbon */}
+                  <div className="bg-gradient-to-r from-[#1e1b4b] via-[#312e81] to-[#0c4a6e] text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4 border-b border-indigo-800/30">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 rounded-2xl bg-amber-400 text-slate-950 shrink-0 shadow-xs">
+                        <Sprout className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                          {language === 'mr'
+                            ? 'वनस्पती रोगशास्त्र व अणुजीवशास्त्र विभाग • मफुकृवि राहुरी'
+                            : 'Dept. of Plant Pathology & Agricultural Microbiology • MPKV Rahuri'}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                          {getTxt(pr.title)}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-amber-200">
+                        <Percent className="w-3.5 h-3.5" />
+                        {language === 'mr' ? '१०% – २०% सवलत योजना' : '10%–20% Bulk Discount'}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-300/35 text-emerald-100">
+                        {language === 'mr' ? '१० अधिकृत जैविक उत्पादने' : '10 Official Formulations'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 sm:p-8 space-y-7">
+                    {/* Top Spotlight: Phule Super Biomix Photo + Key Benefits & Specs */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                      <div className="lg:col-span-4 space-y-3">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setZoomPoster({
+                              src: biomixPhoto,
+                              title:
+                                language === 'mr'
+                                  ? 'फुले सुपर बायोमिक्स (द्रवरूप जैविक खत)'
+                                  : 'Phule Super Biomix (Liquid Bio-Fertilizer Consortium)',
+                            })
+                          }
+                          className="group relative w-full rounded-2xl overflow-hidden border-2 border-indigo-200/80 bg-[#5d090f] shadow-sm hover:border-indigo-500 transition-all cursor-zoom-in block"
+                        >
+                          <img
+                            src={biomixPhoto}
+                            alt={
+                              language === 'mr'
+                                ? 'फुले सुपर बायोमिक्स द्रवरूप जैविक खत बाटली'
+                                : 'Phule Super Biomix Liquid Bio-Fertilizer Bottle - MPKV Rahuri'
+                            }
+                            className="w-full max-h-[380px] object-contain mx-auto group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/85 text-white text-xs font-bold shadow-md backdrop-blur-xs">
+                            <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
+                            <span>{language === 'mr' ? 'फोटो मोठा पहा' : 'Zoom Product'}</span>
+                          </span>
+                        </button>
+
+                        {/* Phule Super Biomix Specs */}
+                        <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2.5 text-xs">
+                          <div className="font-bold text-indigo-950 flex items-center justify-between gap-2">
+                            <span>{language === 'mr' ? 'फुले सुपर बायोमिक्स तपशील' : 'Phule Super Biomix Specs'}</span>
+                            <span className="px-2 py-0.5 rounded-full bg-indigo-900 text-amber-200 text-[10px]">
+                              {language === 'mr' ? 'प्रभावी मिश्रण' : 'Consortium'}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <div className="p-2.5 rounded-xl bg-white border border-indigo-100">
+                              <div className="text-[10.5px] text-slate-500 font-semibold">
+                                {language === 'mr' ? 'पावडर (₹२५०/किलो)' : 'Powder (₹250/kg)'}
+                              </div>
+                              <div className="font-bold text-slate-900 mt-0.5">
+                                {language === 'mr' ? '६ महिने • 1×10⁸ CFU' : '6 Months • 1×10⁸ CFU'}
+                              </div>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-white border border-indigo-100">
+                              <div className="text-[10.5px] text-slate-500 font-semibold">
+                                {language === 'mr' ? 'द्रवरूप (₹३००/लि.)' : 'Liquid (₹300/L)'}
+                              </div>
+                              <div className="font-bold text-slate-900 mt-0.5">
+                                {language === 'mr' ? '१ वर्ष • 2×10⁸ CFU' : '1 Year • 2×10⁸ CFU'}
+                              </div>
+                            </div>
+                          </div>
+                          <p className="text-slate-700 leading-relaxed">
+                            {language === 'mr'
+                              ? 'आळवणी: २०० ग्रॅम/मि.ली. प्रति १० लि. पाणी • फवारणी: १०० ग्रॅम/मि.ली. प्रति १० लि. • ठिबक: ४ लि./एकरी • बीजप्रक्रिया: १० ग्रॅम/मि.ली. प्रति किलो.'
+                              : 'Drench: 200 g or ml / 10 L water • Foliar: 100 g or ml / 10 L • Drip: 4 L / acre • Seed: 10 g or ml / kg.'}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Right 8 Cols: Complete 10-Product Rate Table */}
+                      <div className="lg:col-span-8 space-y-5">
+                        <p className="text-sm text-slate-700 leading-relaxed bg-[#f4f8fb] border border-sky-200/70 rounded-2xl p-4">
+                          {language === 'mr'
+                            ? 'नत्र स्थिरीकरण (रायझोबियम, अॅझोटोबॅक्टर, अॅझोस्पिरिलम, अॅसिटोबॅक्टर), स्फुरद विरघळणारे (PSB), पालाश उपलब्ध करणारे (KSB), फुले सुपर बायोमिक्स व कंपोस्ट कल्चर — २५–५०% रासायनिक नत्र खतांची बचत व १५–२०% उत्पादन वाढ.'
+                            : 'Official MPKV bio-fertilizer cultures (Rhizobium, Azotobacter, Azospirillum, Acetobacter, PSB, KSB, Compost Culture & Phule Super Biomix) — saving 25–50% chemical nitrogen and boosting crop yields by 15–20%.'}
+                        </p>
+
+                        <div className="overflow-x-auto rounded-2xl border border-indigo-200/80">
+                          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                              <tr className="bg-[#1e1b4b] text-amber-200 text-[11px] uppercase tracking-wider">
+                                <th className="py-3 px-3.5">#</th>
+                                <th className="py-3 px-3.5">{language === 'mr' ? 'जैविक खत / उत्पादन' : 'Bio-Fertilizer Product'}</th>
+                                <th className="py-3 px-3.5">{language === 'mr' ? 'शिफारस केलेली पिके' : 'Recommended Crops'}</th>
+                                <th className="py-3 px-3.5 text-right">{language === 'mr' ? 'घनरूप (पावडर)' : 'Powder (/kg)'}</th>
+                                <th className="py-3 px-3.5 text-right">{language === 'mr' ? 'द्रवरूप' : 'Liquid (/L)'}</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-stone-100">
+                              {BIO_FERTILIZER_RATES.map((row) => (
+                                <tr key={row.sr} className="hover:bg-indigo-50/40 transition-colors">
+                                  <td className="py-2.5 px-3.5 font-bold text-indigo-900">{row.sr}</td>
+                                  <td className="py-2.5 px-3.5 font-bold text-slate-900">{getTxt(row.name)}</td>
+                                  <td className="py-2.5 px-3.5 text-slate-600 text-xs leading-snug">{getTxt(row.crops)}</td>
+                                  <td className="py-2.5 px-3.5 text-right font-bold text-slate-900 whitespace-nowrap">{row.powderPrice}</td>
+                                  <td className="py-2.5 px-3.5 text-right font-bold text-emerald-800 whitespace-nowrap">{row.liquidPrice}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Application Methods & Dosages */}
+                    <div className="space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
+                        <Beaker className="w-4 h-4 text-indigo-700" />
+                        <span>{language === 'mr' ? 'जैविक खते वापरण्याची पद्धत व प्रमाण' : 'Application Methods & Recommended Dosages'}</span>
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        {BIO_FERTILIZER_METHODS.map((m, idx) => (
+                          <div key={idx} className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5">
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-950">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                              <span>{getTxt(m.method)}</span>
+                            </div>
+                            <div className="text-[11px] font-bold text-emerald-800">{getTxt(m.dosage)}</div>
+                            <p className="text-[11px] text-slate-600 leading-snug">{getTxt(m.cultures)}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* PDF Pages 2-3 Details: Benefits + Phule Super Biomix Field Protocols + Trichoderma Plus */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                      <div className="lg:col-span-5 p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80 space-y-2.5">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-950">
+                          <Sparkles className="w-4 h-4 text-sky-700" />
+                          <span>{language === 'mr' ? 'जैविक खतांची उपयुक्तता व कंपोस्ट कल्चर' : 'Bio-Fertilizer Benefits & Compost Culture'}</span>
+                        </div>
+                        <ul className="space-y-1 text-xs text-slate-700">
+                          {BIO_FERTILIZER_BENEFITS.map((b, bIdx) => (
+                            <li key={bIdx} className="flex items-start gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                              <span>{getTxt(b)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="p-2.5 rounded-xl bg-white border border-sky-200/70 text-[11px] text-slate-700">
+                          <span className="font-bold text-sky-950">
+                            {language === 'mr' ? 'फुले कंपोस्ट कल्चर: ' : 'Phule Compost Culture: '}
+                          </span>
+                          <span>
+                            {language === 'mr'
+                              ? '१ किलो पाकिटातील जिवाणू १ टन सेंद्रिय पदार्थ कुजवण्यासाठी पुरेसे आहेत.'
+                              : '1 kg packet decomposes 1 ton of agricultural organic waste into rich compost.'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="lg:col-span-7 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-200/80 space-y-2.5">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-950">
+                          <Droplets className="w-4 h-4 text-indigo-700" />
+                          <span>{language === 'mr' ? 'फुले सुपर बायोमिक्स — सविस्तर वापर पद्धत' : 'Phule Super Biomix — Detailed Field Protocols'}</span>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                          {PHULE_SUPER_BIOMIX_PROTOCOLS.map((p, pIdx) => (
+                            <div key={pIdx} className="p-2.5 rounded-xl bg-white border border-indigo-100 leading-snug">
+                              {getTxt(p)}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Phule Trichoderma Plus 3-Method Table */}
+                    <div className="space-y-2.5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-950 flex items-center gap-1.5">
+                        <Sprout className="w-4 h-4 text-emerald-700" />
+                        <span>{language === 'mr' ? 'फुले ट्रायकोडर्मा प्लस वापरण्याची पद्धत' : 'Phule Trichoderma Plus — Crop & Disease Guide'}</span>
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        {BIO_FERTILIZER_TRICHODERMA_METHODS.map((tm, tIdx) => (
+                          <div key={tIdx} className="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-200/70 space-y-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-extrabold text-emerald-950">{getTxt(tm.method)}</span>
+                              <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-emerald-900">
+                                {getTxt(tm.crops)}
+                              </span>
+                            </div>
+                            <div className="text-[11px] font-semibold text-rose-800">{getTxt(tm.diseases)}</div>
+                            <p className="text-xs text-slate-700 leading-snug">{getTxt(tm.dosage)}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Discount Scheme + 8 Centres + PDFs */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                      <div className="lg:col-span-5 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-950">
+                          <Percent className="w-4 h-4 text-amber-700" />
+                          <span>{language === 'mr' ? 'खरेदी सवलत योजना' : 'Bulk Purchase Discount Scheme'}</span>
+                        </div>
+                        <ul className="space-y-1 text-xs text-slate-800 font-medium">
+                          <li>• {language === 'mr' ? '₹५,००० किमतीच्या जैविक खतांच्या खरेदीवर १०% सवलत.' : '10% discount on purchase of bio-fertilizers worth ₹5,000+.'}</li>
+                          <li>• {language === 'mr' ? '₹१०,००० किमतीच्या जैविक खतांच्या खरेदीवर २०% सवलत.' : '20% discount on purchase of bio-fertilizers worth ₹10,000+.'}</li>
+                        </ul>
+                      </div>
+
+                      {renderCentresCard(
+                        '8 Authorized Availability Centres',
+                        'जैविक खते उपलब्ध होणारी ८ केंद्रे',
+                        BIO_FERTILIZER_CENTRES
+                      )}
+                    </div>
+
+                    {renderPdfLinks(pr.pdfs, true)}
+                  </div>
+                </div>
+              );
+            }
+
+            if (pr.id === 'bio-pesticides') {
+              const bannerRate = '/media/images/farmer/bio_pesticides_banner_rate.jpg';
+              const bannerWide = '/media/images/farmer/bio_pesticides_banner_wide.jpg';
+              return (
+                <div
+                  key={pr.id}
+                  className="md:col-span-2 bg-white rounded-3xl border border-emerald-200 shadow-sm overflow-hidden"
+                >
+                  {/* Top Featured Ribbon */}
+                  <div className="bg-gradient-to-r from-[#123c24] via-[#1b5735] to-[#0c4a6e] text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4 border-b border-emerald-800/30">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 rounded-2xl bg-amber-400 text-slate-950 shrink-0 shadow-xs">
+                        <Bug className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                          {language === 'mr'
+                            ? 'कृषी कीटकशास्त्र विभाग • जैविक कीड नियंत्रण प्रयोगशाळा, मफुकृवि राहुरी'
+                            : 'Dept. of Entomology • Biocontrol Research Laboratory, MPKV Rahuri'}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                          {getTxt(pr.title)}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-amber-200">
+                        <Percent className="w-3.5 h-3.5" />
+                        {language === 'mr' ? '₹५,०००+ वर १०% • ₹१०,०००+ वर २०% सवलत' : '10% off ₹5,000+ • 20% off ₹10,000+'}
+                      </span>
+                      <a
+                        href="tel:02426243911"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>02426-243911</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="p-6 sm:p-8 space-y-8">
+                    {/* Intro Summary */}
+                    <p className="text-sm text-slate-700 leading-relaxed bg-[#f4faf5] border border-emerald-200/80 rounded-2xl p-4">
+                      {language === 'mr'
+                        ? 'रासायनिक कीटकनाशकांना पर्यावरणपूरक व सुरक्षित पर्याय म्हणून महात्मा फुले कृषी विद्यापीठाच्या जैविक कीड नियंत्रण प्रयोगशाळेतर्फे प्रमाणित जैविक कीटकनाशके व बुरशीनाशके उपलब्ध आहेत. उत्पादनाचे लेबल किंवा छायाचित्र झूम करून पाहण्यासाठी त्यावर क्लिक करा.'
+                        : 'Eco-friendly, residue-free biological pest and disease control products developed and produced by the Biocontrol Research Laboratory, Dept. of Entomology, MPKV Rahuri. Click any product image to view full size.'}
+                    </p>
+
+                    {/* Section 1: 7 Official Real-Photo Bio-Pesticide Products */}
+                    <div className="space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-950 flex items-center gap-1.5">
+                        <Bug className="w-4 h-4 text-emerald-700" />
+                        <span>
+                          {language === 'mr'
+                            ? 'उपलब्ध जैविक कीटकनाशके (अधिकृत लेबल व बाटली छायाचित्रे)'
+                            : 'Available Bio-Pesticide Products (Official Pack Labels & Bottles)'}
+                        </span>
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {BIO_PESTICIDES_CHART1_PRODUCTS.map(renderBioPesticideCard)}
+                      </div>
+                    </div>
+
+                    {/* Complete Bio-Pesticides Rate & Specification Table */}
+                    <div className="space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-950 flex items-center gap-1.5">
+                        <PackageCheck className="w-4 h-4 text-emerald-700" />
+                        <span>
+                          {language === 'mr'
+                            ? 'सर्व जैविक कीटकनाशकांचे दरपत्रक व वापर तपशील'
+                            : 'Complete Bio-Pesticides Rate & Usage Directory'}
+                        </span>
+                      </h4>
+                      <div className="overflow-x-auto rounded-2xl border border-emerald-200/80">
+                        <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                          <thead>
+                            <tr className="bg-[#123c24] text-amber-200 text-[11px] uppercase tracking-wider">
+                              <th className="py-3 px-3.5">#</th>
+                              <th className="py-3 px-3.5">{language === 'mr' ? 'उत्पादनाचे नाव' : 'Product Name'}</th>
+                              <th className="py-3 px-3.5">{language === 'mr' ? 'घटक व सीएफयू / पीओबी' : 'Active Microbe & Strength'}</th>
+                              <th className="py-3 px-3.5">{language === 'mr' ? 'मुख्य उपयोग व प्रमाण' : 'Target Pests & Dosage'}</th>
+                              <th className="py-3 px-3.5">{language === 'mr' ? 'साठवण / नोंदणी' : 'Shelf Life / Reg.'}</th>
+                              <th className="py-3 px-3.5 text-right">{language === 'mr' ? 'किंमत' : 'Rate'}</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-stone-100">
+                            {BIO_PESTICIDES_PDF_DIRECTORY.map((row) => (
+                              <tr key={row.sr} className="hover:bg-emerald-50/40 transition-colors">
+                                <td className="py-2.5 px-3.5 font-bold text-emerald-900">{row.sr}</td>
+                                <td className="py-2.5 px-3.5 font-bold text-slate-900">{getTxt(row.name)}</td>
+                                <td className="py-2.5 px-3.5 text-emerald-900 text-xs font-medium">{row.activeAgent}</td>
+                                <td className="py-2.5 px-3.5 text-slate-600 text-xs leading-snug">{getTxt(row.usageSummary)}</td>
+                                <td className="py-2.5 px-3.5 text-slate-700 text-xs whitespace-nowrap">{getTxt(row.shelfLife)}</td>
+                                <td className="py-2.5 px-3.5 text-right font-extrabold text-slate-900 whitespace-nowrap">{getTxt(row.rate)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Precautions from Bio-Pesticides-3.pdf Labels */}
+                      <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-1.5">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-900">
+                          <ShieldAlert className="w-4 h-4 text-rose-700" />
+                          <span>{language === 'mr' ? 'फवारणी व साठवणुकीची काळजी (PDF लेबलनुसार)' : 'Label Precautions & Storage Guidelines (from PDF)'}</span>
+                        </div>
+                        <ul className="space-y-1 text-xs text-slate-700 list-disc pl-5">
+                          {BIO_PESTICIDES_PRECAUTIONS.map((pre, pIdx) => (
+                            <li key={pIdx}>{getTxt(pre)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Official Reference Banners (Click to Zoom) */}
+                    <div className="space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-emerald-700" />
+                        <span>
+                          {language === 'mr'
+                            ? 'अधिकृत जैविक कीटकनाशके माहिती फलक व दरपत्रक (झूम करून पहा)'
+                            : 'Official Bio-Pesticides Rate & Information Banners (Click to Zoom)'}
+                        </span>
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setZoomPoster({
+                              src: bannerRate,
+                              title: language === 'mr' ? 'जैविक कीटकनाशके दरपत्रक व फायदे' : 'Bio-Pesticides Price Chart & Benefits',
+                            })
+                          }
+                          className="group relative rounded-2xl overflow-hidden border border-emerald-200 bg-stone-50 hover:border-emerald-500 transition-all cursor-zoom-in text-left"
+                        >
+                          <img
+                            src={bannerRate}
+                            alt="MPKV Bio-Pesticides Price List and Benefits Banner"
+                            className="w-full h-64 object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/85 text-white text-xs font-bold shadow-md">
+                            <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
+                            <span>{language === 'mr' ? 'दरपत्रक मोठे पहा' : 'Zoom Rate Banner'}</span>
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setZoomPoster({
+                              src: bannerWide,
+                              title: language === 'mr' ? 'जैविक कीटकनाशके उपलब्ध केंद्रे व सवलत' : 'Bio-Pesticides Centres & Discount Banner',
+                            })
+                          }
+                          className="group relative rounded-2xl overflow-hidden border border-emerald-200 bg-stone-50 hover:border-emerald-500 transition-all cursor-zoom-in text-left"
+                        >
+                          <img
+                            src={bannerWide}
+                            alt="MPKV Bio-Pesticides Available Centres and Discount Banner"
+                            className="w-full h-64 object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/85 text-white text-xs font-bold shadow-md">
+                            <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
+                            <span>{language === 'mr' ? 'संपूर्ण माहिती फलक पहा' : 'Zoom Centres Banner'}</span>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Discount Scheme + 8 Centres + Helplines */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                      <div className="lg:col-span-5 space-y-3">
+                        <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-950">
+                            <Percent className="w-4 h-4 text-amber-700" />
+                            <span>{language === 'mr' ? 'जैविक कीटकनाशकांवरील सवलत योजना' : 'Farmer Bulk Discount Scheme'}</span>
+                          </div>
+                          <ul className="space-y-1 text-xs text-slate-800 font-medium">
+                            <li>• {language === 'mr' ? '₹५,००० किमतीच्या जैविक कीटकनाशकांच्या खरेदीवर १०% सवलत.' : '10% discount on purchase of bio-pesticides worth ₹5,000+.'}</li>
+                            <li>• {language === 'mr' ? '₹१०,००० किमतीच्या जैविक कीटकनाशकांच्या खरेदीवर २०% सवलत.' : '20% discount on purchase of bio-pesticides worth ₹10,000+.'}</li>
+                          </ul>
+                        </div>
+
+                        <div className="p-4 rounded-2xl bg-sky-50/70 border border-sky-200/80 space-y-2 text-xs">
+                          <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-sky-950">
+                            <Phone className="w-4 h-4 text-sky-700" />
+                            <span>{language === 'mr' ? 'थेट संपर्क क्रमांक (राहुरी प्रयोगशाळा)' : 'Biocontrol Lab Contact Helplines'}</span>
+                          </div>
+                          <div className="flex flex-wrap gap-2 font-bold text-slate-900">
+                            <a href="tel:02426243911" className="px-2.5 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">02426-243911</a>
+                            <a href="tel:7588604043" className="px-2.5 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">7588604043</a>
+                            <a href="tel:8830512132" className="px-2.5 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">8830512132</a>
+                          </div>
+                        </div>
+                      </div>
+
+                      {renderCentresCard(
+                        '8 Authorized Availability Centres',
+                        'जैविक कीटकनाशके उपलब्ध होणारी ८ केंद्रे',
+                        BIO_PESTICIDES_CENTRES
+                      )}
+                    </div>
+
+                    {renderPdfLinks(pr.pdfs, true)}
+                  </div>
+                </div>
+              );
+            }
+
             if (pr.id === 'phule-micrograde') {
               const posterSrc =
                 pr.posterImage || '/media/images/farmer/phule_liquid_micrograde_2_poster.jpg';

@@ -280,7 +280,7 @@ export const MegaMenu: React.FC = () => {
     if (item.id === 'menu_education' && (cleanPath.startsWith('/education') || cleanPath.startsWith('/post-graduate-institute'))) {
       return true;
     }
-    if (item.id === 'menu_research' && cleanPath.startsWith('/research')) {
+    if (item.id === 'menu_research' && (cleanPath.startsWith('/research') || cleanPath.toLowerCase().startsWith('/akmu'))) {
       return true;
     }
     if (item.id === 'menu_extension' && (cleanPath.startsWith('/extension') || cleanPath.startsWith('/communication-centre') || cleanPath.startsWith('/communication-center') || cleanPath.startsWith('/atic-rahuri'))) {
@@ -381,6 +381,15 @@ export const MegaMenu: React.FC = () => {
                   alignClass = 'right-0 lg:-right-16 xl:-right-24';
                 } else {
                   widthClass = 'w-[780px] xl:w-[860px] 2xl:w-[900px]';
+                  alignClass = 'left-0';
+                }
+              } else if (childrenCount >= 5) {
+                gridCols = 'grid-cols-2 lg:grid-cols-5';
+                if (item.id === 'menu_research') {
+                  widthClass = 'w-[900px] xl:w-[1020px] 2xl:w-[1100px]';
+                  alignClass = '-left-28 xl:-left-28 2xl:-left-28';
+                } else {
+                  widthClass = 'w-[900px] xl:w-[1020px] 2xl:w-[1100px]';
                   alignClass = 'left-0';
                 }
               } else if (childrenCount >= 4) {
@@ -496,7 +505,7 @@ export const MegaMenu: React.FC = () => {
                           item.id === 'menu_education'
                             ? 'gap-x-4 xl:gap-x-5'
                             : item.id === 'menu_research'
-                            ? 'gap-x-5 xl:gap-x-6'
+                            ? 'gap-x-4 xl:gap-x-5'
                             : 'gap-x-6 xl:gap-x-8'
                         } gap-y-5 relative`}
                       >

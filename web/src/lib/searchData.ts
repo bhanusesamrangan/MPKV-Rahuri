@@ -2298,8 +2298,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "Overview & Profile • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "MPKV Rahuri Research at a Glance — 27 Research Stations, 342 Varieties, 1,907+ Agro Technologies, 13 Patents, 62 Apps, and Advance Digital Agriculture (CAAST-CSAWM, Drones, AI & AWS Irrigation).",
-      "mr": "दृष्टीक्षेपात संशोधन — २७ संशोधन केंद्रे, ३४२ वाण, १९०७+ तंत्रज्ञान, १३ पेटंट्स, ६२ अ‍ॅप्स आणि प्रगत डिजिटल शेती (CAAST-CSAWM, ड्रोन, AI व AWS सिंचन)."
+      "en": "MPKV Rahuri Research at a Glance — 27 Research Stations, 342 Varieties, 1,907+ Agro Technologies, 13 Patents, and 62 Apps.",
+      "mr": "दृष्टीक्षेपात संशोधन — २७ संशोधन केंद्रे, ३४२ वाण, १९०७+ तंत्रज्ञान, १३ पेटंट्स आणि ६२ अ‍ॅप्स."
     },
     "href": "/research-at-a-glance",
     "category": "research",
@@ -2311,12 +2311,6 @@ export const SEARCH_INDEX: SearchItem[] = [
       "research at a glance",
       "research",
       "overview & profile",
-      "advance digital agriculture",
-      "digital agriculture",
-      "caast-csawm",
-      "drone rpto",
-      "precision farming",
-      "प्रगत डिजिटल शेती",
       "दृष्टीक्षेपात संशोधन"
     ]
   },
