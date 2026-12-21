@@ -6,6 +6,7 @@ import {
   Home,
   ChevronRight,
   Phone,
+  Smartphone,
   Mail,
   MapPin,
   Search,
@@ -57,6 +58,7 @@ export const ContactsView: React.FC<{ pageData: any }> = ({ pageData }) => {
         d.particulars.en.toLowerCase().includes(q) ||
         d.particulars.mr.includes(q) ||
         d.rawContact.toLowerCase().includes(q) ||
+        d.numbers.some((num) => num.toLowerCase().includes(q)) ||
         (d.emails || []).some((em) => em.toLowerCase().includes(q)) ||
         d.note.en.toLowerCase().includes(q);
       return okCat && okQ;
@@ -191,32 +193,37 @@ export const ContactsView: React.FC<{ pageData: any }> = ({ pageData }) => {
 
                 {/* Click-to-Dial & Copy Phone Pills */}
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {d.numbers.map((num) => (
-                    <div
-                      key={num}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#f4f7f2] border border-emerald-200/80"
-                    >
-                      <a
-                        href={`tel:${num.replace(/[^+\d]/g, '')}`}
-                        className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-extrabold text-emerald-950 hover:text-emerald-700"
+                  {d.numbers.map((num) => {
+                    const isLandline = num.includes('-') || num.startsWith('0');
+                    const PhoneIcon = isLandline ? Phone : Smartphone;
+                    return (
+                      <div
+                        key={num}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#f4f7f2] border border-emerald-200/80"
                       >
-                        <Phone className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                        <span>{num}</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => copyNum(num)}
-                        title="Copy number"
-                        className="text-stone-400 hover:text-emerald-800 ml-1 cursor-pointer"
-                      >
-                        {copiedTxt === num ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        ) : (
-                          <Copy className="w-3.5 h-3.5" />
-                        )}
-                      </button>
-                    </div>
-                  ))}
+                        <a
+                          href={`tel:${num.replace(/[^+\d]/g, '')}`}
+                          title={isLandline ? (language === 'mr' ? 'लँडलाईन' : 'Landline') : (language === 'mr' ? 'मोबाईल' : 'Mobile')}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-extrabold text-emerald-950 hover:text-emerald-700"
+                        >
+                          <PhoneIcon className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                          <span>{num}</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => copyNum(num)}
+                          title="Copy number"
+                          className="text-stone-400 hover:text-emerald-800 ml-1 cursor-pointer"
+                        >
+                          {copiedTxt === num ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })}
 
                   {(d.emails || []).map((em) => (
                     <div

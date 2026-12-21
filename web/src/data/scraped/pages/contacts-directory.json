@@ -38,12 +38,12 @@
       "mr": "विद्यापीठ अधिकृत संपर्क व मदत कक्ष"
     },
     "subtitle": {
-      "en": "Direct campus mobile helplines & official email directory for Seed Sale Center, Nursery / Planting Material, ATIC, FIM, Admission, Security Office, Bio-fertilizers & Phule Micrograde, Guest House & Administration.",
-      "mr": "बियाणे विक्री केंद्र, रोपवाटिका / लागवड साहित्य, ॲटिक (ATIC), FIM, प्रवेश प्रक्रिया, सुरक्षा कार्यालय, जैविक खते व फुले मायक्रोग्रेड, अतिथीगृह व प्रशासन विभागांचे थेट मोबाईल क्रमांक व ई-मेल."
+      "en": "Direct campus landline, mobile helplines & official email directory for Seed Sale Center, Nursery / Planting Material, ATIC, FIM, Admission, Security Office, Bio-fertilizers & Phule Micrograde, Guest House & Administration.",
+      "mr": "बियाणे विक्री केंद्र, रोपवाटिका / लागवड साहित्य, ॲटिक (ATIC), FIM, प्रवेश प्रक्रिया, सुरक्षा कार्यालय, जैविक खते व फुले मायक्रोग्रेड, अतिथीगृह व प्रशासन विभागांचे थेट दूरध्वनी (लँडलाईन), मोबाईल क्रमांक व ई-मेल."
     },
     "badge": {
-      "en": "9 Direct Desks • Mobile & Email Helplines",
-      "mr": "९ थेट संपर्क कक्ष • मोबाईल व ई-मेल"
+      "en": "STD: 02426 • 9 Direct Desks • Landline, Mobile & Email",
+      "mr": "STD: ०२४२६ • ९ थेट संपर्क कक्ष • लँडलाईन, मोबाईल व ई-मेल"
     }
   },
   "address": {
@@ -64,8 +64,9 @@
         "en": "ATIC (Agricultural Technology Information Centre)",
         "mr": "ॲटिक (कृषी तंत्रज्ञान माहिती केंद्र)"
       },
-      "rawContact": "9405267867",
+      "rawContact": "02426-243861, 9405267867",
       "numbers": [
+        "02426-243861",
         "9405267867"
       ],
       "emails": [],
@@ -82,8 +83,11 @@
         "en": "Seed Sale Center",
         "mr": "बियाणे विक्री केंद्र (Seed Sale Center)"
       },
-      "rawContact": "9762576399, csseed.mpkv@yahoo.co.in",
+      "rawContact": "02426-243345, 02426-243279, 02426-243051, 9762576399, csseed.mpkv@yahoo.co.in",
       "numbers": [
+        "02426-243345",
+        "02426-243279",
+        "02426-243051",
         "9762576399"
       ],
       "emails": [
@@ -102,8 +106,9 @@
         "en": "Admission",
         "mr": "प्रवेश प्रक्रिया (Admission)"
       },
-      "rawContact": "9422084338, dracdmpkv2013@rediffmail.com",
+      "rawContact": "02426-243215, 9422084338, dracdmpkv2013@rediffmail.com",
       "numbers": [
+        "02426-243215",
         "9422084338"
       ],
       "emails": [
@@ -122,8 +127,9 @@
         "en": "Nursery / Planting Material",
         "mr": "रोपवाटिका / लागवड साहित्य (Nursery / Planting Material)"
       },
-      "rawContact": "7588591476, 8329628725, hortfarmnurserympkv@gmail.com",
+      "rawContact": "02426-243338, 7588591476, 8329628725, hortfarmnurserympkv@gmail.com",
       "numbers": [
+        "02426-243338",
         "7588591476",
         "8329628725"
       ],
@@ -143,8 +149,9 @@
         "en": "Security Office",
         "mr": "सुरक्षा कार्यालय"
       },
-      "rawContact": "9423437732",
+      "rawContact": "02426-243271, 9423437732",
       "numbers": [
+        "02426-243271",
         "9423437732"
       ],
       "emails": [],
@@ -161,8 +168,9 @@
         "en": "FIM (Farm Implements & Machinery)",
         "mr": "कृषी अवजारे व यंत्रे (FIM)"
       },
-      "rawContact": "9823702197, fimmpkv@gmail.com",
+      "rawContact": "02426-243219, 9823702197, fimmpkv@gmail.com",
       "numbers": [
+        "02426-243219",
         "9823702197"
       ],
       "emails": [
@@ -181,8 +189,9 @@
         "en": "Bio-fertilizers & Phule Micrograde",
         "mr": "जैविक खते व फुले मायक्रोग्रेड (Bio-fertilizers & Phule Micrograde)"
       },
-      "rawContact": "7709754233, hodppam.mpkv@gmail.com",
+      "rawContact": "02426-243231, 7709754233, hodppam.mpkv@gmail.com",
       "numbers": [
+        "02426-243231",
         "7709754233"
       ],
       "emails": [
@@ -201,8 +210,10 @@
         "en": "Guest House",
         "mr": "विद्यापीठ अतिथीगृह (Guest House)"
       },
-      "rawContact": "8275440326, arofm01@gmail.com",
+      "rawContact": "02426-243358, 02426-243235, 8275440326, arofm01@gmail.com",
       "numbers": [
+        "02426-243358",
+        "02426-243235",
         "8275440326"
       ],
       "emails": [

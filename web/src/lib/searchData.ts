@@ -442,8 +442,8 @@ export const SEARCH_INDEX: SearchItem[] = [
       "mr": "Contacts • मफुकृवि राहुरी"
     },
     "description": {
-      "en": "Direct MPKV Rahuri mobile helplines and emails for Seed Sale Center, Nursery / Planting Material, ATIC, FIM, Admission, Security Office, Bio-fertilizers & Phule Micrograde, and Guest House.",
-      "mr": "बियाणे विक्री केंद्र, रोपवाटिका / लागवड साहित्य, ॲटिक, FIM, प्रवेश, सुरक्षा कार्यालय, जैविक खते व फुले मायक्रोग्रेड व अतिथीगृह संपर्क क्रमांक व ई-मेल."
+      "en": "Direct MPKV Rahuri landline numbers, mobile helplines and emails for Seed Sale Center, Nursery / Planting Material, ATIC, FIM, Admission, Security Office, Bio-fertilizers & Phule Micrograde, Guest House, and Administration.",
+      "mr": "बियाणे विक्री केंद्र, रोपवाटिका / लागवड साहित्य, ॲटिक, FIM, प्रवेश, सुरक्षा कार्यालय, जैविक खते व फुले मायक्रोग्रेड, अतिथीगृह व प्रशासन विभागांचे लँडलाईन, मोबाईल क्रमांक व ई-मेल."
     },
     "href": "/contacts-directory",
     "category": "services",
@@ -461,6 +461,9 @@ export const SEARCH_INDEX: SearchItem[] = [
       "dracdmpkv2013@rediffmail.com",
       "hodppam.mpkv@gmail.com",
       "arofm01@gmail.com",
+      "02426-243861",
+      "02426-243345",
+      "02426-243366",
       "9762576399",
       "9405267867",
       "संपर्क"
